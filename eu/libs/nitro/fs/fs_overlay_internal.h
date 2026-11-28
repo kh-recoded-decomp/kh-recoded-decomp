@@ -64,7 +64,7 @@ static inline void *FS_GetOverlayAddress(const FSOverlayInfo *info)
     return info->header.ramAddress;
 }
 
-FSFileID FS_GetOverlayFileID(const FSOverlayInfo *info);
+void FS_GetOverlayFileID(FSFileID *id, const FSOverlayInfo *info);
 BOOL FS_LoadOverlayInfo(FSOverlayInfo *info, MIProcessor target,
                         FSOverlayID id);
 BOOL FS_LoadOverlayImageAsync(FSOverlayInfo *info, FSFile *file);

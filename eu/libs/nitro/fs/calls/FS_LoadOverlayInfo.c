@@ -24,12 +24,14 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *info, MIProcessor target,
     if (region->offset) {
         if (position < region->length) {
             FSFile file[1];
+            FSFileID fileId;
 
             FS_InitFile(file);
             MI_CpuCopy8((const void *)(region->offset + position), info,
                         sizeof(FSOverlayInfoHeader));
             info->target = target;
-            if (FS_OpenFileFast(file, FS_GetOverlayFileID(info))) {
+            FS_GetOverlayFileID(&fileId, info);
+            if (FS_OpenFileFast(file, fileId)) {
                 info->filePosition.offset = FS_GetFileImageTop(file);
                 info->filePosition.length = FS_GetFileLength(file);
                 (void)FS_CloseFile(file);
@@ -42,6 +44,7 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *info, MIProcessor target,
                      : CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
         if (position < region->length) {
             FSFile file[1];
+            FSFileID fileId;
 
             FS_InitFile(file);
             if (FS_CreateFileFromRom(file, region->offset + position,
@@ -52,7 +55,8 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *info, MIProcessor target,
                 } else {
                     (void)FS_CloseFile(file);
                     info->target = target;
-                    if (FS_OpenFileFast(file, FS_GetOverlayFileID(info))) {
+                    FS_GetOverlayFileID(&fileId, info);
+                    if (FS_OpenFileFast(file, fileId)) {
                         info->filePosition.offset = FS_GetFileImageTop(file);
                         info->filePosition.length = FS_GetFileLength(file);
                         (void)FS_CloseFile(file);
