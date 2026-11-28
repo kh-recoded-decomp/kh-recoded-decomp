@@ -44,7 +44,7 @@ typedef struct FieldState {
 } FieldState;
 
 extern FieldState *data_ov035_020bc4e0;
-extern ObjectList *func_ov001_02087214(void);
+extern ObjectList *func_ov001_02087214(int listId);
 extern FieldObject *func_ov001_02087224(int listId, int objectIndex);
 extern s8 func_ov040_020bd9fc(VecFx32 *position);
 extern void SetLinkedCallbackId_020a3580(FieldObject *object, s8 id);
@@ -68,7 +68,7 @@ void BuildAreaObjectLists_020bc838(void)
     if (tracker->objectListId < 0) {
         return;
     }
-    list = func_ov001_02087214();
+    list = func_ov001_02087214(tracker->objectListId);
     poolUsed = 0;
     for (areaIndex = 0; areaIndex < tracker->areaCount; areaIndex++) {
         tracker->areas[areaIndex].objectIds = NNSi_FndAllocFromDefaultHeapEx_0202a19c(list->objectCount * sizeof(u16), -4);

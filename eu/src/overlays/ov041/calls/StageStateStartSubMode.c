@@ -17,8 +17,8 @@ extern void SetMovieMenuRow(int row);
 extern int GetGaugeSlotMaximum(int slot);
 extern int GetGaugeSlotCurrent(int slot);
 extern void SetChannelRatioLevels(int channel, int maximum, int current);
-extern void GetCurrentAreaIndex(void);
-extern int GetMovieEntryKind(void);
+extern int GetCurrentAreaIndex(void);
+extern int GetMovieEntryKind(int area);
 extern void SetMovieModelAlpha(int kind);
 extern void EnterPanelState(int state);
 extern void SetStageState(int state, BOOL runNow);
@@ -46,8 +46,7 @@ void StageStateStartSubMode(void)
     for (slot = 0; slot < 3; slot++) {
         SetChannelRatioLevels(slot, GetGaugeSlotMaximum(slot), GetGaugeSlotCurrent(slot));
     }
-    GetCurrentAreaIndex();
-    SetMovieModelAlpha(GetMovieEntryKind());
+    SetMovieModelAlpha(GetMovieEntryKind(GetCurrentAreaIndex()));
     gMovieContextState->flags |= 0xc;
     EnterPanelState(work->panelState);
     SetStageState(3, TRUE);

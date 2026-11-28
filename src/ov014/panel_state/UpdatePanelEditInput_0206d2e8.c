@@ -114,7 +114,7 @@ extern void UpdatePanelFade_0206e6a0(void);
 extern void DrawSelectedEntryInfo_0206ea4c(BOOL keepLayer);
 extern void func_ov014_0206ec14(void);
 extern void BuildPanelGroupEntries_0206f0a0(void);
-extern BOOL func_ov014_0206f230(void);
+extern BOOL func_ov014_0206f230(int slot);
 extern s8 func_ov014_0206f42c(int x, int y);
 extern void *func_ov027_020b8390(void *animator, int index);
 extern void func_ov027_020b83e8(void *animator, void *element, int flag);
@@ -272,7 +272,7 @@ void UpdatePanelEditInput_0206d2e8(void)
                     g_panelState_0206f9a0->dropSlot = func_ov014_0206f42c(x, y);
                     if (g_panelState_0206f9a0->dropSlot >= 0) {
                         move = 1;
-                        g_panelState_0206f9a0->flags.dropMode = func_ov014_0206f230();
+                        g_panelState_0206f9a0->flags.dropMode = func_ov014_0206f230(g_panelState_0206f9a0->dropSlot);
                         if (g_panelState_0206f9a0->dropSlot >= 3) {
                             func_ov002_02068310(g_panelState_0206f9a0->entryList, g_panelState_0206f9a0->dropEntry,
                                                 g_panelState_0206f9a0->dropSlot, 1);

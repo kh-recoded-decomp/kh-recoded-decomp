@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern u32 gFieldTaskManagerWork;
-extern s32 ReleaseTaskNode(void);
+extern s32 ReleaseTaskNode(s32 node);
 extern void MIi_CpuClear16(u32 value, void *dest, u32 size);
 
 void ReleaseHighIdTaskNodes(void)
@@ -13,7 +13,7 @@ void ReleaseHighIdTaskNodes(void)
         if (*(u16 *)(node + 0x50) < 0xf8) {
             node = *(s32 *)(node + 4);
         } else {
-            node = ReleaseTaskNode();
+            node = ReleaseTaskNode(node);
         }
     }
     MIi_CpuClear16(0xffff, (void *)gFieldTaskManagerWork, 0x10);

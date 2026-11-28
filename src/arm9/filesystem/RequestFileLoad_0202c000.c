@@ -37,7 +37,7 @@ typedef struct LoadHandle {
     s32 size;
 } LoadHandle;
 
-u32 RequestFileLoad_0202c000(u32 data, int alignMode, int param3, u32 param4)
+u32 RequestFileLoad_0202c000(u32 data, int alignMode, int param3)
 {
     u8 file[72];
     LoadHandle *handle;

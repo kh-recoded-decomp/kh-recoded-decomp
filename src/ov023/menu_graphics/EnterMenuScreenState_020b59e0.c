@@ -13,8 +13,7 @@ unsigned int EnterMenuScreenState_020b59e0(void)
   if (*(int *)(_data_ov023_020b6f60 + 4) != 0) {
     nextState = (unsigned int)func_ov023_020b5a2c;
     func_ov023_020b5924(_data_ov023_020b6f60);
-    func_ov001_0207b180();
-    func_ov023_020b5a30();
+    func_ov023_020b5a30(func_ov001_0207b180());
   }
   return nextState;
 }

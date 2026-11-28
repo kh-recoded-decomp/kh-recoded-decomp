@@ -38,13 +38,13 @@ typedef struct {
 
 extern u8 *data_ov035_020bc4e0;
 extern u8 data_ov041_020cf780[];
-extern void func_ov041_020c14c8(int index, SpawnParams *params);
+extern void func_ov041_020c14c8(int index, SpawnParams *params, int position);
 extern void func_ov041_020c18cc(int index, u8 kind);
 extern void func_ov041_020bd46c(u8 kind, void *resource);
 extern void GetStageGridPosition_020c2b5c(VecFx32 *out, int column, int row);
 extern void Obj_SetPosition_0203569c(StageObject *object, const VecFx32 *pos);
 
-void SpawnStageEntry_020c09cc(int index, SpawnParams *params) {
+void SpawnStageEntry_020c09cc(int index, SpawnParams *params, int position) {
     StageEntry *entry = &(*(StageWork **)(data_ov035_020bc4e0 + 0xb8))->entries[index];
     int tilt;
     VecFx32 pos;
@@ -53,7 +53,7 @@ void SpawnStageEntry_020c09cc(int index, SpawnParams *params) {
     if (params->kind == 0x63) {
         params->kind = 0xfd;
     }
-    func_ov041_020c14c8(index, params);
+    func_ov041_020c14c8(index, params, position);
     func_ov041_020c18cc(index, params->kind);
     if (entry->kind != 0xfd) {
         func_ov041_020bd46c(entry->kind, entry->resource);

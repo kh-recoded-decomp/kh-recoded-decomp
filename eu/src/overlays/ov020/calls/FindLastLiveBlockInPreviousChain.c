@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern unsigned int GetEntryPoolObjectAtIndex();
+extern unsigned int GetEntryPoolObjectAtIndex(unsigned int pool, short index);
 
 int FindLastLiveBlockInPreviousChain(int entry) {
   int selected;
@@ -11,7 +11,7 @@ int FindLastLiveBlockInPreviousChain(int entry) {
       selected = entry;
     }
     if (*(short *)(entry + 0x56) < 0) break;
-    entry = GetEntryPoolObjectAtIndex(*(unsigned int *)(entry + 4));
+    entry = GetEntryPoolObjectAtIndex(*(unsigned int *)(entry + 4), *(short *)(entry + 0x56));
   }
   return selected;
 }

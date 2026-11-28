@@ -41,7 +41,7 @@ extern void *AllocFromHeapOrDefaultEx_0202a210(u32 size, int align, void **heap)
 extern void func_0200b674(void *file, void *dst, u32 size);
 extern void func_0200b5b0(void *file);
 
-void *FileLoader_LoadAlloc_0202bde4(u32 data, int alignMode, int kind, u32 unused)
+void *FileLoader_LoadAlloc_0202bde4(u32 data, int alignMode, int kind)
 {
     u8 file[0x48];
     u32 size;

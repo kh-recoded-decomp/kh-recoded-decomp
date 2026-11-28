@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern void FreeSceneListObject(void);
+extern void FreeSceneListObject(u32 object);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 
 extern u32 gMessageWindowWork;
@@ -11,7 +11,7 @@ void ReleaseMessageWindowWork(void)
 
     context = gMessageWindowWork;
     if (*(u32 *)(gMessageWindowWork + 0xd4) != 0) {
-        FreeSceneListObject();
+        FreeSceneListObject(*(u32 *)(gMessageWindowWork + 0xd4));
         *(u32 *)(context + 0xd4) = 0;
     }
     NNSi_FndFreeFromDefaultHeap((void *)*(u32 *)(context + 0xd0));

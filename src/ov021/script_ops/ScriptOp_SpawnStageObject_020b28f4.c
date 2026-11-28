@@ -58,7 +58,7 @@ extern u16 func_ov021_020b0508(void *context, u32 mode, void *operand, VecFx32 *
 extern void func_01ff88c4(void *dest, u32 value, u32 size);
 extern u16 GetLargeRecordIndex_0209c26c(FieldPlayer *player);
 extern int SpawnStageObjectActor_02096ae0(void *eventRecord, SpawnParams *params, VecFx32 *position);
-extern StageLink *GetStageController_0209c120(void);
+extern StageLink *GetStageController_0209c120(u32 id);
 extern StageActor *GetStageActor_0209c040(int id);
 extern void UpdateActorController_020980fc(StageLink *controller);
 
@@ -74,6 +74,7 @@ s32 ScriptOp_SpawnStageObject_020b28f4(void *context, SpawnCommand *cmd)
     u16 flags;
     BOOL attach;
     StageLink *controller;
+    int spawned;
     SpawnParams params;
     VecFx32 position;
 
@@ -96,10 +97,11 @@ s32 ScriptOp_SpawnStageObject_020b28f4(void *context, SpawnCommand *cmd)
     params.attach = attach;
     params.align = (flags & 0x10) ? TRUE : FALSE;
     params.walkerKind = *(u16 *)(gameData + 0x18eb8);
-    if (!SpawnStageObjectActor_02096ae0(eventRecord, &params, &position)) {
+    spawned = SpawnStageObjectActor_02096ae0(eventRecord, &params, &position);
+    if (!spawned) {
         return 0;
     }
-    controller = GetStageController_0209c120();
+    controller = GetStageController_0209c120(spawned);
     if (controller == NULL) {
         return 0;
     }

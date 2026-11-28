@@ -57,7 +57,7 @@ extern int ProcessTargetHitEntries_020d012c(Actor *actor, AnimEntry *target, Slo
 extern BOOL UpdateActionPhase_020d0294(Actor *actor, AnimEntry *data, int which);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
 extern int func_ov021_020a8ca0(MarkerRequest *request, int groupId);
-extern BOOL IsGroupMemberActive_020a8d1c(int groupId);
+extern BOOL IsGroupMemberActive_020a8d1c(int groupId, int index);
 extern void StopAndClearSoundEmitter_020a8e14(int groupId, int index);
 extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 
@@ -73,7 +73,7 @@ void UpdateTimedMarkerAction_020d42b4(Actor *actor)
     InitSlotEntryFromRecord_020d1a68(&slot, entry, 0, record, actor->player);
     groupId = *record->groupId;
     if (actor->frame >= record->endFrame) {
-        if (record->markerSlot != -1 && IsGroupMemberActive_020a8d1c(groupId)) {
+        if (record->markerSlot != -1 && IsGroupMemberActive_020a8d1c(groupId, record->markerSlot)) {
             StopAndClearSoundEmitter_020a8e14(groupId, record->markerSlot);
             record->markerSlot = -1;
         }

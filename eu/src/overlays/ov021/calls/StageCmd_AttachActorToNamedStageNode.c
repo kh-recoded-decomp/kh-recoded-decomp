@@ -14,7 +14,7 @@ u32 StageCmd_AttachActorToNamedStageNode(u32 self, int args)
     u32 factor;
     u32 value;
 
-    resolvedA = ResolveTaggedValueRef();
+    resolvedA = ResolveTaggedValueRef(self, args);
     resolvedB = ResolveTaggedValueRef(self, args + 8);
     resolvedC = ResolveTaggedValueRef(self, args + 0x10);
     resolvedA = ResolveStageActorRef(self, *(u32 *)(resolvedA + 4));
@@ -25,7 +25,7 @@ u32 StageCmd_AttachActorToNamedStageNode(u32 self, int args)
     if (resolvedB == 0) {
         return 0;
     }
-    factor = GetLargeRecordIndex();
+    factor = GetLargeRecordIndex(resolvedB);
     value = ResolveStageScriptCommandDataOffset(self, *(u32 *)(resolvedC + 4));
     AttachActorToStageNode(resolvedA, factor, value, 0);
     return 0;

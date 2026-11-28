@@ -9,10 +9,10 @@ extern unsigned int Camera_Update();
 void UpdateActiveSubModeCamera(int value) {
   switch(*gActiveSubModeState) {
   case 0:
-    Camera_Update();
+    Camera_Update(value);
     return;
   case 1:
-    CommitCameraFrame();
+    CommitCameraFrame(value);
     return;
   case 2:
     UpdateCameraBasisAndCommit(value);

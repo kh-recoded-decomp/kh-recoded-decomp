@@ -6,13 +6,14 @@ extern void func_0200494c(int state);
 extern void func_02002af8(void *queue);
 extern void func_0200a200(void *file);
 extern int func_0200a67c(void *archive, int arg);
-extern void func_0200a828(void);
+extern void func_0200a828(void *command);
 
 void CompleteFileTransfer_0200b178(void *context, int result)
 {
     char *file = *(char **)((char *)context + 8);
     unsigned int *status = (unsigned int *)(file + 0xc);
     int state;
+    void *next;
 
     if ((*status & 4) != 0) {
         state = func_02004938();
@@ -24,8 +25,9 @@ void CompleteFileTransfer_0200b178(void *context, int result)
     }
 
     func_0200a200(file);
-    if (func_0200a67c(context, 1) == 0) {
+    next = (void *)func_0200a67c(context, 1);
+    if (next == 0) {
         return;
     }
-    func_0200a828();
+    func_0200a828(next);
 }

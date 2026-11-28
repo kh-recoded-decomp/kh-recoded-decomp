@@ -88,7 +88,7 @@ extern void func_0204d8d0(int bank, int soundId);
 extern BOOL func_ov001_02086618(FieldObject *object, int arg, VecFx32 *direction);
 extern BOOL func_ov001_02086534(FieldObject *object, int arg, VecFx32 *direction, fx32 threshold);
 extern void func_ov021_020a8ab4(EffectRequest *request);
-extern VecFx32 *func_ov001_0206dc60(void);
+extern VecFx32 *func_ov001_0206dc60(int index);
 extern void func_ov021_020a8ca0(EffectRequest *request, int bank);
 
 void FieldObject_HandleContact_020a33b8(void *arg0, void *arg1, VecFx32 *direction, Contact *contact, void *userData,
@@ -152,7 +152,7 @@ void FieldObject_HandleContact_020a33b8(void *arg0, void *arg1, VecFx32 *directi
         effect.unk_00 = 0;
         effect.unk_25 = 0;
         effect.unk_24 = 0;
-        effect.position = *func_ov001_0206dc60();
+        effect.position = *func_ov001_0206dc60(0);
         effect.unk_28 = 0;
         effect.soundId = 0x36;
         func_ov021_020a8ca0(&effect, manager->effectBank);

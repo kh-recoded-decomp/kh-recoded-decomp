@@ -17,7 +17,7 @@ typedef struct {
     s16 slots[8];
 } EffectObj;
 
-extern void func_ov021_020ab2f0(EffectObj *obj);
+extern void func_ov021_020ab2f0(EffectObj *obj, s32 trackSet);
 
 void AdvanceToSecondPhase_020ab5f0(EffectObj *obj)
 {
@@ -29,7 +29,7 @@ void AdvanceToSecondPhase_020ab5f0(EffectObj *obj)
     }
     obj->timer = 0;
     if (params->unk_4C >= 0) {
-        func_ov021_020ab2f0(obj);
+        func_ov021_020ab2f0(obj, params->unk_4C);
         if (!(params->flags & 0x400)) {
             for (i = 0; i < 8; i++) {
                 obj->slots[i] = -1;

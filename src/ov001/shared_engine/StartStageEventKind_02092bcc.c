@@ -114,7 +114,7 @@ extern void ZeroActorSubStruct_02092790(void *aux);
 extern void func_ov001_02091ac0(StageActor *actor, u32 firstId, u32 secondId, int flags);
 extern void FindStageAttachPoint_02097890(StageEvent *event, u32 key, AttachPoint *out);
 extern u16 FindStageObjectByOwner_020995c4(u16 slot, u32 owner);
-extern StageRecord *GetStageObjectRecord_0209c0a0(void);
+extern StageRecord *GetStageObjectRecord_0209c0a0(u32 id);
 extern void BindSlotToSourceCell_020926a4(void *aux, void *cell);
 extern u16 SpawnStageObjectActor_02096ae0(StageEvent *event, SpawnRequest *request, int flags);
 extern StageController *GetStageController_0209c120(u16 slot);
@@ -193,8 +193,7 @@ void StartStageEventKind_02092bcc(StageEvent *event, int kind)
     FindStageAttachPoint_02097890(event, info->attachKey, &point);
     switch (info->action) {
     case 2:
-        FindStageObjectByOwner_020995c4(info->objectId, 1);
-        BindSlotToSourceCell_020926a4(aux, GetStageObjectRecord_0209c0a0()->cell);
+        BindSlotToSourceCell_020926a4(aux, GetStageObjectRecord_0209c0a0(FindStageObjectByOwner_020995c4(info->objectId, 1))->cell);
         break;
     case 1: {
         u16 mirrored = info->mirrored;

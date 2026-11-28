@@ -35,7 +35,7 @@ typedef struct FieldState {
 } FieldState;
 
 extern FieldState *data_ov035_020bc4e0;
-extern u32 func_ov001_02087214(void);
+extern u32 func_ov001_02087214(int listId);
 extern FieldObject *func_ov001_0208635c(u32 list, u16 objectId);
 extern void func_ov019_020a3588(FieldObject *object, BOOL visible);
 
@@ -52,7 +52,7 @@ void SwitchAreaObjects_020bc650(void)
     if (tracker->objectListId < 0) {
         return;
     }
-    list = func_ov001_02087214();
+    list = func_ov001_02087214(tracker->objectListId);
     previousArea = tracker->previousArea;
     if (tracker->currentArea == previousArea) {
         return;

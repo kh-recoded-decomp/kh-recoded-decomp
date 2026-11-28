@@ -187,7 +187,7 @@ void RedrawShopMenu(ItemMenu *menu)
                 s16 remaining = menu->visibleRows;
                 s16 y = 3;
                 s16 row = 0;
-                int shownId = GetItemMenuEntryInfo(menu)->id;
+                int shownId = GetItemMenuEntryInfo(menu, menu->cursor)->id;
 
                 SetPackedBit(menu->seenBits, shownId);
                 do {

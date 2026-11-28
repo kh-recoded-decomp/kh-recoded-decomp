@@ -24,7 +24,7 @@ void SelectionPanel_CommitDestination(void) {
       EnterSceneSlot(selection,*(u32 *)(menu + 0xbc4));
       break;
     case 2:
-      PlayFieldTrackSet();
+      PlayFieldTrackSet(selection);
       break;
     case 3:
       EnterSceneSlotAtSpawn(selection,*(u32 *)(menu + 0xbc4));

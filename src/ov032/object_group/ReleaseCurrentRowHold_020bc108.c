@@ -12,7 +12,7 @@ typedef struct {
 
 extern u8 *func_ov032_020bbc78(void *group);
 extern RowEntry *func_ov032_020bbc60(void *group);
-extern void func_ov032_020bbfc4(void *group);
+extern void func_ov032_020bbfc4(void *group, u32 target);
 
 void ReleaseCurrentRowHold_020bc108(void *group)
 {
@@ -30,6 +30,6 @@ void ReleaseCurrentRowHold_020bc108(void *group)
         expired = TRUE;
     }
     if (row->current != target || expired) {
-        func_ov032_020bbfc4(group);
+        func_ov032_020bbfc4(group, target);
     }
 }

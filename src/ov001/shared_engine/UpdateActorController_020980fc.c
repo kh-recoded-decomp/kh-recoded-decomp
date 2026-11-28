@@ -51,7 +51,7 @@ extern ControllerStateFunc data_ov001_020a02f8[];
 extern StageActor *GetStageActor_0209c040(int id);
 extern StageEvent *GetStageEventRecord_0209c0ec(u32 id);
 extern u32 GetGlobalScaleValue_0209c3cc(void);
-extern void func_ov021_020b4b9c(void *motion);
+extern void func_ov021_020b4b9c(void *motion, u16 overrideId);
 extern void func_ov001_020902e0(StageActor *actor);
 
 void UpdateActorController_020980fc(ActorController *controller)
@@ -75,7 +75,7 @@ void UpdateActorController_020980fc(ActorController *controller)
         return;
     }
     if (actor->motionActive != 0) {
-        func_ov021_020b4b9c(actor->motion);
+        func_ov021_020b4b9c(actor->motion, actor->motionActive);
     }
     if (controller->timer > 0) {
         controller->timer -= GetGlobalScaleValue_0209c3cc();
