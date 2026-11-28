@@ -9,9 +9,10 @@ typedef struct WirelessHelper {
 
 extern WirelessHelper data_ov015_0207e980;
 
-void WH_SetError_020737d4(int code)
+int WH_SetError_020737d4(int code)
 {
     if ((u32)(data_ov015_0207e980.sysState - 9) > 1) {
         data_ov015_0207e980.errorCode = code;
     }
+    return code;
 }

@@ -8,7 +8,7 @@ typedef struct {
     int kind;
 } KindObject;
 
-void ResetKindDirection_020a1ebc(KindObject *obj)
+KindObject *ResetKindDirection_020a1ebc(KindObject *obj)
 {
     switch (obj->kind) {
     case 3:
@@ -22,4 +22,5 @@ void ResetKindDirection_020a1ebc(KindObject *obj)
         break;
     }
     obj->timer = 0;
+    return obj;
 }

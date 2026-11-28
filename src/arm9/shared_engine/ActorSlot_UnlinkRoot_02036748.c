@@ -13,12 +13,12 @@ typedef struct {
 
 extern ActorRegistry *g_actorRegistry_0206083c;
 
-void ActorSlot_UnlinkRoot_02036748(ActorSlot *slot)
+ActorSlot *ActorSlot_UnlinkRoot_02036748(ActorSlot *slot)
 {
     ActorRegistry *registry;
 
     if ((slot->flags & 2) == 0) {
-        return;
+        return slot;
     }
     slot->flags &= 0xfff5;
     registry = g_actorRegistry_0206083c;
@@ -33,4 +33,5 @@ void ActorSlot_UnlinkRoot_02036748(ActorSlot *slot)
     }
     slot->prev = NULL;
     slot->next = NULL;
+    return slot;
 }

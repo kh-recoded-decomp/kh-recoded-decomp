@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-void MIi_CpuCopy16(const void *source, void *destination, u32 size)
+const void *MIi_CpuCopy16(const void *source, void *destination, u32 size)
 {
     u32 offset = 0;
 
@@ -11,4 +11,5 @@ copyNextHalfword:
         offset += sizeof(u16);
         goto copyNextHalfword;
     }
+    return source;
 }

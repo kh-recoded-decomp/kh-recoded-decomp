@@ -7,9 +7,10 @@ typedef struct {
     s32 modeTimer;
 } MenuScene;
 
-void SetSceneMode_020c173c(s32 mode, MenuScene *scene)
+s32 SetSceneMode_020c173c(s32 mode, MenuScene *scene)
 {
     scene->mode = mode;
     scene->modeStep = 0;
     scene->modeTimer = 0;
+    return mode;
 }

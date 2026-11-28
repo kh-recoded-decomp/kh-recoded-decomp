@@ -5,7 +5,7 @@
 /* The zero and unit coefficients share the caller-clobbered r3 in this leaf. */
 register fx32 sMatrixBasis __asm("r3");
 
-void MTX_RotY33_(MtxFx33 *matrix, fx32 sine, fx32 cosine)
+MtxFx33 *MTX_RotY33_(MtxFx33 *matrix, fx32 sine, fx32 cosine)
 {
     /* Keep the SDK initializer's field writes in order. */
     volatile MtxFx33 *output = matrix;
@@ -23,4 +23,5 @@ void MTX_RotY33_(MtxFx33 *matrix, fx32 sine, fx32 cosine)
     output->_20 = sine;
     output->_02 = negativeSine;
     output->_11 = sMatrixBasis;
+    return matrix;
 }

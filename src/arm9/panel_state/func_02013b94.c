@@ -1,1 +1,3 @@
-void func_02013b94(void) {}
+void *func_02013b94(void *arg) {
+    return arg;
+}

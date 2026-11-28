@@ -8,11 +8,12 @@ typedef struct {
     u32 param2;
 } Panel;
 
-void SetPanelState_02061db0(Panel *panel, s32 state, u32 param1, u32 param2)
+Panel *SetPanelState_02061db0(Panel *panel, s32 state, u32 param1, u32 param2)
 {
     if (state != -1) {
         panel->state = state;
     }
     panel->param1 = param1;
     panel->param2 = param2;
+    return panel;
 }

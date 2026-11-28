@@ -1,4 +1,4 @@
-void MTX_RotX33_01ff9220(int *mtx, int sinv, int cosv)
+int *MTX_RotX33_01ff9220(int *mtx, int sinv, int cosv)
 {
     mtx[0] = 0x1000;
     mtx[1] = 0;
@@ -9,4 +9,5 @@ void MTX_RotX33_01ff9220(int *mtx, int sinv, int cosv)
     mtx[6] = 0;
     mtx[7] = -sinv;
     mtx[8] = cosv;
+    return mtx;
 }

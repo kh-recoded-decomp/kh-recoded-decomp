@@ -18,7 +18,7 @@ typedef struct {
     FieldLink *link;
 } FieldObject;
 
-void UpdateFieldObjectHighlight(FieldObject *obj, BOOL visible)
+FieldObject *UpdateFieldObjectHighlight(FieldObject *obj, BOOL visible)
 {
     BOOL highlight;
 
@@ -50,4 +50,5 @@ void UpdateFieldObjectHighlight(FieldObject *obj, BOOL visible)
         obj->attributes &= ~0x10;
         obj->attributes &= ~8;
     }
+    return obj;
 }

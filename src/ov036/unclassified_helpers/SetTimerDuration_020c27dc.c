@@ -7,7 +7,8 @@ typedef struct TimerNode {
     int elapsed;
 } TimerNode;
 
-void SetTimerDuration_020c27dc(TimerNode *node, int duration) {
+TimerNode *SetTimerDuration_020c27dc(TimerNode *node, int duration) {
     node->duration = duration;
     node->elapsed = 0;
+    return node;
 }

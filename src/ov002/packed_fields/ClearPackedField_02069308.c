@@ -27,7 +27,7 @@ typedef struct PackedFields {
 } PackedFields;
 
 
-void ClearPackedField_02069308(PackedFields *fields, int fieldIndex, int matchIndex)
+PackedFields *ClearPackedField_02069308(PackedFields *fields, int fieldIndex, int matchIndex)
 {
     switch (fieldIndex) {
     case 0: fields->field0 = 0; break;
@@ -62,4 +62,5 @@ void ClearPackedField_02069308(PackedFields *fields, int fieldIndex, int matchIn
     case 20: fields->field20 = 0; break;
     case 21: fields->field21 = 0; break;
     }
+    return fields;
 }

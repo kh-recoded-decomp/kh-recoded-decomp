@@ -207,10 +207,11 @@ typedef struct NNSG3dVisAnmResult_ {
 } NNSG3dVisAnmResult;
 
 /* ClearSbcCallback_020188b8 -- NitroSystem kernel.c: NNS_G3dRenderObjResetCallBack. */
-void ClearSbcCallback_020188b8 (NNSG3dRenderObj * pRenderObj)
+NNSG3dRenderObj *ClearSbcCallback_020188b8(NNSG3dRenderObj * pRenderObj)
 {
 
     pRenderObj->cbFunc = NULL;
     pRenderObj->cbCmd = 0;
     pRenderObj->cbTiming = 0;
+    return pRenderObj;
 }

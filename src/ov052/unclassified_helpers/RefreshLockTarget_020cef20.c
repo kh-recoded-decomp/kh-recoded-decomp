@@ -20,7 +20,7 @@ typedef struct {
     LockState state;
 } Actor;
 
-void RefreshLockTarget_020cef20(Actor *actor)
+Actor *RefreshLockTarget_020cef20(Actor *actor)
 {
     LockState *state = &actor->state;
     LockOnInfo *lock = &actor->lock;
@@ -35,4 +35,5 @@ void RefreshLockTarget_020cef20(Actor *actor)
             }
         }
     }
+    return actor;
 }

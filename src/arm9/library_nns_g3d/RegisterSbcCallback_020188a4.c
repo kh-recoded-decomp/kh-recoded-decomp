@@ -306,10 +306,11 @@ typedef struct NNSG3dVisAnmResult_ {
 } NNSG3dVisAnmResult;
 
 /* RegisterSbcCallback_020188a4 -- NitroSystem kernel.c: NNS_G3dRenderObjSetCallBack. */
-void RegisterSbcCallback_020188a4 (NNSG3dRenderObj * pRenderObj, NNSG3dSbcCallBackFunc func, u8 *, u8 cmd, NNSG3dSbcCallBackTiming timing)
+NNSG3dRenderObj *RegisterSbcCallback_020188a4(NNSG3dRenderObj * pRenderObj, NNSG3dSbcCallBackFunc func, u8 *, u8 cmd, NNSG3dSbcCallBackTiming timing)
 {
 
     pRenderObj->cbFunc = func;
     pRenderObj->cbCmd = cmd;
     pRenderObj->cbTiming = (u8)timing;
+    return pRenderObj;
 }

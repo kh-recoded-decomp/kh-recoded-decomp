@@ -13,13 +13,14 @@ typedef struct {
     u8 count;
 } EntryGroup;
 
-void ResetEntryStates_020aafe4(EntryGroup *group) {
+EntryGroup *ResetEntryStates_020aafe4(EntryGroup *group) {
     int i;
 
     if (group == NULL) {
-        return;
+        return group;
     }
     for (i = 0; i < group->count; i++) {
         group->entries[i].state = -1;
     }
+    return group;
 }

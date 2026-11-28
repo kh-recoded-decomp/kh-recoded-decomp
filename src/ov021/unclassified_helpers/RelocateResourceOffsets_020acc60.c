@@ -12,7 +12,7 @@ typedef struct ResHeader {
     u8 *extra;
 } ResHeader;
 
-void RelocateResourceOffsets_020acc60(ResHeader *header)
+ResHeader *RelocateResourceOffsets_020acc60(ResHeader *header)
 {
     ResEntry *entry;
     int i;
@@ -25,4 +25,5 @@ void RelocateResourceOffsets_020acc60(ResHeader *header)
         entry->data = header->dataBase + (u32)entry->data;
         entry++;
     }
+    return header;
 }
