@@ -4,6 +4,16 @@ typedef unsigned long u32;
 #define ENC_VAL_1 0x1000
 #define ADDR_PLUS_ADDEND(ref, addend) ((u32)(&ref + ((addend) / sizeof(ref))))
 
+/* The integrity checks compare the first 16 bytes of each decryption wrapper
+ * with the ARM instructions DS Protect put there. With CodeWarrior on the DS the
+ * wrapper itself is those bytes; any other build compiles it to something else,
+ * so the checks read the wrapper's ARM code at its DS address in overlay 104. */
+#if defined(__MWERKS__)
+#define DSPROT_WRAPPER(wrapper, dsAddress) wrapper
+#else
+#define DSPROT_WRAPPER(wrapper, dsAddress) (*(const u8 (*)[16])(dsAddress))
+#endif
+
 #define PRIME_TRUE 251
 #define PRIME_FALSE 241
 #define PRIME_INTEGRITY 181

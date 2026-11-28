@@ -65,6 +65,13 @@ extern void func_0203d8fc(const PenetrationResult *result, void *contact, u32 fl
 
 BOOL TestCylinderAgainstCylinder_020410a0(CylinderShapeRef *refA, CylinderShapeRef *refB, void *contact, u32 flags)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+    VecFx32 portResult3;
+#endif
     CollisionCylinder *cylA = refA->cylinder;
     CollisionCylinder *cylB = refB->cylinder;
     BOOL isCapsule = refA->kind == 3;
@@ -91,7 +98,12 @@ BOOL TestCylinderAgainstCylinder_020410a0(CylinderShapeRef *refA, CylinderShapeR
 
     parallel = IsNearlyZeroVec_0203f534(&cross);
     if (parallel) {
+#if defined(__MWERKS__)
         axis = ComputeVectorRejection_02040aec(&delta, &NormalizeVectorInto_0203f580(&halfA));
+#else
+        portResult0 = NormalizeVectorInto_0203f580(&halfA);
+        axis = ComputeVectorRejection_02040aec(&delta, &portResult0);
+#endif
         if (IsNearlyZeroVec_0203f534(&axis)) {
             axis = GetPerpendicularVec_0204ad4c(&halfA);
         }
@@ -117,8 +129,19 @@ BOOL TestCylinderAgainstCylinder_020410a0(CylinderShapeRef *refA, CylinderShapeR
             halves[0] = &halfA;
             halves[1] = &halfB;
             for (i = 0; i < 2; i++) {
+#if defined(__MWERKS__)
                 VecFx32 rejA = ComputeVectorRejection_02040aec(&AddVecFx32Into_0203f980(&delta, &NegateVecFx32Into_0203f9b0(halves[(u8)(i ^ 1)])), axes[i]);
+#else
+                portResult1 = NegateVecFx32Into_0203f9b0(halves[(u8)(i ^ 1)]);
+                portResult2 = AddVecFx32Into_0203f980(&delta, &portResult1);
+                VecFx32 rejA = ComputeVectorRejection_02040aec(&portResult2, axes[i]);
+#endif
+#if defined(__MWERKS__)
                 VecFx32 rejB = ComputeVectorRejection_02040aec(&AddVecFx32Into_0203f980(&delta, halves[(u8)(i ^ 1)]), axes[i]);
+#else
+                portResult3 = AddVecFx32Into_0203f980(&delta, halves[(u8)(i ^ 1)]);
+                VecFx32 rejB = ComputeVectorRejection_02040aec(&portResult3, axes[i]);
+#endif
 
                 if (VEC_Mag_01ff9f28(&rejA) < VEC_Mag_01ff9f28(&rejB)) {
                     axis = NormalizeVecFx32Out_020416f8(&rejA);

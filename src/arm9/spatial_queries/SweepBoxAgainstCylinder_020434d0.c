@@ -332,6 +332,12 @@ static inline fx32 FxMul(fx32 a, fx32 b)
 
 BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *cylinderRef, void *contact, u32 flags, const VecFx32 *velocity, s8 j, fx32 cosine)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+#endif
     CollisionBox *box = *boxRef;
     BOOL isCapsule = cylinderRef->kind == 3;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
@@ -564,7 +570,13 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
                 if (Abs(along) < halfLength) {
                     if (Abs(VEC_DotProduct_01ff9e6c(&dir, &axis)) > 0xff0) {
                         fx32 mag;
+#if defined(__MWERKS__)
                         horizRef = &SubtractVec(&toCorner, &ScaleUp(axis, along, vertical));
+#else
+                        portResult0 = ScaleUp(axis, along, vertical);
+                        portResult1 = SubtractVec(&toCorner, &portResult0);
+                        horizRef = &portResult1;
+#endif
                         horiz = *horizRef;
                         mag = VEC_Mag_01ff9f28(&horiz);
                         if (mag < 0x10) {
@@ -598,7 +610,12 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
                 } else if (isCapsule) {
                     fx32 tipDot;
                     fx32 mag;
+#if defined(__MWERKS__)
                     tipRef = &func_0204b834(halfLength * -Sign(along), &axis, &toCorner, vertical);
+#else
+                    portResult2 = func_0204b834(halfLength * -Sign(along), &axis, &toCorner, vertical);
+                    tipRef = &portResult2;
+#endif
                     tip = *tipRef;
                     tipDot = VEC_DotProduct_01ff9e6c(&tip, &dir);
                     tipRelRef = SubtractScaledRef(&tip, dirRef, tipDot);

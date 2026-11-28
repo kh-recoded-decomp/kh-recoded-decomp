@@ -11,11 +11,26 @@ typedef unsigned int u32;
 #define CHUNK_BYTES   0xc34
 #define OFFSET_MASK   0x3fff
 
+/* The reader table is the game's own: C functions taking `this` first, with two
+   destructor slots (+0 complete, +4 deleting) ahead of Seek, as CodeWarrior and
+   the Itanium C++ ABI lay out a virtual destructor. MSVC uses one slot and
+   __thiscall, so it gets the slots and the calling convention spelled out. */
+#if defined(_MSC_VER)
+#define MOBICLIP_CALL __cdecl
+#else
+#define MOBICLIP_CALL
+#endif
+
 class MobiClipReaderRef {
 public:
+#if defined(_MSC_VER)
+    virtual void MOBICLIP_CALL DestroyComplete();
+    virtual void MOBICLIP_CALL DestroyDeleting();
+#else
     virtual ~MobiClipReaderRef();
-    virtual int Seek(u32 nOffset);
-    virtual int Read(void *pDest, u32 nSize);
+#endif
+    virtual int MOBICLIP_CALL Seek(u32 nOffset);
+    virtual int MOBICLIP_CALL Read(void *pDest, u32 nSize);
 
     int pad0004;
     u32 nBase;

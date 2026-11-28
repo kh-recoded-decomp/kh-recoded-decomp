@@ -57,6 +57,13 @@ extern void NegateVecFx32_0204aa40(VecFx32 *vec);
 
 BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShapeRef *cylinderRef, CollisionHit *hit, u32 flags)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+    VecFx32 portResult3;
+#endif
     CollisionSphere *sphere = sphereRef->sphere;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
     VecFx32 axis = GetSegmentDirection_0203f950(cylinder);
@@ -70,7 +77,12 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
     if (dotCenter < dotStart - sphere->radius || dotCenter > dotEnd + sphere->radius) {
         return FALSE;
     }
+#if defined(__MWERKS__)
     toCenter = AddVecFx32Into_0203f980(&cylinder->start, &ScaleVecFx32_0203f4fc(&axis, dotCenter - dotStart));
+#else
+    portResult0 = ScaleVecFx32_0203f4fc(&axis, dotCenter - dotStart);
+    toCenter = AddVecFx32Into_0203f980(&cylinder->start, &portResult0);
+#endif
     VEC_Subtract_01ff9e3c(&toCenter, &sphere->center, &toCenter);
     sqDistance = Vec_DotSelf_0203f258(&toCenter);
     if ((dotCenter > dotStart) != (dotCenter > dotEnd)) {
@@ -140,11 +152,26 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
                             edge.x = excess;
                             edge.y = capDistance;
                             NormalizeVec2Fx32_0204a3e4(&edge);
+#if defined(__MWERKS__)
                             hit->normal = ScaleVecFx32_0203f4fc(&NormalizeVec_0203f580(&toCenter), -edge.x);
+#else
+                            portResult1 = NormalizeVec_0203f580(&toCenter);
+                            hit->normal = ScaleVecFx32_0203f4fc(&portResult1, -edge.x);
+#endif
                             if (distEnd < distStart) {
+#if defined(__MWERKS__)
                                 VEC_Add_01ff9e0c(&hit->normal, &ScaleVecFx32_0203f4fc(&axis, edge.y), &hit->normal);
+#else
+                                portResult2 = ScaleVecFx32_0203f4fc(&axis, edge.y);
+                                VEC_Add_01ff9e0c(&hit->normal, &portResult2, &hit->normal);
+#endif
                             } else {
+#if defined(__MWERKS__)
                                 VEC_Add_01ff9e0c(&hit->normal, &ScaleVecFx32_0203f4fc(&axis, -edge.y), &hit->normal);
+#else
+                                portResult3 = ScaleVecFx32_0203f4fc(&axis, -edge.y);
+                                VEC_Add_01ff9e0c(&hit->normal, &portResult3, &hit->normal);
+#endif
                             }
                         } else {
                             return TRUE;

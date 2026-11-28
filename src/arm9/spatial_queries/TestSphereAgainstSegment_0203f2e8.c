@@ -47,6 +47,10 @@ extern fx32 ComputeOneMinusSquareFraction_02049d6c(fx32 value);
 
 BOOL TestSphereAgainstSegment_0203f2e8(SphereShapeRef *sphereRef, SegmentShapeRef *segmentRef, CollisionHit *hit, u32 flags)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+#endif
     CollisionSphere *sphere = sphereRef->sphere;
     CollisionSegment *segment = segmentRef->segment;
     VecFx32 delta = SubtractVecFx32Into_0203f4a8(&sphere->center, &segment->start);
@@ -82,7 +86,12 @@ BOOL TestSphereAgainstSegment_0203f2e8(SphereShapeRef *sphereRef, SegmentShapeRe
     if (!(flags & 1)) {
         if (along <= length) {
             hit->depth = sphere->radius - perpendicular;
+#if defined(__MWERKS__)
             VEC_Subtract_01ff9e3c(&delta, &ScaleVecFx32_0203f4fc(&direction, cosine), &delta);
+#else
+            portResult0 = ScaleVecFx32_0203f4fc(&direction, cosine);
+            VEC_Subtract_01ff9e3c(&delta, &portResult0, &delta);
+#endif
             if (IsNearZeroVec_0203f534(&delta)) {
                 hit->normal = ComputeNormalizedCross_0203f548(&direction);
             } else {

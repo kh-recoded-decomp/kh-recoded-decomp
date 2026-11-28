@@ -8,9 +8,24 @@ struct MobiClipReaderRaw {
     u32 stateWord;
 };
 
+/* The reader table is the game's own: C functions taking `this` first, with two
+   destructor slots (+0 complete, +4 deleting) ahead of Seek, as CodeWarrior and
+   the Itanium C++ ABI lay out a virtual destructor. MSVC uses one slot and
+   __thiscall, so it gets the slots and the calling convention spelled out. */
+#if defined(_MSC_VER)
+#define MOBICLIP_CALL __cdecl
+#else
+#define MOBICLIP_CALL
+#endif
+
 class MobiClipReader {
 public:
+#if defined(_MSC_VER)
+    virtual void MOBICLIP_CALL DestroyComplete();
+    virtual void MOBICLIP_CALL DestroyDeleting();
+#else
     virtual ~MobiClipReader();
+#endif
 };
 
 extern "C" {
@@ -43,7 +58,11 @@ void *createMovieStream_020a91a0(void *pFile, int slotCount)
     }
 
     if (func_ov022_020aa130(pReader, pFile) == 0) {
+#if defined(_MSC_VER)
+        ((MobiClipReader *)pReader)->DestroyDeleting();
+#else
         delete (MobiClipReader *)pReader;
+#endif
         return 0;
     }
 

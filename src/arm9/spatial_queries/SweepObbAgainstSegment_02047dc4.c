@@ -53,13 +53,22 @@ extern VecFx32 func_0204b604(s32 count, ...);
 
 BOOL SweepObbAgainstSegment_02047dc4(OrientedBox **boxRef, SegmentShapeRef *segmentRef, void *contact, u32 flags, const VecFx32 *velocity)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+#endif
     OrientedBox *box = *boxRef;
     CollisionSegment *segment = segmentRef->segment;
 
     if (!(flags & 8)) {
         SegmentShapeRef swappedRef;
         CollisionSegment moved = *segment;
+#if defined(__MWERKS__)
         moved.end = AddVecFx32Out_02047f98(&moved.end, &NegateVecFx32Out_02047fc8(velocity));
+#else
+        portResult0 = NegateVecFx32Out_02047fc8(velocity);
+        moved.end = AddVecFx32Out_02047f98(&moved.end, &portResult0);
+#endif
         swappedRef.segment = &moved;
         return func_0203b59c(&swappedRef, boxRef, contact, ~flags & 1);
     }

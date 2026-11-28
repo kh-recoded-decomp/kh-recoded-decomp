@@ -99,6 +99,13 @@ extern VecFx32 func_0204b604(s32 count, ...);
 
 BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderShapeRef *cylinderRef, void *contact, u32 flags, const VecFx32 *velocity)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+    CollisionLine portResult3;
+#endif
     u8 i;
     CollisionSegment *segment = segmentRef->segment;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
@@ -168,8 +175,19 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
                     fx32 extent;
 
                     if (func_02048ac4(&side)) {
+#if defined(__MWERKS__)
                         VecFx32 rejA = ComputeVectorRejection_02040aec(&AddVecFx32Out_02047f98(&delta, &NegateVecFx32Out_02047fc8(halves[other])), ownAxis);
+#else
+                        portResult0 = NegateVecFx32Out_02047fc8(halves[other]);
+                        portResult1 = AddVecFx32Out_02047f98(&delta, &portResult0);
+                        VecFx32 rejA = ComputeVectorRejection_02040aec(&portResult1, ownAxis);
+#endif
+#if defined(__MWERKS__)
                         VecFx32 rejB = ComputeVectorRejection_02040aec(&AddVecFx32Out_02047f98(&delta, halves[other]), ownAxis);
+#else
+                        portResult2 = AddVecFx32Out_02047f98(&delta, halves[other]);
+                        VecFx32 rejB = ComputeVectorRejection_02040aec(&portResult2, ownAxis);
+#endif
 
                         if (VEC_Mag_01ff9f28(&rejA) < VEC_Mag_01ff9f28(&rejB)) {
                             axis = NormalizeVectorOut_0204840c(&rejA);
@@ -197,7 +215,12 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
 
                             disc.radius = cylinder->radius;
                             disc.normal = dirB;
+#if defined(__MWERKS__)
                             func_0204970c(&delta, &disc, &func_02048bd0(&data_02053438, &dirA), &unitSide, &perp, velocity, gap, -func_02048ad8(dist), &axis);
+#else
+                            portResult3 = func_02048bd0(&data_02053438, &dirA);
+                            func_0204970c(&delta, &disc, &portResult3, &unitSide, &perp, velocity, gap, -func_02048ad8(dist), &axis);
+#endif
                             extent = ComputeDirectionalExtent_0203d718(cylinder, &dirB, halfLengthB * 2, &axis);
                         }
                     }

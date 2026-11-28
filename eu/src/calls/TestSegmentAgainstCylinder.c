@@ -45,6 +45,13 @@ extern VecFx32 AverageVecs(s32 count, ...);
 
 BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *cylinderRef, void *contact, u32 flags)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+    VecFx32 portResult3;
+#endif
     CollisionCylinder *segment = segmentRef->cylinder;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
     BOOL isCapsule = cylinderRef->kind == 3;
@@ -60,7 +67,12 @@ BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *
     u8 i;
 
     if (parallel) {
+#if defined(__MWERKS__)
         normal = ComputeVectorRejection(&delta, &NormalizeVectorInto(&segmentHalf));
+#else
+        portResult0 = NormalizeVectorInto(&segmentHalf);
+        normal = ComputeVectorRejection(&delta, &portResult0);
+#endif
         if (IsNearOrigin(&normal)) {
             GetPerpendicularVector(&normal, &segmentHalf);
         }
@@ -88,8 +100,19 @@ BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *
                 VecFx32 *axis = axes[i];
                 VecFx32 *otherHalf = halves[(u8)(i ^ 1)];
                 fx32 extent;
+#if defined(__MWERKS__)
                 VecFx32 toNear = ComputeVectorRejection(&AddVecFx32Into(&delta, &NegateVecFx32Into(otherHalf)), axis);
+#else
+                portResult1 = NegateVecFx32Into(otherHalf);
+                portResult2 = AddVecFx32Into(&delta, &portResult1);
+                VecFx32 toNear = ComputeVectorRejection(&portResult2, axis);
+#endif
+#if defined(__MWERKS__)
                 VecFx32 toFar = ComputeVectorRejection(&AddVecFx32Into(&delta, otherHalf), axis);
+#else
+                portResult3 = AddVecFx32Into(&delta, otherHalf);
+                VecFx32 toFar = ComputeVectorRejection(&portResult3, axis);
+#endif
                 if (VEC_Mag(&toNear) < VEC_Mag(&toFar)) {
                     normal = NormalizeVectorInto(&toNear);
                 } else {

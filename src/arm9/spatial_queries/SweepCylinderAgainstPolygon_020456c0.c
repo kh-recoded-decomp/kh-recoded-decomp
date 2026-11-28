@@ -323,6 +323,12 @@ static inline void SweepDisc(VecFx32 offset, const CollisionDisc *disc, const Co
 
 BOOL SweepCylinderAgainstPolygon_020456c0(CylinderShapeRef *cylinderRef, CollisionPolygon **polygonRef, SweepContact *contact, u32 flags, const VecFx32 *velocity)
 {
+#if !defined(__MWERKS__)
+    /* Named storage for the structure results whose address is taken below. */
+    VecFx32 portResult0;
+    VecFx32 portResult1;
+    VecFx32 portResult2;
+#endif
     BOOL isCapsule = 3 == cylinderRef->kind;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
     CollisionPolygon *polygon = *polygonRef;
@@ -480,9 +486,19 @@ BOOL SweepCylinderAgainstPolygon_020456c0(CylinderShapeRef *cylinderRef, Collisi
             } else {
                 s32 side;
                 s32 remaining;
+#if defined(__MWERKS__)
                 crossRef = &Normalized(&cross);
+#else
+                portResult0 = Normalized(&cross);
+                crossRef = &portResult0;
+#endif
                 crossUnit = *crossRef;
+#if defined(__MWERKS__)
                 radialRef = &GetNormalizedAxisRejectionMasked_0204bd6c(&dir, &polygon->edges[i].direction, vertical);
+#else
+                portResult1 = GetNormalizedAxisRejectionMasked_0204bd6c(&dir, &polygon->edges[i].direction, vertical);
+                radialRef = &portResult1;
+#endif
                 radial = *radialRef;
                 side = Sign(VEC_DotProduct_01ff9e6c(&radial, &offset));
                 projected = ScaleVec(*crossRef, VEC_DotProduct_01ff9e6c(&offset, &crossUnit));
@@ -522,7 +538,12 @@ BOOL SweepCylinderAgainstPolygon_020456c0(CylinderShapeRef *cylinderRef, Collisi
                 u8 nearest;
                 startOffset = SubtractVec(&cylinder->start, &polygon->edges[i].vertex);
                 endOffset = SubtractVec(&cylinder->end, &polygon->edges[i].vertex);
+#if defined(__MWERKS__)
                 perpRef = &GetUnitRejectionFromAxis_0204aea8(&dir, &polygon->edges[i].direction);
+#else
+                portResult2 = GetUnitRejectionFromAxis_0204aea8(&dir, &polygon->edges[i].direction);
+                perpRef = &portResult2;
+#endif
                 perp = *perpRef;
                 rejection[0] = RejectAlongEdge(&startOffset, (CollisionEdge *)polygon + i, VEC_DotProduct_01ff9e6c(&startOffset, &polygon->edges[i].direction));
                 rejection[1] = RejectAlongEdge(&endOffset, (CollisionEdge *)polygon + i, VEC_DotProduct_01ff9e6c(&endOffset, &polygon->edges[i].direction));

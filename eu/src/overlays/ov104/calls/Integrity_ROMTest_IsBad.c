@@ -3,7 +3,7 @@
 u32 Integrity_ROMTest_IsBad(void) {
     u8 *addr;
 
-    addr = (u8 *)ADDR_PLUS_ADDEND(RunEncrypted_ROMTest_IsBad, ENC_VAL_1) - (ENC_VAL_1 * 2);
+    addr = (u8 *)ADDR_PLUS_ADDEND(DSPROT_WRAPPER(RunEncrypted_ROMTest_IsBad, 0x020d30f4), ENC_VAL_1) - (ENC_VAL_1 * 2);
 
     return checkDecryptionWrapper(addr, PRIME_INTEGRITY * PRIME_FALSE, PRIME_INTEGRITY * PRIME_TRUE);
 }
