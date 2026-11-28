@@ -49,7 +49,7 @@ extern unsigned int SceneNode_Draw();
 extern unsigned int camera_commit_explicit_projection();
 extern unsigned int ActorSlot_GetFlagsByIndex();
 extern unsigned int ActorRegistry_GetEntityByIndex();
-extern unsigned int DispatchModeUpdate();
+extern unsigned int DispatchModeUpdate(int arg);
 
 void DrawTrackedActorSceneSlots(void) {
   int work;
@@ -83,7 +83,6 @@ void DrawTrackedActorSceneSlots(void) {
       }
       index = index + 1;
     } while (index < 5);
-    ActorChannel_SelectBuffer();
-    DispatchModeUpdate();
+    DispatchModeUpdate(ActorChannel_SelectBuffer());
   }
 }

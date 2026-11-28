@@ -1,6 +1,6 @@
-extern int Session_GetLocalPlayerIndex(void);
+extern int Session_GetLocalPlayerIndex(unsigned int value);
 
-int GetLocalPlayerIndex_0208696c(void)
+int GetLocalPlayerIndex_0208696c(unsigned int value)
 {
-    return (unsigned short)Session_GetLocalPlayerIndex();
+    return (unsigned short)Session_GetLocalPlayerIndex(value);
 }

@@ -22,7 +22,7 @@ typedef struct SceneWork {
 extern SceneWork *gTrophySceneWork;
 extern u16 gPadPressedStorage;
 
-extern int TrophyReport_GetState(void);
+extern int TrophyReport_GetState(u32 argument0);
 extern BOOL IsEntryFlagSet_020c22c4(int flagSet, int entryIndex);
 extern void SetEntryFlag_020c22f4(int flagSet, int entryIndex);
 extern void SetGlobalPackedBit(int bitIndex);
@@ -59,7 +59,7 @@ void MoveGridCursorRight(SceneWork *work)
     int page;
     int flagIndex;
 
-    if (TrophyReport_GetState() != 6) {
+    if (TrophyReport_GetState(work) != 6) {
         return;
     }
     if (work->isClosing == 0 && work->isLocked == 0) {

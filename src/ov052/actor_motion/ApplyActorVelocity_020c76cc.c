@@ -60,7 +60,7 @@ extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void func_02038e6c(PhysicsBody *body, int arg);
 extern void func_ov052_020c7c34(Actor *actor);
 extern int func_ov001_02067ed4(void);
-extern fx32 func_ov001_02068070(void);
+extern fx32 func_ov001_02068070(int index);
 extern void Obj_SetPosition_0203569c(void *object, const VecFx32 *position);
 extern void SyncLockOnAnimSpeed_020cc1fc(Actor *actor);
 extern u32 GetPlayerEntryCount_02050050(int player, u32 id);
@@ -139,8 +139,7 @@ void ApplyActorVelocity_020c76cc(Actor *actor)
     actor->flags &= ~1ULL;
     {
         fx32 ground;
-        func_ov001_02067ed4();
-        ground = func_ov001_02068070();
+        ground = func_ov001_02068070(func_ov001_02067ed4());
         pos = *func_ov052_020ceb54(actor);
         if (pos.y > ground) {
             pos.y = ground;

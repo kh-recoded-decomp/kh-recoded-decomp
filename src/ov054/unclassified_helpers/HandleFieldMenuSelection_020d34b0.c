@@ -28,7 +28,7 @@ extern MenuWork *data_ov054_020d3700;
 extern void *func_ov001_0206db78(u32 selection);
 extern BOOL HasFlagsAt0xc_020a751c(void *holder, u16 mask);
 extern int GetSelectedMenuEntryValue_02077f80(void);
-extern int ResolveEventVariant_02078948(void);
+extern int ResolveEventVariant_02078948(int eventId);
 extern void FieldMenu_TryOpenByMode_02077d64(void);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern BOOL TryRequestEnemyAction_020d64dc(u32 field, int kind, int entry);
@@ -50,7 +50,7 @@ BOOL HandleFieldMenuSelection_020d34b0(Actor *actor)
         entry = GetSelectedMenuEntryValue_02077f80();
         if (entry >= 0) {
             tick = FALSE;
-            variant = ResolveEventVariant_02078948();
+            variant = ResolveEventVariant_02078948(entry);
             switch (variant) {
             case 0xb7:
             case 0xb8:

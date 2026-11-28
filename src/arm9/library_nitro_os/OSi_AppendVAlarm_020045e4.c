@@ -25,7 +25,7 @@ typedef struct {
 } OSiVAlarmState;
 
 extern OSiVAlarmState data_02056eb0;
-extern void func_020046f4(void);
+extern void func_020046f4(OSVAlarm *alarm);
 
 void OSi_AppendVAlarm_020045e4(OSVAlarm *alarm)
 {
@@ -39,6 +39,6 @@ void OSi_AppendVAlarm_020045e4(OSVAlarm *alarm)
         tail->next = alarm;
     } else {
         data_02056eb0.head = alarm;
-        func_020046f4();
+        func_020046f4(alarm);
     }
 }

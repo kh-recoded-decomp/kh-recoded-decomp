@@ -7,7 +7,7 @@ typedef struct ActorWithCallback {
 
 extern int func_ov001_0206dc38(void);
 extern ActorWithCallback *func_ov001_0206db5c(int index);
-extern void func_ov058_020d6c78(void);
+extern void func_ov058_020d6c78(void *enemy);
 
 u32 Actor_BroadcastCallback_0208ef2c(void)
 {
@@ -20,7 +20,7 @@ u32 Actor_BroadcastCallback_0208ef2c(void)
     if (1 < count) {
         do {
             actor = func_ov001_0206db5c(index);
-            func_ov058_020d6c78();
+            func_ov058_020d6c78(actor);
             actor->callback(actor, 1);
             index = index + 1;
             count = func_ov001_0206dc38();

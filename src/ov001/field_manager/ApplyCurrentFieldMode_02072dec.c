@@ -11,12 +11,12 @@ typedef struct FieldManagerHandle {
 } FieldManagerHandle;
 
 extern FieldManagerHandle data_ov001_020a04a4;
-extern int func_ov001_020789b8(void);
+extern int func_ov001_020789b8(s32 id);
 extern void func_020cf0b4(void *state, int mode);
 
-void ApplyCurrentFieldMode_02072dec(void)
+void ApplyCurrentFieldMode_02072dec(s32 arg0)
 {
-    int mode = func_ov001_020789b8();
+    int mode = func_ov001_020789b8(arg0);
 
     func_020cf0b4(data_ov001_020a04a4.manager->modeState, mode);
 }

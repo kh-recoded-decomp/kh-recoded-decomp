@@ -7,14 +7,14 @@ typedef struct ObjectState {
     u32 flags;
 } ObjectState;
 
-extern void StackFieldObjectChain(void);
+extern void StackFieldObjectChain(void *obj);
 extern void GrantFieldObjectReward(ObjectState *obj);
 extern void AddSessionCounter(u32 param1, u32 param2);
 extern void SetFieldObjectActorEnabled(ObjectState *obj, u32 param2);
 
 void FinishFieldObjectAndMaybeGrantReward(ObjectState *obj, BOOL doReset)
 {
-    StackFieldObjectChain();
+    StackFieldObjectChain(obj);
     if ((obj->flags & 0x80) != 0) {
         obj->callback(obj);
     }

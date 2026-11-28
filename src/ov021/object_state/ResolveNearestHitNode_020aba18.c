@@ -43,7 +43,7 @@ typedef struct {
     u16 applyAll : 1;
 } HitOptions;
 
-extern VecFx32 *func_ov001_0206dc4c(void);
+extern VecFx32 *func_ov001_0206dc4c(int index);
 extern int Object_GetKindValue_0208744c(HitNode *node);
 extern BOOL func_ov021_020ac028(AttackInfo *attack, HitContact *contact, VecFx32 *position);
 extern HitResult func_ov021_020abb50(u32 owner, AttackInfo *attack, HitOptions *options, HitContact *contact, HitNode *node);
@@ -52,7 +52,7 @@ extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 
 BOOL ResolveNearestHitNode_020aba18(u32 owner, AttackInfo *attack, HitOptions *options, HitScan *scan)
 {
-    VecFx32 *origin = func_ov001_0206dc4c();
+    VecFx32 *origin = func_ov001_0206dc4c(owner);
     HitNode *found = NULL;
     HitNode *node = scan->pending;
     fx32 bestDistance = 0x7fffffff;

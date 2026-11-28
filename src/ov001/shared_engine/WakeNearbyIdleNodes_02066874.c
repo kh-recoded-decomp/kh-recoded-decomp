@@ -21,7 +21,7 @@ typedef struct {
 } SceneNodeList;
 
 extern SceneNodeList *data_ov001_020a0464;
-extern BOOL IsEntryFlag2Active_020642d0(void);
+extern BOOL IsEntryFlag2Active_020642d0(int index);
 extern VecFx32 *func_ov001_0206dc4c(int target);
 extern fx32 func_01ffa0f4(const VecFx32 *a, const VecFx32 *b);
 extern void SetNodeStateRandomDir_0206604c(SceneNode *node, int target);
@@ -30,7 +30,7 @@ void WakeNearbyIdleNodes_02066874(int target)
 {
     SceneNode *node;
 
-    if (IsEntryFlag2Active_020642d0()) {
+    if (IsEntryFlag2Active_020642d0(target)) {
         return;
     }
     for (node = data_ov001_020a0464->nodes; node != NULL; node = node->next) {

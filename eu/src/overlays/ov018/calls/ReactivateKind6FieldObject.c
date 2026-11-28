@@ -50,13 +50,13 @@ extern unsigned int TransitionRecordSlot();
 extern unsigned int ActorRegistry_GetEntityByIndex();
 extern unsigned int ResetKindDirection();
 extern unsigned int FieldObject_SetDisabled();
-extern unsigned int ResetKind6ObjectStateAndPose();
+extern unsigned int ResetKind6ObjectStateAndPose(int work);
 
 void ReactivateKind6FieldObject(int work) {
   ActorNode *actor;
   int slot;
 
-  ResetKind6ObjectStateAndPose();
+  ResetKind6ObjectStateAndPose(work);
   actor = ActorRegistry_GetEntityByIndex((u32)*(u8 *)(work + 0x32));
   RebindAnimTracks(&actor->flags_004,(int)*(char *)(work + 0x47),0);
   Flags16_ClearBit1(&actor->flags_004);

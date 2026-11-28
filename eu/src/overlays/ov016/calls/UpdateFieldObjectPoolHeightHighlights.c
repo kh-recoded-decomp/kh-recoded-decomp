@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern unsigned int GetEntryPoolObjectAtIndex();
-extern unsigned int IsNodeFlagBitClear();
+extern unsigned int IsNodeFlagBitClear(void *obj);
 extern unsigned int UpdateFieldObjectHighlight();
 
 void UpdateFieldObjectPoolHeightHighlights(int owner) {
@@ -15,7 +15,7 @@ void UpdateFieldObjectPoolHeightHighlights(int owner) {
   if (index < (int)(u32)*(u16 *)(entry + 0x3e)) {
     do {
       entry = GetEntryPoolObjectAtIndex(entry,index);
-      active = IsNodeFlagBitClear();
+      active = IsNodeFlagBitClear(entry);
       if (active != 0) {
         if (*(int *)(entry + 0x3c) + 0x1800 < 0x80) {
           UpdateFieldObjectHighlight(entry,0);

@@ -9,7 +9,7 @@ typedef struct Ov081State {
     u32 tweenActive : 1;
 } Ov081State;
 
-extern void *FX_Div_020c542c(Ov081State *state);
+extern void *FX_Div_020c542c(Ov081State *state, int denom);
 extern void CountUnlockedListEntries_020c5460(Ov081State *state, void *list, int *total, int *before);
 extern int SampleTweenValue_0205258c(void *tween, int *out);
 extern void *func_ov039_020bc1bc(void);
@@ -23,7 +23,7 @@ extern void func_0202e060(char *dst, const char *fmt);
 extern void func_ov081_020c5530(void *label, int a, const char *text, int b, int x, int y, int c, int d);
 extern const char data_020c5d5c[];
 
-void DrawListPageIndicator_020c5790(Ov081State *state)
+void DrawListPageIndicator_020c5790(Ov081State *state, int arg1)
 {
     int total;
     int before;
@@ -32,7 +32,7 @@ void DrawListPageIndicator_020c5790(Ov081State *state)
     void *screen;
     void *widget;
 
-    CountUnlockedListEntries_020c5460(state, FX_Div_020c542c(state), &total, &before);
+    CountUnlockedListEntries_020c5460(state, FX_Div_020c542c(state, arg1), &total, &before);
     if (total >= 2) {
         SampleTweenValue_0205258c(state->tween, &tweenValue);
         if (state->tweenActive) {

@@ -19,7 +19,7 @@ typedef struct {
     s32 loadBlockSize;
 } SndArc;
 
-extern int func_0200b408(FileId *fileId);
+extern int func_0200b408(FileId *fileId, const char *path);
 extern void func_0200b394(void *file);
 extern int func_0200b4d4(void *file, FileId fileId);
 extern int func_0200b52c(void *file, void *path, int flag);
@@ -38,7 +38,7 @@ void OpenSoundArchive_0201e780(SndArc *arc, void *filePath, void *heap, BOOL sym
     arc->unk_88 = 0;
     arc->unk_8c = 0;
 
-    if (func_0200b408(&arc->fileId) != 0) {
+    if (func_0200b408(&arc->fileId, filePath) != 0) {
         func_0200b394(arc->file);
         ok = func_0200b4d4(arc->file, arc->fileId);
         if (!ok) return;

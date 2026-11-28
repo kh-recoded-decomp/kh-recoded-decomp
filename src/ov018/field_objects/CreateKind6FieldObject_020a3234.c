@@ -36,7 +36,7 @@ typedef struct FieldObject {
     TouchHandler touch;
 } FieldObject;
 
-extern FieldObject *func_ov001_02086308(void *manager);
+extern FieldObject *func_ov001_02086308(void *manager, unsigned int kind);
 extern void ResetKindDirection_020a1ebc(FieldObject *obj);
 extern void AppendNodeToActiveList_02086fac(int kind, int objectId, int slot);
 extern int func_ov001_02063a38(void);
@@ -48,7 +48,7 @@ extern void func_ov031_020bc5e0(TouchHandler *handler);
 u8 CreateKind6FieldObject_020a3234(void *manager, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
                        s8 linkIndex, s8 linkGroup, fx32 speed)
 {
-    FieldObject *obj = func_ov001_02086308(manager);
+    FieldObject *obj = func_ov001_02086308(manager, objectId);
     ObjectDef *def = obj->def;
 
     obj->position = *position;

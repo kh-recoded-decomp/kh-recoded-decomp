@@ -6,7 +6,7 @@ extern u32 gOv028FieldSceneWorkStorage;
 extern s32 FX_Div(s32 numer, s32 denom);
 extern void StopSequencePlayersFrom2(void);
 extern void BeginScreenFadeOut(s32 value);
-extern void SetScreenFadeBrightnessStepFx12(void);
+extern void SetScreenFadeBrightnessStepFx12(u32 value);
 extern void *GetBoundedEntryField(s32 value);
 extern void SetFieldEntriesPaused(s32 value);
 extern void Camera_SetFlag18IfStandard(s32 value);
@@ -16,8 +16,7 @@ void BeginFieldSceneSlowdownTransition(void)
     void *self;
     ResetCallback callback;
 
-    FX_Div(0x10000, 0x40000);
-    SetScreenFadeBrightnessStepFx12();
+    SetScreenFadeBrightnessStepFx12(FX_Div(0x10000, 0x40000));
     BeginScreenFadeOut(2);
     SetFieldEntriesPaused(1);
     self = GetBoundedEntryField(0);

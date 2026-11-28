@@ -45,7 +45,7 @@ typedef char IconCellSizeCheck[(sizeof(IconCell) == 12) ? 1 : -1];
 
 extern void *GetMenuWork(void);
 extern void *GetPrimaryMenuElement(void);
-extern void SweepElements(void);
+extern void SweepElements(int param_1);
 extern void FreePointerIfSet(void **ptr);
 extern void DestroyAllContainerElements(void *container);
 extern void ReleaseIfMarked(void *container);
@@ -64,8 +64,7 @@ void ResetShopMenuGraphics(ShopMenu *menu)
     u32 *end;
     void *container = GetMenuWork();
 
-    GetPrimaryMenuElement();
-    SweepElements();
+    SweepElements(GetPrimaryMenuElement());
     FreePointerIfSet(&menu->ownedPointer);
     DestroyAllContainerElements(container);
     ReleaseIfMarked(container);

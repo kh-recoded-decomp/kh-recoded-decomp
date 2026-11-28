@@ -2,13 +2,13 @@
 
 extern unsigned int NNSi_FndAllocFromDefaultHeap();
 extern unsigned int MIi_CpuClearFast();
-extern unsigned int GetEntryPoolObjectAtIndex();
+extern unsigned int GetEntryPoolObjectAtIndex(u32 argument0, u32 argument1);
 
-unsigned int * ActivateEntryPoolSlot(unsigned int owner,u8 kind) {
+unsigned int * ActivateEntryPoolSlot(unsigned int owner, u8 kind) {
   unsigned int *request;
   void *work;
 
-  request = (unsigned int *)GetEntryPoolObjectAtIndex();
+  request = (unsigned int *)GetEntryPoolObjectAtIndex(owner, kind);
   if (*(unsigned short *)(request + 0xc) != 0) {
     return (unsigned int *)0x0;
   }

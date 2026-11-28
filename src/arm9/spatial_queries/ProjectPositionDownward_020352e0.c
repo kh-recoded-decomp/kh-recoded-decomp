@@ -14,12 +14,12 @@ typedef struct Hit {
     int distance2c;
 } Hit;
 
-extern Entry *func_020352cc(void *cont);
+extern Entry *func_020352cc(void *cont, void *key);
 extern Hit *func_01ffceb4(void *world, VecFx32 *from, VecFx32 *dir);
 extern void func_020301ac(int s, const VecFx32 *dir, const VecFx32 *from, VecFx32 *out);
 
 int ProjectPositionDownward_020352e0(void *cont, int p3, void *out) {
-    Entry *entry = func_020352cc(cont);
+    Entry *entry = func_020352cc(cont, p3);
     VecFx32 from;
     VecFx32 dir;
     Hit *hit;

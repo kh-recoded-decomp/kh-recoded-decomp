@@ -17,7 +17,7 @@ typedef struct {
     ScrollList lists[1];
 } MenuScene;
 
-extern BOOL func_ov091_020c1754(void);
+extern BOOL func_ov091_020c1754(const void *work);
 extern BOOL ScrollListDown_020c0010(int listIndex, MenuScene *scene);
 extern BOOL IsEntryFlagSet_020c16e8(int flagSet, int entryIndex);
 extern void SetEntryFlag_020c1718(int flagSet, int entryIndex);
@@ -29,7 +29,7 @@ void MoveEntryCursorDown_020bee40(MenuScene *scene)
     ScrollList *list;
     int entry;
 
-    if (func_ov091_020c1754()) {
+    if (func_ov091_020c1754(scene)) {
         return;
     }
     if (!ScrollListDown_020c0010(0, scene)) {

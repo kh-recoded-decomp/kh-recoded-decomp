@@ -5,10 +5,10 @@ typedef struct Actor {
     u32 flags;
 } Actor;
 
-extern void func_ov001_02088b58(void);
+extern void func_ov001_02088b58(Actor *owner);
 
 void func_ov001_0208a0fc(Actor *actor)
 {
-    func_ov001_02088b58();
+    func_ov001_02088b58(actor);
     actor->flags = 0x2000;
 }

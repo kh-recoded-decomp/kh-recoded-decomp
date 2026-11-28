@@ -1,5 +1,5 @@
-extern int Game_PollSceneAlive(void);
-int IsSceneState0_02040c8c(void)
+extern int Game_PollSceneAlive(int a, int b);
+int IsSceneState0_02040c8c(int a, int b)
 {
-    return Game_PollSceneAlive() == 0;
+    return Game_PollSceneAlive(a, b) == 0;
 }

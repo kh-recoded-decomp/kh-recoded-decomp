@@ -17,7 +17,7 @@ struct Actor {
     ActorFunc postUpdate;
 };
 
-extern void func_ov059_020c8794(void);
+extern void func_ov059_020c8794(Actor *actor);
 extern fx32 func_ov001_0206db44(void);
 extern fx32 FixedPointMultiply12(fx32 left, fx32 right);
 extern void func_ov059_020c7f8c(Actor *actor);
@@ -28,7 +28,7 @@ void Actor_Update_020cbe98(Actor *actor)
 {
     fx32 deltaTime;
 
-    func_ov059_020c8794();
+    func_ov059_020c8794(actor);
     deltaTime = func_ov001_0206db44();
     deltaTime = FixedPointMultiply12(actor->timeScale, deltaTime);
     if (actor->step != NULL) {

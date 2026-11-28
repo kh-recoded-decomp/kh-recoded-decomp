@@ -14,7 +14,7 @@ typedef struct Entity {
 
 extern EventEffect *data_ov010_020a1dc0;
 
-extern void func_ov010_020a0d98(EventEffect *effect);
+extern void func_ov010_020a0d98(EventEffect *effect, int step);
 extern void func_ov010_020a0f60(EventEffect *effect, int step);
 extern BOOL func_ov001_020645c8(u32 eventId);
 extern void func_ov001_020645e8(int eventId);
@@ -30,7 +30,7 @@ void Entity_UpdateEventEffect_020a18ac(Entity *entity, int step)
     if (effect == NULL) {
         return;
     }
-    func_ov010_020a0d98(effect);
+    func_ov010_020a0d98(effect, step);
     func_ov010_020a0f60(effect, step);
     if (func_ov001_020645c8(0x3713) && effect->state == 0) {
         if (entity->delay != 0x18) {

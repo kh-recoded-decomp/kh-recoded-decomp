@@ -14,7 +14,7 @@ extern void func_ov001_02063524(u32 index, u32 a, u32 b);
 extern void func_ov001_020667b4(void);
 extern void func_ov001_020676c4(void);
 extern void func_ov001_020685d4(void);
-extern void func_ov001_0206db5c(u32 index);
+extern int func_ov001_0206db5c(u32 index);
 extern u32 func_ov001_0206dc38(void);
 extern u32 func_ov001_0206dc4c(u32 index);
 extern u32 func_ov001_0206dc80(u32 index);
@@ -24,7 +24,7 @@ extern void func_ov001_0207d658(void);
 extern void func_ov001_0207ef40(u32 a);
 extern void func_ov001_0207ef78(void);
 extern void func_ov001_020828ac(void);
-extern void func_ov059_020cbdd0(void);
+extern void func_ov059_020cbdd0(u32 context);
 
 u32 TryEnterState18_020baa34(void)
 {
@@ -45,8 +45,7 @@ u32 TryEnterState18_020baa34(void)
     result = func_ov001_0206dc38();
     if (0 < result) {
         do {
-            func_ov001_0206db5c(index);
-            func_ov059_020cbdd0();
+            func_ov059_020cbdd0(func_ov001_0206db5c(index));
             func_ov001_0206de40(index);
             a = func_ov001_0206dc4c(index);
             b = func_ov001_0206dc80(index);

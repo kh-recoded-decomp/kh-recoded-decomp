@@ -11,15 +11,15 @@ typedef struct EventCameraWork {
     s32 returnMode;
 } EventCameraWork;
 
-extern BOOL func_ov049_020c377c(EventCameraWork *work);
+extern BOOL func_ov049_020c377c(EventCameraWork *work, void *arg);
 extern void func_ov046_020c2dd0(EventCameraWork *work, EventCameraWork *source, CameraView *view);
 extern void func_ov046_020c1038(s32 mode, CameraView *view);
 
-void *EventCamera_Update_020c2d20(EventCameraWork *work)
+void *EventCamera_Update_020c2d20(EventCameraWork *work, void *arg1)
 {
     CameraView view;
 
-    if (func_ov049_020c377c(work)) {
+    if (func_ov049_020c377c(work, arg1)) {
         func_ov046_020c2dd0(work, work, &view);
         func_ov046_020c1038(work->returnMode, &view);
     }

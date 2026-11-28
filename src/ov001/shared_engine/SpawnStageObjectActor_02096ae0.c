@@ -36,7 +36,7 @@ extern int InitStageSpawnRequest_020982ac(SpawnRequest *request, int type, int a
 extern u16 FindStageObjectByOwner_020995c4(u16 slot, u32 owner);
 extern int ReleaseStageSlot_0209c008(int index);
 extern SpawnedActor *GetStageActor_0209c040(int id);
-extern SpawnRequest *GetStageController_0209c120(void);
+extern SpawnRequest *GetStageController_0209c120(u32 id);
 extern u16 GetStageRowIndex_0209c228(void);
 
 int SpawnStageObjectActor_02096ae0(int assignRow, SpawnParams *params, VecFx32 *position)
@@ -50,7 +50,7 @@ int SpawnStageObjectActor_02096ae0(int assignRow, SpawnParams *params, VecFx32 *
         return 0;
     }
     slot = ReleaseStageSlot_0209c008(4);
-    request = GetStageController_0209c120();
+    request = GetStageController_0209c120(slot);
     InitStageSpawnRequest_020982ac(request, (s16)object, params->spawnArg);
     actor = GetStageActor_0209c040(request->actorId);
     if (actor == NULL) {

@@ -19,15 +19,15 @@ typedef struct MenuScreen {
     MarkerInfo *marker;
 } MenuScreen;
 
-extern void DrawDialogText_020c89d4(MenuScreen *screen);
+extern void DrawDialogText_020c89d4(MenuScreen *screen, void *panel, int width, int height);
 extern Widget *func_ov027_020b90a4(void *container, int elementId);
 extern void func_ov027_020b91c8(void *container, Widget *element, const s32 *position, int mode);
 extern void func_0204f204(void *scene, int handle, int paletteId);
 extern void func_ov027_020b9580(void *container, Widget *element, BOOL visible);
 
-void MenuScreen_RefreshMarker_020c8b70(MenuScreen *screen)
+void MenuScreen_RefreshMarker_020c8b70(MenuScreen *screen, void *arg1, int arg2, int arg3)
 {
-    DrawDialogText_020c89d4(screen);
+    DrawDialogText_020c89d4(screen, arg1, arg2, arg3);
     if (screen->marker->visible) {
         Widget *marker = func_ov027_020b90a4(screen->container, 0x2a);
         s32 position[2];

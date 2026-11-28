@@ -3,8 +3,8 @@
 #define func_ov001_020681d4 GetSceneEntryResourceId
 
 extern int GetCurrentSceneEntryIndex(void);
-extern int func_ov001_020681d4(void);
-extern int SetFieldCaptionText(void);
+extern int func_ov001_020681d4(int index);
+extern int SetFieldCaptionText(int captionId);
 
 typedef struct {
     u8 pad_00[0x0F];
@@ -14,8 +14,6 @@ typedef struct {
 s32 ShowCurrentSceneEntryCaptionAndSetFlag2(u32 unused, UnkObj_020a0884 *obj)
 {
     obj->flags |= 2;
-    GetCurrentSceneEntryIndex();
-    func_ov001_020681d4();
-    SetFieldCaptionText();
+    SetFieldCaptionText(func_ov001_020681d4(GetCurrentSceneEntryIndex()));
     return 0;
 }

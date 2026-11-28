@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern u32 ResolveEventRecordRef();
-extern u32 ResolveTaggedValueRef();
+extern u32 ResolveTaggedValueRef(void *context, void *value);
 
 /* Leaf script command updates a step counter. */
 u32 ScriptCmd_SelectStageEventCueGroup(u32 context, s32 operands)
@@ -10,7 +10,7 @@ u32 ScriptCmd_SelectStageEventCueGroup(u32 context, s32 operands)
     s32 stepOperand;
     u32 step;
 
-    actor = ResolveTaggedValueRef();
+    actor = ResolveTaggedValueRef(context, operands);
     stepOperand = ResolveTaggedValueRef(context, operands + 8);
     actor = ResolveEventRecordRef(context, *(u32 *)(actor + 4));
     step = (*(s32 *)(stepOperand + 4) + 1U) & 0xffff;

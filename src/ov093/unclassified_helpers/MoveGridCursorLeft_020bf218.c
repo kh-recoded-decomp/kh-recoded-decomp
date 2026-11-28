@@ -22,7 +22,7 @@ typedef struct {
 extern SceneWork *g_sceneWork_020c50e0;
 extern u16 data_02060500;
 
-extern int func_ov093_020c2348(void);
+extern int func_ov093_020c2348(u32 argument0);
 extern BOOL IsEntryFlagSet_020c22a4(int flagSet, int entryIndex);
 extern void SetEntryFlag_020c22d4(int flagSet, int entryIndex);
 extern void SetGlobalPackedBit_02027320(int bitIndex);
@@ -41,7 +41,7 @@ void MoveGridCursorLeft_020bf218(SceneWork *work)
     int column;
     int page;
 
-    if (func_ov093_020c2348() != 6) {
+    if (func_ov093_020c2348(work) != 6) {
         return;
     }
     if (work->isClosing == 0 && work->isLocked == 0) {

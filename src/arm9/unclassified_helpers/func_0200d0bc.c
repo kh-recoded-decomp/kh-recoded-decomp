@@ -17,7 +17,7 @@ typedef struct {
     TableInfo *info;
 } Context;
 
-extern int func_0200d290(void);
+extern int func_0200d290(Context *ctx);
 extern void func_0200d1fc(Context *ctx);
 extern void func_0200b394(void *fileObj);
 extern int func_0200b494(void *fileObj, Context *ctx, u32 start, u32 end, u32 index);
@@ -33,7 +33,7 @@ u32 func_0200d0bc(Context *ctx, u32 memAddr, u32 maxSize)
     u32 dest1;
     u32 dest2;
 
-    if (memAddr != 0 && func_0200d290() != 0) {
+    if (memAddr != 0 && func_0200d290(ctx) != 0) {
         func_0200d1fc(ctx);
     }
 

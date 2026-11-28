@@ -2,7 +2,7 @@
 
 extern u32 PlayActorAnimationSlot();
 extern u32 ResolveStageActorRef();
-extern u32 ResolveTaggedValueRef();
+extern u32 ResolveTaggedValueRef(void *context, void *value);
 
 /* Leaf script command with four operands. */
 u32 StageScriptCmd_PlayActorAnimationSlot(u32 context, s32 operands)
@@ -13,7 +13,7 @@ u32 StageScriptCmd_PlayActorAnimationSlot(u32 context, s32 operands)
     s32 operand3;
     s32 operand4;
 
-    actor = ResolveTaggedValueRef();
+    actor = ResolveTaggedValueRef(context, operands);
     operand1 = ResolveTaggedValueRef(context, operands + 8);
     operand2 = ResolveTaggedValueRef(context, operands + 0x10);
     operand3 = ResolveTaggedValueRef(context, operands + 0x18);

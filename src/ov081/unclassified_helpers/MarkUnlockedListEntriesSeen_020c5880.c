@@ -16,7 +16,7 @@ extern Ov081State *data_020c5d80;
 extern BOOL IsGlobalPackedBitSet_02027304(int bitIndex);
 extern void SetGlobalPackedBit_02027320(int bitIndex);
 extern u16 *func_ov081_020c5be4(int id);
-extern EntryList *FX_Div_020c542c(Ov081State *state);
+extern EntryList *FX_Div_020c542c(Ov081State *state, int denom);
 
 static inline BOOL IsListEntryUnlocked(u8 id)
 {
@@ -34,13 +34,13 @@ static inline BOOL IsListEntryUnlocked(u8 id)
     return ok;
 }
 
-void MarkUnlockedListEntriesSeen_020c5880(Ov081State *state)
+void MarkUnlockedListEntriesSeen_020c5880(Ov081State *state, int arg1)
 {
     EntryList *list;
     int i;
     u8 id;
 
-    list = FX_Div_020c542c(state);
+    list = FX_Div_020c542c(state, arg1);
     if (list->kind == 1) {
         for (i = 0; i < list->count; i++) {
             id = list->ids[i];

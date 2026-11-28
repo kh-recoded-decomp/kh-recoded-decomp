@@ -17,7 +17,7 @@ typedef struct EntryList {
 extern Ov081State *data_020c5d80;
 extern BOOL IsGlobalPackedBitSet_02027304(int bitIndex);
 extern u16 *func_ov081_020c5be4(int id);
-extern EntryList *FX_Div_020c542c(Ov081State *state);
+extern EntryList *FX_Div_020c542c(Ov081State *state, int denom);
 
 static inline BOOL IsListEntryUnlocked(u8 id)
 {
@@ -40,7 +40,7 @@ void SkipToUnlockedListEntry_020c5a74(Ov081State *state, BOOL forward)
     EntryList *list;
     s8 *cursor;
 
-    list = FX_Div_020c542c(state);
+    list = FX_Div_020c542c(state, forward);
     if (list->kind != 1) {
         return;
     }

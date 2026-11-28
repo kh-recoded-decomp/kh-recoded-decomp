@@ -7,8 +7,8 @@ extern void func_ov001_020734f8();
 extern int func_ov001_02072040(void);
 extern void func_ov001_02071fec(void);
 extern int func_ov001_0206db5c(int index);
-extern void func_ov001_0206e6c0(u8 value);
-extern void func_02038b2c();
+extern int func_ov001_0206e6c0(u8 value);
+extern void func_02038b2c(void *state);
 extern void func_02035c28(u8 value);
 extern void func_ov021_020a8b9c(int index);
 
@@ -47,8 +47,7 @@ void func_ov001_0206de40(int index)
             if (*(ActorCallback *)(cur + 0x20c) != (ActorCallback)0) {
                 (*(ActorCallback *)(cur + 0x20c))(cur, 2, 0);
             }
-            func_ov001_0206e6c0(*(u8 *)(slot + 0x1d8));
-            func_02038b2c();
+            func_02038b2c(func_ov001_0206e6c0(*(u8 *)(slot + 0x1d8)));
             func_02035c28(*(u8 *)(slot + 0x1d8));
         }
         func_ov021_020a8b9c(index);

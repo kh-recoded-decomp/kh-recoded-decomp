@@ -2,7 +2,7 @@
 
 extern u32 FX_Mul();
 extern u32 GetStageManager();
-extern u32 ResolveTaggedValueRef();
+extern u32 ResolveTaggedValueRef(void *context, void *value);
 extern u32 TaggedValueToFixed();
 
 u32 StageScriptCmd_ScaleStageVector(u32 self, int args)
@@ -12,7 +12,7 @@ u32 StageScriptCmd_ScaleStageVector(u32 self, int args)
     s32 state;
     u32 scaled;
 
-    base = ResolveTaggedValueRef();
+    base = ResolveTaggedValueRef(self, args);
     factor = ResolveTaggedValueRef(self, args + 8);
     state = GetStageManager();
     scaled = TaggedValueToFixed(factor);

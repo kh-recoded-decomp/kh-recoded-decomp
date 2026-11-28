@@ -1,6 +1,6 @@
 extern int WM_EndKeySharing_0x0201696c();
 extern void func_0202c8a8(int unknownValue);
-extern void func_0202ca18(void);
+extern int func_0202ca18(int slot);
 extern void NNSi_FndFreeFromDefaultHeap(int allocationAddress);
 extern int NNSi_FndGetAllocatorForDefaultHeap(int heapId);
 
@@ -15,7 +15,7 @@ void func_0202eaf4(int *resourceState) {
     }
     if (lastAllocation) NNSi_FndFreeFromDefaultHeap(lastAllocation);
     if (resourceState[3]) {
-        func_0202ca18();
+        func_0202ca18(resourceState[3]);
         func_0202c8a8(resourceState[3]);
     }
     resourceState[3] = 0;
