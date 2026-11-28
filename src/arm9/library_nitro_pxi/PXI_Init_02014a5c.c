@@ -1,5 +1,10 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_02014a5c() {
-    return PXI_InitFifo();
+typedef struct NNSG2dAnimBankData NNSG2dAnimBankData;
+
+extern BOOL PXI_InitFifo(void * pNanrFile, NNSG2dAnimBankData ** ppAnimBank);
+
+BOOL PXI_Init_02014a5c(void * pNanrFile, NNSG2dAnimBankData ** ppAnimBank)
+{
+    return PXI_InitFifo(pNanrFile, ppAnimBank);
 }

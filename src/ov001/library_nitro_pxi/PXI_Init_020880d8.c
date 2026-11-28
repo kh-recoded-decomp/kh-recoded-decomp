@@ -1,5 +1,10 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_020880d8() {
-    return PXI_InitFifo();
+typedef struct VecFx32 VecFx32;
+
+extern BOOL PXI_InitFifo(VecFx32 *out);
+
+BOOL PXI_Init_020880d8(VecFx32 *out)
+{
+    return PXI_InitFifo(out);
 }

@@ -1,5 +1,10 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_020be55c() {
-    return PXI_InitFifo();
+typedef struct ScriptOperand ScriptOperand;
+
+extern BOOL PXI_InitFifo(void *context, ScriptOperand *operands);
+
+BOOL PXI_Init_020be55c(void *context, ScriptOperand *operands)
+{
+    return PXI_InitFifo(context, operands);
 }

@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct FieldObject FieldObject;
 
-void *PXI_Init_020a5df0() {
-    return PXI_InitFifo();
+extern FieldObject *PXI_InitFifo(FieldObject *object);
+
+FieldObject *PXI_Init_020a5df0(FieldObject *object)
+{
+    return PXI_InitFifo(object);
 }

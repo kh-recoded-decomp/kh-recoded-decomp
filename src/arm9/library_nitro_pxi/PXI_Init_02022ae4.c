@@ -1,5 +1,6 @@
-extern void *PXI_InitFifo();
+extern int PXI_InitFifo(const char *left, const char *right, int maxLength);
 
-void *PXI_Init_02022ae4() {
-    return PXI_InitFifo();
+int PXI_Init_02022ae4(const char *left, const char *right, int maxLength)
+{
+    return PXI_InitFifo(left, right, maxLength);
 }

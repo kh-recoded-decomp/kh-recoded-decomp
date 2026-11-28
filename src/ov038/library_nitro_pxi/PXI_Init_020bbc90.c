@@ -1,5 +1,6 @@
-extern void *PXI_InitFifo();
+extern void PXI_InitFifo(void);
 
-void *PXI_Init_020bbc90() {
-    return PXI_InitFifo();
+void PXI_Init_020bbc90(void)
+{
+    PXI_InitFifo();
 }

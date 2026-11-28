@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_020c3c18() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(int x, int y, const u16 *text, int charBase);
+
+void PXI_Init_020c3c18(int x, int y, const u16 *text, int charBase)
+{
+    PXI_InitFifo(x, y, text, charBase);
 }

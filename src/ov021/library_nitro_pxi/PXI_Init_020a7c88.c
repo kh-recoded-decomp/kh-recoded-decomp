@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct VecFx32 VecFx32;
 
-void *PXI_Init_020a7c88() {
-    return PXI_InitFifo();
+extern VecFx32 *PXI_InitFifo(int index);
+
+VecFx32 *PXI_Init_020a7c88(int index)
+{
+    return PXI_InitFifo(index);
 }

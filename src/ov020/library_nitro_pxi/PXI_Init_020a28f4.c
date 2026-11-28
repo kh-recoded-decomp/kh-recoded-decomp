@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct Block Block;
 
-void *PXI_Init_020a28f4() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(Block *block);
+
+void PXI_Init_020a28f4(Block *block)
+{
+    PXI_InitFifo(block);
 }

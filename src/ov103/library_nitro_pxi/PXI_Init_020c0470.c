@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct MenuScene MenuScene;
 
-void *PXI_Init_020c0470() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(MenuScene *scene);
+
+void PXI_Init_020c0470(MenuScene *scene)
+{
+    PXI_InitFifo(scene);
 }

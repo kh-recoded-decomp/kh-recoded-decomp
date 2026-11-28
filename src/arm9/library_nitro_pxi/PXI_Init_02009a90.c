@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_02009a90() {
+extern BOOL PXI_InitFifo(void);
+
+BOOL PXI_Init_02009a90(void)
+{
     return PXI_InitFifo();
 }

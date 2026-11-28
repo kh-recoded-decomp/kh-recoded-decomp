@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_020b9d48() {
-    return PXI_InitFifo();
+extern u32 PXI_InitFifo(int pool, u32 key, u32 unused, u32 extra);
+
+u32 PXI_Init_020b9d48(int pool, u32 key, u32 unused, u32 extra)
+{
+    return PXI_InitFifo(pool, key, unused, extra);
 }

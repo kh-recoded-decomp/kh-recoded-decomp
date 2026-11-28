@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct SelectMenu SelectMenu;
 
-void *PXI_Init_020bf99c() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(SelectMenu *menu);
+
+void PXI_Init_020bf99c(SelectMenu *menu)
+{
+    PXI_InitFifo(menu);
 }

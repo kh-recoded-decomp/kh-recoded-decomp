@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct SlotMenu SlotMenu;
 
-void *PXI_Init_020c8ef0() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(SlotMenu *menu, const void *text);
+
+void PXI_Init_020c8ef0(SlotMenu *menu, const void *text)
+{
+    PXI_InitFifo(menu, text);
 }

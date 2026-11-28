@@ -1,5 +1,9 @@
-extern void *PXI_InitFifo();
+typedef struct CollHitRecord CollHitRecord;
+typedef struct CollWorld CollWorld;
 
-void *PXI_Init_02035264() {
-    return PXI_InitFifo();
+extern CollHitRecord *PXI_InitFifo(CollWorld *world, const void *params);
+
+CollHitRecord *PXI_Init_02035264(CollWorld *world, const void *params)
+{
+    return PXI_InitFifo(world, params);
 }

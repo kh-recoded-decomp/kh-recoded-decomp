@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 
-void *PXI_Init_0201db74() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(NNSSndSeqPlayer * seqPlayer);
+
+void PXI_Init_0201db74(NNSSndSeqPlayer * seqPlayer)
+{
+    PXI_InitFifo(seqPlayer);
 }

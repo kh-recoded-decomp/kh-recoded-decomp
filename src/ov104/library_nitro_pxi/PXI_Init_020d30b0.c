@@ -1,5 +1,8 @@
-extern void *PXI_InitFifo();
+#include "nitro/types.h"
 
-void *PXI_Init_020d30b0() {
-    return PXI_InitFifo();
+extern void PXI_InitFifo(u16 lockId);
+
+void PXI_Init_020d30b0(u16 lockId)
+{
+    PXI_InitFifo(lockId);
 }
