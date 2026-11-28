@@ -33,6 +33,8 @@ ABSOLUTE_SYMBOLS = {
     # Link-time arena constants emitted as literal words in the original.
     "SDK_SYS_STACKSIZE": 0,
     "SDK_SECTION_ARENA_DTCM_START": 0x027E0280,
+    # The linker's DTCM base; the IRQ table, OS_IRQTable, is its first object.
+    "SDK_AUTOLOAD_DTCM_START": 0x027E0000,
     # Size reserved for the IRQ stack in DTCM.
     "SDK_IRQ_STACKSIZE": 0x800,
     # Inter-processor lock word at the top of main RAM.

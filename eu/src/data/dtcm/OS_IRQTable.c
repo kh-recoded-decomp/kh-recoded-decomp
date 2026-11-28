@@ -13,7 +13,7 @@ extern void OSi_IrqTimer2(void);
 extern void OSi_IrqTimer3(void);
 
 /* The DTCM autoload begins with the NitroSDK IRQ handler table. */
-OSIrqFunction SDK_AUTOLOAD_DTCM_START[22] = {
+OSIrqFunction OS_IRQTable[22] = {
     OSi_IrqDummy,
     OSi_IrqDummy,
     OSi_IrqDummy,

@@ -34,7 +34,7 @@ typedef struct {
     u32 field_4c;
 } RomHeader;
 
-extern RomState fsi_default_dma_no;
+extern RomState fsi_rom_archive_state;
 extern Arc fsi_arc_rom;
 extern u8 fsi_rom_archive_name;
 extern u8 fsi_rom_root_path;
@@ -46,8 +46,8 @@ void FSi_InitRomArchive(void *param1)
     u32 status;
 
     CARD_Init();
-    fsi_default_dma_no.target = param1;
-    fsi_default_dma_no.value = OS_GetLockID();
+    fsi_rom_archive_state.target = param1;
+    fsi_rom_archive_state.value = OS_GetLockID();
 
     FS_InitArchive(&fsi_arc_rom);
     FS_RegisterArchiveName(&fsi_arc_rom, &fsi_rom_archive_name, 3);

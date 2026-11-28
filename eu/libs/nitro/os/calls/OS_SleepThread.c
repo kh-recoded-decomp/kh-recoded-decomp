@@ -133,7 +133,7 @@ BOOL OSi_IsThreadInitialized = 0;   /* OSi_IsThreadInitialized */
 OSThread ** OSi_CurrentThreadPtr = 0;   /* OSi_CurrentThreadPtr */
 u32 OSi_RescheduleCount = 0;   /* OSi_RescheduleCount */
 void * OSi_ThreadSystemState = 0;   /* OSi_ThreadSystemState */
-OSThreadInfo data_02044330 = {0};   /* data_02044330 */
+OSThreadInfo OSi_ThreadInfo = {0};   /* OSi_ThreadInfo */
 
 
 

@@ -308,6 +308,10 @@ def check(cpath, name, thumb, object_name=None):
             # as the literal itself, e.g. '0x0000001c'.
             if o is None:
                 return True
+            if SYM_ADDR.get(o) == val:
+                # The ROM's relocation names the object at the absolute symbol's address
+                # (SDK_AUTOLOAD_DTCM_START is the DTCM base, where OS_IRQTable starts).
+                return True
             try:
                 return int(o, 16) == val
             except (TypeError, ValueError):

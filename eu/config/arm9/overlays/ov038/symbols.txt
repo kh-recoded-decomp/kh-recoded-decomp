@@ -55,8 +55,8 @@ sOv038_ClearClearP2f_020bbddc kind:data(any) addr:0x020bbddc
 sOv038_ClearLanguageClearP2f_020bbdec kind:data(any) addr:0x020bbdec
 sOv038_ClearLanguageClearObjP2f_020bbe00 kind:data(any) addr:0x020bbe00
 gResultsTables kind:data(any) addr:0x020bbe18
-gResultsTopMessageIds kind:label(arm) addr:0x020bbe6c
-gResultsTopRecordTableA kind:label(arm) addr:0x020bbefc
+gResultsTopMessageIds kind:data(any) addr:0x020bbe6c
+gResultsTopRecordTableA kind:data(any) addr:0x020bbefc
 gResultsTopRecordTableB kind:label(arm) addr:0x020bbf9d
 gResultsTopRecordTableC kind:label(arm) addr:0x020bc05c
 gResultsTopRecordTableD kind:label(arm) addr:0x020bc131

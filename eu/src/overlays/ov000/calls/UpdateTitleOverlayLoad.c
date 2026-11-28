@@ -9,7 +9,7 @@ typedef struct TitlePanel {
     s32 skipFade;
 } TitlePanel;
 
-extern u8 UpdateMenuTouchSelect[];
+extern u8 gMovieSceneTaskClass[];
 
 extern int IsMovieSceneFlag8Set(void);
 extern BOOL HasNonzeroStreamPlaybackPosition(int handleIndex);
@@ -31,7 +31,7 @@ int UpdateTitleOverlayLoad(TitlePanel *panel)
             }
         }
     } else if (!HasNonzeroStreamPlaybackPosition(0)) {
-        panel->overlayTask = CreateTaskObject(UpdateMenuTouchSelect, (void *)result);
+        panel->overlayTask = CreateTaskObject(gMovieSceneTaskClass, (void *)result);
         panel->overlayLoaded = 1;
     }
     return result;

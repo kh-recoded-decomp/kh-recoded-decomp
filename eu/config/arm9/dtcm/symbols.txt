@@ -1,4 +1,4 @@
-SDK_AUTOLOAD_DTCM_START kind:data(any) addr:0x027e0000
+OS_IRQTable kind:data(any) addr:0x027e0000
 gTexturedBoxXFaceColors kind:data(any) addr:0x027e0058
 gTexturedBoxYFaceColors kind:data(any) addr:0x027e0068
 gTexturedBoxZFaceColorStorage kind:data(any) addr:0x027e0078

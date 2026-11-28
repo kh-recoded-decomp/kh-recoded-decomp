@@ -2705,7 +2705,7 @@ GXi_DmaId kind:data(any) addr:0x02055c1c
 sCardRomConfig kind:data(any) addr:0x02055c20
 fsi_path_separator kind:data(short) addr:0x02055c28
 gPathSeparatorDataAlignment kind:data(byte[2]) addr:0x02055c2a
-fsi_overlay_rom_name kind:data(any) addr:0x02055c2c
+fsi_path_strings kind:data(any) addr:0x02055c2c
 fsi_path_root_suffix kind:data(any) addr:0x02055c30
 fsi_rom_archive_name kind:data(any) addr:0x02055c34
 fsi_rom_root_path kind:data(any) addr:0x02055c38
@@ -2808,7 +2808,10 @@ gTimerIrqCallbackTableTail kind:bss addr:0x02056b20
 OSi_IsResetOccurred kind:bss addr:0x02056b48
 OSi_IsInitLock kind:bss addr:0x02056b4c
 OSi_ThreadSystemState kind:bss addr:0x02056b50
+OSi_RescheduleCount kind:bss addr:0x02056b54
+OSi_CurrentThreadPtr kind:bss addr:0x02056b58
 OSi_IsThreadInitialized kind:bss addr:0x02056b5c
+OSi_ThreadIdCount kind:bss addr:0x02056b68
 OSi_ThreadInfo kind:bss addr:0x02056b6c
 gThreadInfoPointerTail kind:bss addr:0x02056b70
 OSi_IdleThread kind:bss addr:0x02056b7c
@@ -2865,7 +2868,7 @@ current_dir_path kind:bss addr:0x020579fc
 FSiOverlayContext kind:bss addr:0x02057b00
 FSiOverlayArm9Table kind:bss addr:0x02057b04
 FSiOverlayArm7Table kind:bss addr:0x02057b0c
-fsi_default_dma_no kind:bss addr:0x02057b1c
+fsi_rom_archive_state kind:bss addr:0x02057b1c
 fsi_card_lock_id kind:bss addr:0x02057b20
 fsi_arc_rom kind:bss addr:0x02057b24
 fsi_is_init kind:bss addr:0x02057b80
