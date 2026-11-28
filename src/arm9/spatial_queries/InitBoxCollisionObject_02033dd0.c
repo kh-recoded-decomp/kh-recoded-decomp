@@ -18,7 +18,7 @@ extern const s16 data_0205356c[];
 extern BOOL InitCollisionObject_02033c7c(CollisionObject *object, u16 groupMask, s32 ownerId);
 extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
-extern CollisionShape func_0203ad54(void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
+extern void func_0203ad54(CollisionShape *out, void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
 
 BOOL InitBoxCollisionObject_02033dd0(CollisionObject *object, u16 groupMask, s32 ownerId, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle) {
     MtxFx33 rotation;
@@ -40,7 +40,7 @@ BOOL InitBoxCollisionObject_02033dd0(CollisionObject *object, u16 groupMask, s32
     centerInit.y = halfInit.y;
     centerInit.z = 0;
     center = centerInit;
-    shape = func_0203ad54(NNSi_FndAllocFromDefaultHeap_0202a178(0x40), &center, &halfExtents, &rotation);
+    func_0203ad54(&shape, NNSi_FndAllocFromDefaultHeap_0202a178(0x40), &center, &halfExtents, &rotation);
     object->shape = shape;
     return TRUE;
 }

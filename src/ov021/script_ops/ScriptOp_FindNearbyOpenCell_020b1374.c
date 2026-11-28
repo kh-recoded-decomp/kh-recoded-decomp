@@ -87,7 +87,7 @@ extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
 extern void func_ov001_02091c34(PlayerActor *actor, VecFx32 *out);
 extern s32 func_02023dbc(s32 numerator, s32 denominator);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
-extern CollisionShape func_0203ad14(ShapeStorage *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, ShapeStorage *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(SweepQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, SweptShape *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(SweepQuery *query);
@@ -147,7 +147,7 @@ s32 ScriptOp_FindNearbyOpenCell_020b1374(ScriptObject *obj, ScriptCommand *cmd)
         start = cell;
         start.y += 0x800;
         VEC_MultAdd_01ffa09c(0x3000, &data_ov021_020b5164[i], &start, &start);
-        swept.shape = func_0203ad14(&storage, &start, radius);
+        func_0203ad14(&swept.shape, &storage, &start, radius);
         swept.delta = zero;
         OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
         sweptCopy = swept;

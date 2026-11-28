@@ -46,7 +46,7 @@ typedef struct FallingObject {
 } FallingObject;
 
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern BOOL SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -102,7 +102,7 @@ int FallFieldObject_02082468(FallingObject *object)
     delta.x = 0;
     delta.y = object->velocityY;
     delta.z = 0;
-    shape.shape = func_0203ad14(&sphere, &center, 0x59a);
+    func_0203ad14(&shape.shape, &sphere, &center, 0x59a);
     shape.delta = delta;
     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;

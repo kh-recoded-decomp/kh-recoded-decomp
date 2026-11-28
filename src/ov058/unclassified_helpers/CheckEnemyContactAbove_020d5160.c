@@ -67,7 +67,7 @@ typedef struct {
 extern VecFx32 *func_ov052_020ceb54(Enemy *enemy);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -101,7 +101,7 @@ void CheckEnemyContactAbove_020d5160(Enemy *enemy)
     delta.z = 0;
     VEC_Subtract_01ff9e3c(&end, &start, &diff);
     axis = diff;
-    shapeResult = InitCylinderShape_0203aeac(&cylinder, &start, &end, &axis, func_01ffaff4(&axis, &axis), 0x5cd);
+    InitCylinderShape_0203aeac(&shapeResult, &cylinder, &start, &end, &axis, func_01ffaff4(&axis, &axis), 0x5cd);
     swept.shape = shapeResult;
     swept.delta = delta;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

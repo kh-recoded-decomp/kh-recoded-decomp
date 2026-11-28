@@ -116,7 +116,7 @@ extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 
 static inline int GetActorState(Actor *actor)
 {
@@ -259,7 +259,7 @@ BOOL FindDashWallTarget_020c8040(Actor *actor)
         start.y = -0x14000;
         VEC_Subtract_01ff9e3c(&start, &end, &diff);
         axis = diff;
-        segmentResult = func_0203adcc(&segment, &end, &start, &axis, func_01ffaff4(&axis, &axis));
+        func_0203adcc(&segmentResult, &segment, &end, &start, &axis, func_01ffaff4(&axis, &axis));
         segmentShape = segmentResult;
         CollisionQuery_Init_02034c74(&dropQuery, 0, actor->object, 1, 1, 0, &segmentShape, &workspace, NULL);
         sweep = dropQuery;

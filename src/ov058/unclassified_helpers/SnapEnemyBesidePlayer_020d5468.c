@@ -102,8 +102,8 @@ extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void ScaleVecFx32_01ffafb4(fx32 scale, const VecFx32 *src, VecFx32 *dst);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
-extern CollisionShape InitAxisCylinderShape_0203adcc(AxisCylinder *cylinder, const VecFx32 *base, const VecFx32 *top, const VecFx32 *axis, fx32 radius);
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void InitAxisCylinderShape_0203adcc(CollisionShape *out, AxisCylinder *cylinder, const VecFx32 *base, const VecFx32 *top, const VecFx32 *axis, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -201,7 +201,7 @@ void SnapEnemyBesidePlayer_020d5468(Enemy *enemy)
         ScaleVecFx32_01ffafb4(0x1800, &delta, &motion);
         VEC_Subtract_01ff9e3c(&end, &start, &diff1);
         axis1 = diff1;
-        shape1 = InitCylinderShape_0203aeac(&cylinder, &start, &end, &axis1, func_01ffaff4(&axis1, &axis1), 0x900);
+        InitCylinderShape_0203aeac(&shape1, &cylinder, &start, &end, &axis1, func_01ffaff4(&axis1, &axis1), 0x900);
         swept.shape = shape1;
         swept.delta = motion;
         OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
@@ -216,7 +216,7 @@ void SnapEnemyBesidePlayer_020d5468(Enemy *enemy)
             end.y -= 0x2000;
             VEC_Subtract_01ff9e3c(&end, &start, &diff2);
             axis2 = diff2;
-            shape2 = InitAxisCylinderShape_0203adcc(&axisCylinder, &start, &end, &axis2, func_01ffaff4(&axis2, &axis2));
+            InitAxisCylinderShape_0203adcc(&shape2, &axisCylinder, &start, &end, &axis2, func_01ffaff4(&axis2, &axis2));
             shapeCopy = shape2;
             CollisionQuery_Init_02034c74(&groundQuery, 0, enemy->model, 9, 1, 0, &shapeCopy, &workspace, NULL);
             sweep = groundQuery;

@@ -1,12 +1,18 @@
 #include "src/runtime/CalendarFields.h"
 
-extern void FloorDiv(int *out, int value, int divisor);
+typedef struct FloorDivResult {
+    int quot;
+    int rem;
+} FloorDivResult;
+
+extern FloorDivResult FloorDiv(int value, int divisor);
 extern int TryAddInt32A(int *field, int addend);
 
 int NormalizeCalendarFieldWithCarry(int *field, int divisor, int *carry)
 {
-    int out[2];
-    FloorDiv(out, *field, divisor);
-    *field = out[1];
-    return TryAddInt32A(carry, out[0]);
+    FloorDivResult out;
+
+    out = FloorDiv(*field, divisor);
+    *field = out.rem;
+    return TryAddInt32A(carry, out.quot);
 }

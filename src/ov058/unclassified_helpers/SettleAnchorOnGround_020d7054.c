@@ -47,7 +47,7 @@ extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern CollisionShape InitCapsuleShape_0203ae34(CapsuleStorage *capsule, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void InitCapsuleShape_0203ae34(CollisionShape *out, CapsuleStorage *capsule, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void func_ov021_020a94b0(void);
@@ -76,7 +76,7 @@ void SettleAnchorOnGround_020d7054(fx32 step)
     top.y += 0xe66;
     VEC_Subtract_01ff9e3c(&bottom, &top, &diff);
     axis = diff;
-    shapeResult = InitCapsuleShape_0203ae34(&capsule, &top, &bottom, &axis, func_01ffaff4(&axis, &axis), 0xccd);
+    InitCapsuleShape_0203ae34(&shapeResult, &capsule, &top, &bottom, &axis, func_01ffaff4(&axis, &axis), 0xccd);
     shape = shapeResult;
     CollisionQuery_Init_02034c74(&query, 7, NULL, 0xf, 0, 0, &shape, &workspace, NULL);
     sweep = query;

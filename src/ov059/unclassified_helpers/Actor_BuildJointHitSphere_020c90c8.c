@@ -21,7 +21,7 @@ typedef struct {
 } Actor;
 
 extern void Actor_GetRotatedJointPosition_020c895c(VecFx32 *out, Actor *actor);
-extern CollShape MakeSphereShape_0203ad14(CollSphere *sphere, const VecFx32 *center, fx32 radius);
+extern void MakeSphereShape_0203ad14(CollShape *out, CollSphere *sphere, const VecFx32 *center, fx32 radius);
 
 BOOL Actor_BuildJointHitSphere_020c90c8(Actor *actor, CollShape *out)
 {
@@ -32,7 +32,11 @@ BOOL Actor_BuildJointHitSphere_020c90c8(Actor *actor, CollShape *out)
         VecFx32 joint;
         Actor_GetRotatedJointPosition_020c895c(&joint, actor);
         center = joint;
-        *out = MakeSphereShape_0203ad14(&actor->hitSphere, &center, 0x4cd);
+        {
+            CollShape result;
+            MakeSphereShape_0203ad14(&result, &actor->hitSphere, &center, 0x4cd);
+            *out = result;
+        }
         return TRUE;
     }
 }

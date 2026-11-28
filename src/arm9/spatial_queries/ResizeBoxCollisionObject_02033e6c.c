@@ -16,7 +16,7 @@ typedef struct CollisionObject {
 
 extern const s16 data_0205356c[];
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
-extern CollisionShape func_0203ad54(void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
+extern void func_0203ad54(CollisionShape *out, void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
 
 void ResizeBoxCollisionObject_02033e6c(CollisionObject *object, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle) {
     MtxFx33 rotation;
@@ -37,6 +37,6 @@ void ResizeBoxCollisionObject_02033e6c(CollisionObject *object, fx32 sizeX, fx32
     centerInit.y = halfInit.y;
     centerInit.z = 0;
     center = centerInit;
-    shape = func_0203ad54(object->shape.data, &center, &halfExtents, &rotation);
+    func_0203ad54(&shape, object->shape.data, &center, &halfExtents, &rotation);
     object->shape = shape;
 }

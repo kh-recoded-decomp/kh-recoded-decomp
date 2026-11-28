@@ -41,7 +41,7 @@ extern u16 GetLinkedAngleOffset_020ceb7c(ProbeActor *actor);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203adcc(ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, CollisionShape *shape, QueryWorkspace *workspace, void *filter);
 extern CollisionHit *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void *GetWorldMeshNamedEntry_0203625c(int index);
@@ -81,7 +81,7 @@ BOOL IsForwardPathBlocked_020c847c(ProbeActor *actor, BOOL raised)
     VEC_MultAdd_01ffa09c(0x800, &forward, &start, &end);
     VEC_Subtract_01ff9e3c(&end, &start, &diff);
     axis = diff;
-    shape = func_0203adcc(&storage, &start, &end, &axis, func_01ffaff4(&axis, &axis));
+    func_0203adcc(&shape, &storage, &start, &end, &axis, func_01ffaff4(&axis, &axis));
     shapeCopy = shape;
     CollisionQuery_Init_02034c74(&setup, 0, actor->model, 2, 1, 0, &shapeCopy, &workspace, NULL);
     query = setup;

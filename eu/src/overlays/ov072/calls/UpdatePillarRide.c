@@ -190,7 +190,7 @@ extern void MTX_RotY33_(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
 extern void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst);
 extern u32 random_next_scaled(u32 upperBound);
 extern BOOL IsObjectType111(RideTask *task);
-extern CollisionShape InitCylinderShape(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void InitCylinderShape(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void PushContactWithDefaultMetadata(QueryWorkspace *workspace, VecFx32 *normal);
@@ -675,7 +675,7 @@ void UpdatePillarRide(Actor *actor)
             top.y = y + 0x1000;
             VEC_Subtract(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape(&cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
+            InitCylinderShape(&shape, &cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = motion;
             OffsetBoxByDelta(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
@@ -709,7 +709,7 @@ void UpdatePillarRide(Actor *actor)
                 SetVec(&dir, 0, task->origin.y + 0x3000 - pos.y, 0);
                 VEC_Subtract(&top, &bottom, &diff3);
                 axis3 = diff3;
-                shape3 = InitCylinderShape(&cylinder, &bottom, &top, &axis3, VEC_NormalizeLength(&axis3, &axis3), 0x1000);
+                InitCylinderShape(&shape3, &cylinder, &bottom, &top, &axis3, VEC_NormalizeLength(&axis3, &axis3), 0x1000);
                 swept3.shape = shape3;
                 swept3.delta = dir;
                 OffsetBoxByDelta(&swept3.shape.bounds, &swept3.sweptBounds, &swept3.delta);
@@ -753,7 +753,7 @@ void UpdatePillarRide(Actor *actor)
             SetVec(&dir, 0, task->origin.y - 0x3000 - y, 0);
             VEC_Subtract(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape(&cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
+            InitCylinderShape(&shape, &cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = dir;
             OffsetBoxByDelta(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
@@ -793,7 +793,7 @@ void UpdatePillarRide(Actor *actor)
             top.y = bottom.y + 0x1000;
             VEC_Subtract(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape(&cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
+            InitCylinderShape(&shape, &cylinder, &bottom, &top, &axis, VEC_NormalizeLength(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = motion;
             OffsetBoxByDelta(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

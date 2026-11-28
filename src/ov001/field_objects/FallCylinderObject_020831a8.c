@@ -58,8 +58,7 @@ typedef struct FallObject {
 extern FallActor *func_02036240(u32 id);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape InitCylinderShape_0203aeac(CollisionCylinder *storage, const VecFx32 *start, const VecFx32 *end,
-                                                 const VecFx32 *direction, fx32 length, fx32 radius);
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CollisionCylinder *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *direction, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern BOOL SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -110,7 +109,7 @@ void FallCylinderObject_020831a8(FallObject *object)
     VEC_Subtract_01ff9e3c(&end, &start, &diff);
     axis = diff;
     length = func_01ffaff4(&axis, &axis);
-    built = InitCylinderShape_0203aeac(&cylinder, &start, &end, &axis, length, 0xccd);
+    InitCylinderShape_0203aeac(&built, &cylinder, &start, &end, &axis, length, 0xccd);
     shape.shape = built;
     shape.delta = delta;
     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);

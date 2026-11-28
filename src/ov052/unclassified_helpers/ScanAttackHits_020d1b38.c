@@ -117,7 +117,7 @@ extern void InitRecord60_020ac0b8(HitQuery *query);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void ScaleMaskedChannels_020aa5b8(AttackShape *shape, VecFx32 *vec, fx32 *single, fx32 *balance, int rawScale);
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void ZeroBytes0x28_020ac0f8(HitResult *result);
 extern void BuildHitResult_020d1860(HitResult *out, Actor *actor, AttackData *attack, SlotEntry *entry);
@@ -172,7 +172,7 @@ BOOL ScanAttackHits_020d1b38(Actor *actor, AttackData *attack, int arg, SlotEntr
         ScaleMaskedChannels_020aa5b8(shape, &offset, &radius, &query.scale, owner->scale);
         pos = entry->pos;
     }
-    swept.shape = func_0203ad14(&sphere, &pos, radius);
+    func_0203ad14(&swept.shape, &sphere, &pos, radius);
     swept.delta = query.delta;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
     query.shape = swept;

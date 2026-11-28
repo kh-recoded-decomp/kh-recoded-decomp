@@ -59,7 +59,7 @@ extern BOOL Session_Exists_02063a24(void);
 extern int func_ov001_02063a38(void);
 extern fx32 Surface_GetKindValue_02034c24(Surface *surface);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern BOOL SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -106,7 +106,7 @@ BOOL ProbeCeilingAboveActor_02092124(ProbeActor *actor, const VecFx32 *from, Vec
     delta.x = 0;
     delta.y = 0xa000;
     delta.z = 0;
-    shape.shape = func_0203ad14(&sphere, &center, FixedPointMultiply12(0xccd, radius));
+    func_0203ad14(&shape.shape, &sphere, &center, FixedPointMultiply12(0xccd, radius));
     shape.delta = delta;
     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;

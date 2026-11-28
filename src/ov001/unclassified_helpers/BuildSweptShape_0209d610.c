@@ -20,9 +20,9 @@ typedef struct SweptShape {
 } SweptShape;
 
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
-extern CollisionShape func_0203ad14(void *storage, const VecFx32 *center, fx32 radius);
-extern CollisionShape func_0203ae34(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
-extern CollisionShape func_0203aeac(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, void *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ae34(CollisionShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203aeac(CollisionShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 
 static inline void MakeCapsule(CollisionShape *shape, void *storage, const VecFx32 *position, const VecFx32 *axis, fx32 length, fx32 radius)
@@ -31,7 +31,11 @@ static inline void MakeCapsule(CollisionShape *shape, void *storage, const VecFx
     VecFx32 end;
     VEC_MultAdd_01ffa09c(length, axis, position, &end);
     tip = end;
-    *shape = func_0203ae34(storage, position, &tip, axis, length, radius);
+    {
+        CollisionShape result;
+        func_0203ae34(&result, storage, position, &tip, axis, length, radius);
+        *shape = result;
+    }
 }
 
 static inline void MakeCylinder(CollisionShape *shape, void *storage, const VecFx32 *position, const VecFx32 *axis, fx32 length, fx32 radius)
@@ -40,7 +44,11 @@ static inline void MakeCylinder(CollisionShape *shape, void *storage, const VecF
     VecFx32 end;
     VEC_MultAdd_01ffa09c(length, axis, position, &end);
     tip = end;
-    *shape = func_0203aeac(storage, position, &tip, axis, length, radius);
+    {
+        CollisionShape result;
+        func_0203aeac(&result, storage, position, &tip, axis, length, radius);
+        *shape = result;
+    }
 }
 
 static inline CollisionShape SweepCapsule(void *storage, const VecFx32 *position, const VecFx32 *axis, fx32 length, fx32 radius)
@@ -50,7 +58,7 @@ static inline CollisionShape SweepCapsule(void *storage, const VecFx32 *position
     VecFx32 tip;
     VEC_MultAdd_01ffa09c(length, axis, position, &end);
     tip = end;
-    shape = func_0203ae34(storage, position, &tip, axis, length, radius);
+    func_0203ae34(&shape, storage, position, &tip, axis, length, radius);
     return shape;
 }
 
@@ -61,7 +69,7 @@ static inline CollisionShape SweepCylinder(void *storage, const VecFx32 *positio
     VecFx32 tip;
     VEC_MultAdd_01ffa09c(length, axis, position, &end);
     tip = end;
-    shape = func_0203aeac(storage, position, &tip, axis, length, radius);
+    func_0203aeac(&shape, storage, position, &tip, axis, length, radius);
     return shape;
 }
 
@@ -78,7 +86,11 @@ void BuildSweptShape_0209d610(SweptShape *out, void *storage, int kind, const Ve
     if (delta == NULL) {
         switch (kind) {
         case 0:
-            out->shape = func_0203ad14(storage, position, radius);
+            {
+                CollisionShape result;
+                func_0203ad14(&result, storage, position, radius);
+                out->shape = result;
+            }
             return;
         case 3:
             MakeCapsule(&out->shape, storage, position, axis, length, radius);
@@ -94,7 +106,7 @@ void BuildSweptShape_0209d610(SweptShape *out, void *storage, int kind, const Ve
         switch (kind) {
         case 0: {
             SweptShape swept;
-            swept.shape = func_0203ad14(storage, position, radius);
+            func_0203ad14(&swept.shape, storage, position, radius);
             swept.delta = *delta;
             OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
             *out = swept;

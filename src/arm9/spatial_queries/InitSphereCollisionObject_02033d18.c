@@ -16,10 +16,14 @@ typedef struct CollisionObject {
 extern const VecFx32 data_02053438;
 extern BOOL InitCollisionObject_02033c7c(CollisionObject *object, u16 groupMask, s32 ownerId);
 extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
-extern CollisionShape func_0203ad14(void *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, void *storage, const VecFx32 *center, fx32 radius);
 
 BOOL InitSphereCollisionObject_02033d18(CollisionObject *object, u16 groupMask, s32 ownerId, fx32 radius) {
     InitCollisionObject_02033c7c(object, groupMask, ownerId);
-    object->shape = func_0203ad14(NNSi_FndAllocFromDefaultHeap_0202a178(0x10), &data_02053438, radius);
+    {
+        CollisionShape result;
+        func_0203ad14(&result, NNSi_FndAllocFromDefaultHeap_0202a178(0x10), &data_02053438, radius);
+        object->shape = result;
+    }
     return TRUE;
 }

@@ -126,7 +126,7 @@ extern fx32 VEC_Normalize_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_NormalizeUnchecked_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern CollisionShape func_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern s32 func_ov001_02087928(void);
@@ -229,7 +229,7 @@ void UpdateOv064BossSequence_020d8234(SceneOwner *owner, SceneObject *obj, fx32 
             end.y -= 0x1e000;
             VEC_Subtract_01ff9e3c(&end, &start, &offset);
             axis = offset;
-            shapeResult = func_0203adcc(&segment, &start, &end, &axis, VEC_Normalize_01ffaff4(&axis, &axis));
+            func_0203adcc(&shapeResult, &segment, &start, &end, &axis, VEC_Normalize_01ffaff4(&axis, &axis));
             shape = shapeResult;
             CollisionQuery_Init_02034c74(&query, 0, actor->collider, 1, 1, 0, &shape, &workspace, NULL);
             sweep = query;

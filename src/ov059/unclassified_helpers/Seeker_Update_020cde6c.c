@@ -115,7 +115,7 @@ extern fx32 func_0202f4b8(void *anim, int arg);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
-extern CollisionShape MakeSphereShape_0203ad14(Sphere *sphere, const VecFx32 *center, fx32 radius);
+extern void MakeSphereShape_0203ad14(CollisionShape *out, Sphere *sphere, const VecFx32 *center, fx32 radius);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern VecFx32 PickPerpendicularAxis_0204acb0(const VecFx32 *vec);
 extern s16 AngleBetweenVecs_0204b070(const VecFx32 *a, const VecFx32 *b);
@@ -321,7 +321,7 @@ int Seeker_Update_020cde6c(SeekerContext *context, Seeker *seeker, fx32 step)
                 ScaleVecFx32InPlace_0204a5e4(&seeker->velocity, 0x99a);
             }
         }
-        swept.shape = MakeSphereShape_0203ad14(&sphere, pos, seeker->def->radius);
+        MakeSphereShape_0203ad14(&swept.shape, &sphere, pos, seeker->def->radius);
         swept.delta = seeker->velocity;
         OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
         sweptCopy = swept;

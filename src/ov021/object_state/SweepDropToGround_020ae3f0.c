@@ -64,8 +64,8 @@ typedef struct {
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
-extern CollisionShape func_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void *func_02036240(u16 actorId);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
@@ -110,7 +110,7 @@ void SweepDropToGround_020ae3f0(VecFx32 *out, u32 actorId, const VecFx32 *positi
     VEC_Add_01ff9e0c(&start, delta, &end);
     VEC_Subtract_01ff9e3c(&end, &start, &segmentDiff);
     segmentAxis = segmentDiff;
-    segmentResult = func_0203adcc(&segment, &start, &end, &segmentAxis, func_01ffaff4(&segmentAxis, &segmentAxis));
+    func_0203adcc(&segmentResult, &segment, &start, &end, &segmentAxis, func_01ffaff4(&segmentAxis, &segmentAxis));
     segmentShape = segmentResult;
     actor = func_02036240(actorId);
     CollisionQuery_Init_02034c74(&segmentQuery, 0, actor, 2, 1, 0, &segmentShape, &workspace, NULL);
@@ -142,7 +142,7 @@ void SweepDropToGround_020ae3f0(VecFx32 *out, u32 actorId, const VecFx32 *positi
     dropDelta.z = 0;
     VEC_Subtract_01ff9e3c(&end, &start, &cylinderDiff);
     cylinderAxis = cylinderDiff;
-    cylinderShape = func_0203aeac(&cylinder, &start, &end, &cylinderAxis, func_01ffaff4(&cylinderAxis, &cylinderAxis), radius);
+    func_0203aeac(&cylinderShape, &cylinder, &start, &end, &cylinderAxis, func_01ffaff4(&cylinderAxis, &cylinderAxis), radius);
     swept.shape = cylinderShape;
     swept.delta = dropDelta;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

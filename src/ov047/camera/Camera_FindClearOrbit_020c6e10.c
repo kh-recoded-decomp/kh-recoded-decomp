@@ -140,7 +140,7 @@ extern void NegateVecFx32_0204aa40(VecFx32 *vec);
 extern void RotateVectorAroundAxis_0204b34c(VecFx32 *vec, const VecFx32 *axis, s32 angle);
 extern s16 AngleBetweenVecs_0204b070(const VecFx32 *a, const VecFx32 *b);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
-extern CollisionShape MakeSphereShape_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void MakeSphereShape_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const CameraBox *src, CameraBox *dst, const VecFx32 *delta);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
@@ -247,7 +247,7 @@ BOOL Camera_FindClearOrbit_020c6e10(int angle)
         distance = 0x2800;
     }
     offset = ScaledVec(rotated, distance);
-    shape.shape = MakeSphereShape_0203ad14(&sphere, &tracking->target, 0x4cd);
+    MakeSphereShape_0203ad14(&shape.shape, &sphere, &tracking->target, 0x4cd);
     shape.delta = offset;
     OffsetBoxByDelta_0203ac70((CameraBox *)&shape.shape.max, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;
@@ -264,7 +264,7 @@ BOOL Camera_FindClearOrbit_020c6e10(int angle)
         stepDir = RotatedVec(start, &rotated, sweepAngle);
         MultAddPair(&stepPos, &nextPos, distance, &stepDir, &tracking->target);
         stepDelta = SubVec(&nextPos, &center);
-        stepShape.shape = MakeSphereShape_0203ad14(&sphere, &center, 0x4cd);
+        MakeSphereShape_0203ad14(&stepShape.shape, &sphere, &center, 0x4cd);
         stepShape.delta = stepDelta;
         OffsetBoxByDelta_0203ac70((CameraBox *)&stepShape.shape.max, &stepShape.sweptBounds, &stepShape.delta);
         stepShapeCopy = stepShape;

@@ -44,7 +44,7 @@ typedef struct {
 } TouchActor;
 
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern CollisionShape MakeSphereShape_0203ad14(CollisionSphere *sphere, const VecFx32 *center, fx32 radius);
+extern void MakeSphereShape_0203ad14(CollisionShape *out, CollisionSphere *sphere, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *owner, u8 kind, u8 unk3C, u8 unk3D, SweptShape *shape, QueryWorkspace *workspace, s32 unk44);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -68,7 +68,7 @@ BOOL SweepTouchSphere_020a098c(TouchActor *actor, VecFx32 *pos, const VecFx32 *m
     center.x = x;
     center.y = y;
     center.z = z;
-    shape.shape = MakeSphereShape_0203ad14(&sphere, &center, 0x200);
+    MakeSphereShape_0203ad14(&shape.shape, &sphere, &center, 0x200);
     shape.delta = *motion;
     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;

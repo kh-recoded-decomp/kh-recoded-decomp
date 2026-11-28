@@ -115,7 +115,7 @@ extern void ZeroBytes0x40_020ab08c(ShotDesc *desc);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void *func_02036240(u16 actorId);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
@@ -207,7 +207,7 @@ void UpdateGroundSlamAction_020d8298(Actor *actor)
         dropDelta.z = 0;
         VEC_Subtract_01ff9e3c(&end, &start, &cylinderDiff);
         cylinderAxis = cylinderDiff;
-        cylinderShape = InitCylinderShape_0203aeac(&cylinder, &start, &end, &cylinderAxis, func_01ffaff4(&cylinderAxis, &cylinderAxis), 0x19a);
+        InitCylinderShape_0203aeac(&cylinderShape, &cylinder, &start, &end, &cylinderAxis, func_01ffaff4(&cylinderAxis, &cylinderAxis), 0x19a);
         swept.shape = cylinderShape;
         swept.delta = dropDelta;
         OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

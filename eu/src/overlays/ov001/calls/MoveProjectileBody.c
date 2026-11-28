@@ -103,7 +103,7 @@ extern void CollisionQuery_Init(CollisionQuery *query, u16 id, void *actor, u8 k
 extern void CopyTransformFields(CollisionQuery *query, Box *cached);
 extern HitResult *SweepWorldCollision(CollisionQuery *query);
 extern void OffsetBoxByDelta(const Box *src, Box *dst, const VecFx32 *delta);
-extern CollisionShape InitAxisCylinderShape(ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void InitAxisCylinderShape(CollisionShape *out, ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void SetShapePosition(CollisionShape *shape, const VecFx32 *position);
 extern void SpawnSoundSlot(int soundId, int mode, const VecFx32 *position, int flags);
 extern void ProbeWorldAlongVelocity(Projectile *probe, QueryFilter *filter);
@@ -173,7 +173,11 @@ static inline void BuildSegmentShape(CollisionShape *shape, ShapeStorage *storag
     VEC_Subtract(top, position, &delta);
     axis = delta;
     length = VEC_NormalizeLength(&axis, &axis);
-    *shape = InitAxisCylinderShape(storage, position, top, &axis, length);
+    {
+        CollisionShape result;
+        InitAxisCylinderShape(&result, storage, position, top, &axis, length);
+        *shape = result;
+    }
 }
 
 void MoveProjectileBody(Projectile *projectile, BOOL collide)

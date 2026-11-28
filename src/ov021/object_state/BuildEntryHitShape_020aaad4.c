@@ -52,7 +52,7 @@ extern void InitRecord60_020ac0b8(HitRecord *record);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203ad14(void *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, void *storage, const VecFx32 *center, fx32 radius);
 extern void InitCapsuleShape_0203ae34(CollisionShape *shape, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void InitCylinderShape_0203aeac(CollisionShape *shape, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
@@ -91,7 +91,7 @@ void BuildEntryHitShape_020aaad4(HitEntry *entry, HitRecord *record, const VecFx
     case 0:
         start = *position;
         sphereDelta = *velocity;
-        sphereSwept.shape = func_0203ad14(data_ov021_020b5638, &start, radius);
+        func_0203ad14(&sphereSwept.shape, data_ov021_020b5638, &start, radius);
         sphereSwept.delta = sphereDelta;
         OffsetBoxByDelta_0203ac70(&sphereSwept.shape.bounds, &sphereSwept.sweptBounds, &sphereSwept.delta);
         record->swept = sphereSwept;

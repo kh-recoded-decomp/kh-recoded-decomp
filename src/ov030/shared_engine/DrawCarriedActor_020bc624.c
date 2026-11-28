@@ -34,7 +34,7 @@ typedef struct {
 
 extern BOOL func_ov052_020cfb28(DrawnActor *actor);
 extern void SceneNode_Draw_01ffb12c(void *node);
-extern VecFx32 func_ov052_020d067c(DrawnActor *actor, int joint);
+extern void func_ov052_020d067c(VecFx32 *out, DrawnActor *actor, int joint);
 extern void func_ov052_020d13f0(DrawnActor *actor, void *shadow);
 extern void DrawModelWithAttachment_020a9af0(AttachedModel *model);
 extern void DrawSlotMarker_020ab898(void *marker);
@@ -114,7 +114,11 @@ void DrawCarriedActor_020bc624(DrawnActor *actor)
             model->nodeFlags |= 0x20;
         }
     }
-    actor->homePos = func_ov052_020d067c(actor, 3);
+    {
+        VecFx32 result;
+        func_ov052_020d067c(&result, actor, 3);
+        actor->homePos = result;
+    }
     if (!(actor->flags & 0x40000)) {
         func_ov052_020d13f0(actor, actor->shadow);
         for (i = 0; i < 2; i++) {

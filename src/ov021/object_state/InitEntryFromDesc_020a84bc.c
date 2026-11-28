@@ -50,7 +50,7 @@ typedef struct {
 
 extern void SelectModelTrackBlends_020a867c(SpawnEntry *entry, int blendIndex);
 extern void SetObjectYawPitchMatrix_020a8784(SpawnEntry *entry, int yaw, int pitch);
-extern VecFx32 ResolveEntryAnchorPosition_020a8844(SpawnEntry *entry);
+extern void ResolveEntryAnchorPosition_020a8844(VecFx32 *out, SpawnEntry *entry);
 extern s32 func_ov001_02063a38(void);
 extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u32 flags);
 
@@ -113,7 +113,12 @@ void InitEntryFromDesc_020a84bc(SpawnEntry *entry, EntrySpawnDesc *desc)
         break;
     }
     if (desc->soundArc != -1 && desc->soundIndex != -1) {
-        VecFx32 position = ResolveEntryAnchorPosition_020a8844(entry);
+        VecFx32 position;
+        {
+            VecFx32 result;
+            ResolveEntryAnchorPosition_020a8844(&result, entry);
+            position = result;
+        }
         int soundFlags = 0;
 
         if (func_ov001_02063a38() != 4 && (entry->flags & 0x40)) {

@@ -68,7 +68,7 @@ extern VecFx32 *Actor_GetModelPosition_020cd0d8(Actor *actor);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 VEC_Normalize_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape InitAxisCylinderShape_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void InitAxisCylinderShape_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
@@ -118,7 +118,7 @@ void Actor_ResolveSideWall_020c8560(Actor *actor, VecFx32 *delta)
     end = raised;
     VEC_Subtract_01ff9e3c(&end, &start, &diff);
     axis = diff;
-    shapeResult = InitAxisCylinderShape_0203adcc(&segment, &start, &end, &axis, VEC_Normalize_01ffaff4(&axis, &axis));
+    InitAxisCylinderShape_0203adcc(&shapeResult, &segment, &start, &end, &axis, VEC_Normalize_01ffaff4(&axis, &axis));
     shape = shapeResult;
     filterTemplate.filter.mask = 0;
     filterTemplate.filter.kind = 0x11;
@@ -141,7 +141,7 @@ void Actor_ResolveSideWall_020c8560(Actor *actor, VecFx32 *delta)
     best = 0x7fffffff;
     VEC_Subtract_01ff9e3c(&end, &start, &sideDiff);
     sideAxis = sideDiff;
-    sideResult = InitAxisCylinderShape_0203adcc(&sideSegment, &start, &end, &sideAxis, VEC_Normalize_01ffaff4(&sideAxis, &sideAxis));
+    InitAxisCylinderShape_0203adcc(&sideResult, &sideSegment, &start, &end, &sideAxis, VEC_Normalize_01ffaff4(&sideAxis, &sideAxis));
     side.shape = sideResult;
     side.offset = sideOffset;
     OffsetBoxByDelta_0203ac70(&side.shape.bounds, &side.swept, &side.offset);

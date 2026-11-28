@@ -151,7 +151,7 @@ typedef struct CameraProbe {
 
 extern CameraManager *g_cameraManager_020c34e0;
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const CameraBox *src, CameraBox *dst, const VecFx32 *delta);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
@@ -198,7 +198,7 @@ void Camera_SweepLookAt_020c6594(CameraTracking *tracking, fx32 radius)
 
     VEC_Subtract_01ff9e3c(&tracking->lookAt, &tracking->target, &delta);
     deltaCopy = delta;
-    shape.shape = func_0203ad14(&sphere, &tracking->target, radius);
+    func_0203ad14(&shape.shape, &sphere, &tracking->target, radius);
     shape.delta = deltaCopy;
     OffsetBoxByDelta_0203ac70((CameraBox *)&shape.shape.max, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;
@@ -211,7 +211,7 @@ void Camera_SweepLookAt_020c6594(CameraTracking *tracking, fx32 radius)
     func_020350d4(&sweep, &camera->bounds);
     probe.hit = FALSE;
     probe.decelerate = FALSE;
-    probeShape = func_0203ad14(&probe.sphere, &tracking->lookAt, radius - 0x10);
+    func_0203ad14(&probeShape, &probe.sphere, &tracking->lookAt, radius - 0x10);
     probe.shape = probeShape;
     sweep.filter = MakeCallback(Camera_CanTrackTarget_020c1ba8, camera);
     sweep.contact = MakeCallback(CameraProbe_TestContact_020c64b0, &probe);
@@ -222,7 +222,7 @@ void Camera_SweepLookAt_020c6594(CameraTracking *tracking, fx32 radius)
         do {
             VEC_Subtract_01ff9e3c(&sphere.center, &tracking->target, &stepDelta);
             stepDeltaCopy = stepDelta;
-            stepShape.shape = func_0203ad14(&sphere, &tracking->target, radius);
+            func_0203ad14(&stepShape.shape, &sphere, &tracking->target, radius);
             stepShape.delta = stepDeltaCopy;
             OffsetBoxByDelta_0203ac70((CameraBox *)&stepShape.shape.max, &stepShape.sweptBounds, &stepShape.delta);
             shapeCopy = stepShape;

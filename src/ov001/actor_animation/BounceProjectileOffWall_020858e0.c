@@ -63,7 +63,7 @@ extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_Normalize_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
-extern CollisionShape func_0203adcc(ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void NegateVecFx32_0204aa40(VecFx32 *vec);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
@@ -84,7 +84,11 @@ static inline void BuildSegmentShape(CollisionShape *shape, ShapeStorage *storag
     VEC_Subtract_01ff9e3c(top, position, &delta);
     axis = delta;
     length = func_01ffaff4(&axis, &axis);
-    *shape = func_0203adcc(storage, position, top, &axis, length);
+    {
+        CollisionShape result;
+        func_0203adcc(&result, storage, position, top, &axis, length);
+        *shape = result;
+    }
 }
 
 static inline VecFx32 MakeVec(fx32 x, fx32 y, fx32 z)

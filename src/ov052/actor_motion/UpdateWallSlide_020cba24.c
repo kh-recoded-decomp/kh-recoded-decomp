@@ -104,7 +104,7 @@ extern void func_ov021_020a9268(void);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void EnterRecoilState_020c957c(Actor *actor);
 extern void ScaleVecFx32_01ffafb4(fx32 scale, const VecFx32 *src, VecFx32 *dst);
 extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
@@ -251,7 +251,7 @@ void UpdateWallSlide_020cba24(Actor *actor)
     top.y += 0x15d7;
     VEC_Subtract_01ff9e3c(&bottom, &top, &diff);
     axis = diff;
-    segShape = func_0203adcc(&segStorage, &top, &bottom, &axis, func_01ffaff4(&axis, &axis));
+    func_0203adcc(&segShape, &segStorage, &top, &bottom, &axis, func_01ffaff4(&axis, &axis));
     shapeCopy = segShape;
     CollisionQuery_Init_02034c74(&segQuery, 0, actor->object, 1, 1, 0, &shapeCopy, &workspace, NULL);
     sweep = segQuery;

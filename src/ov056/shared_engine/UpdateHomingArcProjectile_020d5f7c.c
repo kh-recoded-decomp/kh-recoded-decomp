@@ -146,7 +146,7 @@ extern void ScaleVecFx32_01ffafb4(fx32 scale, const VecFx32 *src, VecFx32 *dst);
 extern int FixedPointMultiply12(int left, int right);
 extern u16 Math_AcosIdx_0202ab20(int cosine);
 extern void func_0202fba8(VecFx32 *in, HalfQuat *rotation, VecFx32 *out);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void *func_02036240(u16 actorId);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
@@ -252,7 +252,7 @@ BOOL UpdateHomingArcProjectile_020d5f7c(ArcOwner *owner, ArcUnit *unit, fx32 ste
     VEC_MultAdd_01ffa09c(step, &unit->velocity, &gravity, &move);
     VEC_Add_01ff9e0c(&unit->velocity, &gravity, &unit->velocity);
 
-    landSwept.shape = func_0203ad14(&sphere, &pos, def->radius);
+    func_0203ad14(&landSwept.shape, &sphere, &pos, def->radius);
     landSwept.delta = move;
     OffsetBoxByDelta_0203ac70(&landSwept.shape.bounds, &landSwept.sweptBounds, &landSwept.delta);
     sweptCopy = landSwept;
@@ -270,7 +270,7 @@ BOOL UpdateHomingArcProjectile_020d5f7c(ArcOwner *owner, ArcUnit *unit, fx32 ste
         VEC_Subtract_01ff9e3c(&pos, &gravity, &pos);
     }
 
-    hitSwept.shape = func_0203ad14(&sphere, &pos, def->radius);
+    func_0203ad14(&hitSwept.shape, &sphere, &pos, def->radius);
     hitSwept.delta = move;
     OffsetBoxByDelta_0203ac70(&hitSwept.shape.bounds, &hitSwept.sweptBounds, &hitSwept.delta);
     sweptCopy = hitSwept;

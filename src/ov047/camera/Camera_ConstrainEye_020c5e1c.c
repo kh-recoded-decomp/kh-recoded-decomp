@@ -140,7 +140,7 @@ extern fx32 ComputeOneMinusSquareFraction_02049d6c(fx32 value);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
 extern void ScalePairInPlace_0204a350(FxPair *pair, fx32 scale);
 extern u32 GetBoundedEntryField_0206db5c(int index);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 
 void Camera_ConstrainEye_020c5e1c(CameraTracking *tracking, CameraManager *camera)
 {
@@ -200,7 +200,7 @@ void Camera_ConstrainEye_020c5e1c(CameraTracking *tracking, CameraManager *camer
         }
     }
     other = (CollisionShape *)(GetBoundedEntryField_0206db5c(0) + 0x144);
-    shape = func_0203ad14(&sphere, &camera->eye, 0xc00 - ((FocusBody *)other->data)->radius);
+    func_0203ad14(&shape, &sphere, &camera->eye, 0xc00 - ((FocusBody *)other->data)->radius);
     probe = shape;
     if (probe.max.x >= other->min.x && probe.min.x <= other->max.x &&
         probe.max.z >= other->min.z && probe.min.z <= other->max.z &&

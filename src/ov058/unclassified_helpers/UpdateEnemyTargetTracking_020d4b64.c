@@ -106,7 +106,7 @@ extern BOOL FindNearestTarget_0206c348(TargetInfo *target, u8 team, u32 kinds);
 extern VecFx32 *GetWaitTargetPosition_0206c3f4(TargetInfo *target);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203adcc(SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern CollisionHit *SweepWorldCollision_020364a0(CollisionQuery *query);
 
@@ -203,7 +203,7 @@ void UpdateEnemyTargetTracking_020d4b64(Enemy *enemy, AttackResult *result)
     end = *targetPos;
     VEC_Subtract_01ff9e3c(&end, &start, &diff);
     axis = diff;
-    segmentResult = func_0203adcc(&segment, &start, &end, &axis, func_01ffaff4(&axis, &axis));
+    func_0203adcc(&segmentResult, &segment, &start, &end, &axis, func_01ffaff4(&axis, &axis));
     segmentShape = segmentResult;
     CollisionQuery_Init_02034c74(&query, 0, enemy->model, 0xe, 1, 0, &segmentShape, &workspace, NULL);
     sweep = query;

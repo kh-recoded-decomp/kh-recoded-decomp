@@ -8,7 +8,7 @@ typedef struct TextSize {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 extern u8 *data_ov036_020c3844;
-extern void G2D_MeasureTextRectangle_02016c18(TextSize *outSize, void *font, int hSpace, int vSpace, const u16 *text);
+extern TextSize G2D_MeasureTextRectangle_02016c18(void *font, int hSpace, int vSpace, const u16 *text);
 
 void MeasureTextWindowTiles_020bf2f4(TextSize *outTiles, int compact, const u16 *text, int padX, int padY)
 {
@@ -22,7 +22,7 @@ void MeasureTextWindowTiles_020bf2f4(TextSize *outTiles, int compact, const u16 
         maxWidth = 0x10;
         maxHeight = 9;
     }
-    G2D_MeasureTextRectangle_02016c18(&measured, work + 0x644c, 0, 2, text);
+    measured = G2D_MeasureTextRectangle_02016c18(work + 0x644c, 0, 2, text);
     tiles = measured;
     if (tiles.width < 0x10) {
         tiles.width = 0x10;

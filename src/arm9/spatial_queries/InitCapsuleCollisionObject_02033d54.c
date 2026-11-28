@@ -18,7 +18,7 @@ extern BOOL InitCollisionObject_02033c7c(CollisionObject *object, u16 groupMask,
 extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollisionShape func_0203ae34(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203ae34(CollisionShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 
 BOOL InitCapsuleCollisionObject_02033d54(CollisionObject *object, u16 groupMask, s32 ownerId, fx32 radius, fx32 height) {
     VecFx32 top;
@@ -38,7 +38,7 @@ BOOL InitCapsuleCollisionObject_02033d54(CollisionObject *object, u16 groupMask,
     VEC_Subtract_01ff9e3c(&top, &data_02053438, &delta);
     axis = delta;
     length = func_01ffaff4(&axis, &axis);
-    shape = func_0203ae34(storage, &data_02053438, &top, &axis, length, radius);
+    func_0203ae34(&shape, storage, &data_02053438, &top, &axis, length, radius);
     object->shape = shape;
     return TRUE;
 }

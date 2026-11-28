@@ -149,7 +149,7 @@ typedef struct CameraSweep {
 } CameraSweep;
 
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const CameraBox *src, CameraBox *dst, const VecFx32 *delta);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
@@ -203,7 +203,7 @@ BOOL Camera_ResolveLookAtCollision_020c6758(CameraManager *camera, CameraTrackin
 
     VEC_Subtract_01ff9e3c(&tracking->lookAt, &tracking->prevLookAt, &delta);
     deltaCopy = delta;
-    shape.shape = func_0203ad14(&sphere, &tracking->prevLookAt, 0x4cd);
+    func_0203ad14(&shape.shape, &sphere, &tracking->prevLookAt, 0x4cd);
     shape.delta = deltaCopy;
     OffsetBoxByDelta_0203ac70((CameraBox *)&shape.shape.max, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;
@@ -218,7 +218,7 @@ BOOL Camera_ResolveLookAtCollision_020c6758(CameraManager *camera, CameraTrackin
     sweepState.hit = FALSE;
     sweepState.direction = tracking->direction;
     sweepState.contacts = &workspace;
-    stateShape = func_0203ad14(&sweepState.sphere, &tracking->prevLookAt, 0x656);
+    func_0203ad14(&stateShape, &sweepState.sphere, &tracking->prevLookAt, 0x656);
     sweepState.shape = stateShape;
     sweep.filter = MakeCallback(Camera_CanTrackTarget_020c1ba8, camera);
     sweep.contact = MakeCallback(CameraSweep_CollectContact_020c63b4, &sweepState);
@@ -234,7 +234,7 @@ BOOL Camera_ResolveLookAtCollision_020c6758(CameraManager *camera, CameraTrackin
             camera->flags &= ~0x4000000;
             VEC_Subtract_01ff9e3c(&tracking->lookAt, &tracking->savedLookAt, &retryDelta);
             retryDeltaCopy = retryDelta;
-            retryShape.shape = func_0203ad14(&sphere, &tracking->savedLookAt, 0x4cd);
+            func_0203ad14(&retryShape.shape, &sphere, &tracking->savedLookAt, 0x4cd);
             retryShape.delta = retryDeltaCopy;
             OffsetBoxByDelta_0203ac70((CameraBox *)&retryShape.shape.max, &retryShape.sweptBounds, &retryShape.delta);
             shapeCopy = retryShape;
@@ -255,7 +255,7 @@ BOOL Camera_ResolveLookAtCollision_020c6758(CameraManager *camera, CameraTrackin
         camera->flags |= 0x4000000;
         VEC_Subtract_01ff9e3c(&tracking->lookAt, &tracking->target, &fallbackDelta);
         fallbackDeltaCopy = fallbackDelta;
-        fallbackShape.shape = func_0203ad14(&sphere, &tracking->target, 0x4cd);
+        func_0203ad14(&fallbackShape.shape, &sphere, &tracking->target, 0x4cd);
         fallbackShape.delta = fallbackDeltaCopy;
         OffsetBoxByDelta_0203ac70((CameraBox *)&fallbackShape.shape.max, &fallbackShape.sweptBounds, &fallbackShape.delta);
         shapeCopy = fallbackShape;

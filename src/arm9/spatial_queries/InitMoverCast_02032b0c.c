@@ -61,8 +61,8 @@ typedef struct CollHitRecord {
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern CollShape func_0203adcc(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
-extern CollShape func_0203ad14(void *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203adcc(CollShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+extern void func_0203ad14(CollShape *out, void *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const CollBox *src, CollBox *dst, const VecFx32 *delta);
 extern CollHitRecord g_collHitRecord_027e0134;
 
@@ -83,14 +83,14 @@ void InitMoverCast_02032b0c(CollMover *mover, const MoverCastParams *params)
         VEC_Subtract_01ff9e3c(&end, start, &diff);
         axis = diff;
         length = func_01ffaff4(&axis, &axis);
-        shape = func_0203adcc(mover->shapeData, start, &end, &axis, length);
+        func_0203adcc(&shape, mover->shapeData, start, &end, &axis, length);
         mover->sweep.shape = shape;
         mover->hasSweep = FALSE;
     } else {
         CollSweep sweep;
         const VecFx32 *delta = params->delta;
 
-        sweep.shape = func_0203ad14(mover->shapeData, params->start, params->radius);
+        func_0203ad14(&sweep.shape, mover->shapeData, params->start, params->radius);
         sweep.delta = *delta;
         OffsetBoxByDelta_0203ac70(&sweep.shape.box, &sweep.sweepBox, &sweep.delta);
         mover->sweep = sweep;

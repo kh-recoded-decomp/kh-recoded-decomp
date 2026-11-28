@@ -13,10 +13,10 @@ extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
-extern CollisionShape func_0203aeac(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
-extern CollisionShape func_0203ae34(void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
-extern CollisionShape func_0203ad14(void *storage, const VecFx32 *center, fx32 radius);
-extern CollisionShape func_0203ad54(void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
+extern void func_0203aeac(CollisionShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203ae34(CollisionShape *out, void *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, void *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad54(CollisionShape *out, void *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
 
 static inline void BuildAxialShape0(CollisionShape *shape, void *storage, const VecFx32 *position, const VecFx32 *top, fx32 radius)
 {
@@ -26,7 +26,11 @@ static inline void BuildAxialShape0(CollisionShape *shape, void *storage, const 
     VEC_Subtract_01ff9e3c(top, position, &delta);
     axis = delta;
     length = func_01ffaff4(&axis, &axis);
-    *shape = func_0203aeac(storage, position, top, &axis, length, radius);
+    {
+        CollisionShape result;
+        func_0203aeac(&result, storage, position, top, &axis, length, radius);
+        *shape = result;
+    }
 }
 
 static inline void BuildAxialShape1(CollisionShape *shape, void *storage, const VecFx32 *position, const VecFx32 *top, fx32 radius)
@@ -37,17 +41,29 @@ static inline void BuildAxialShape1(CollisionShape *shape, void *storage, const 
     VEC_Subtract_01ff9e3c(top, position, &delta);
     axis = delta;
     length = func_01ffaff4(&axis, &axis);
-    *shape = func_0203ae34(storage, position, top, &axis, length, radius);
+    {
+        CollisionShape result;
+        func_0203ae34(&result, storage, position, top, &axis, length, radius);
+        *shape = result;
+    }
 }
 
 static inline void BuildSphereShape(CollisionShape *shape, const VecFx32 *position, fx32 radius)
 {
-    *shape = func_0203ad14(shape->data, position, radius);
+    {
+        CollisionShape result;
+        func_0203ad14(&result, shape->data, position, radius);
+        *shape = result;
+    }
 }
 
 static inline void BuildBoxShape(CollisionShape *shape, const VecFx32 *position, const VecFx32 *extents, const MtxFx33 *rotation)
 {
-    *shape = func_0203ad54(shape->data, position, extents, rotation);
+    {
+        CollisionShape result;
+        func_0203ad54(&result, shape->data, position, extents, rotation);
+        *shape = result;
+    }
 }
 
 void BuildCollisionShape_02080834(CollisionShape *shape, const VecFx32 *position, int kind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle, BOOL allocate)

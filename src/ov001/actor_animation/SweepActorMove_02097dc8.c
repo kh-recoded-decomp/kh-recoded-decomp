@@ -95,7 +95,7 @@ typedef struct {
 } MoveActor;
 
 extern fx32 Surface_GetKindValue_02034c24(Surface *surface);
-extern CollisionShape func_0203ad14(Sphere *storage, const VecFx32 *center, fx32 radius);
+extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern CollisionHit *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -126,7 +126,7 @@ CollisionHit *SweepActorMove_02097dc8(MoveActor *actor, const VecFx32 *from, con
     filter.mask = 0x18;
     radius = Surface_GetKindValue_02034c24(&body->surface);
     center.y += radius;
-    shape.shape = func_0203ad14(&sphere, &center, radius);
+    func_0203ad14(&shape.shape, &sphere, &center, radius);
     shape.delta = *delta;
     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);
     shapeCopy = shape;
