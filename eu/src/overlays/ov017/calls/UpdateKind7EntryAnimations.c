@@ -15,7 +15,7 @@ typedef struct Kind7Entry {
     u16 flags;
 } Kind7Entry;
 
-extern BOOL AdvanceAnimationTracks(void *animation, fx32 step);
+extern u16 AdvanceAnimationTracks(void *animation, fx32 step);
 extern u8 *ActorRegistry_GetEntityByIndex(int slot);
 extern void Obj_RemoveFromQuadTree(void *node);
 

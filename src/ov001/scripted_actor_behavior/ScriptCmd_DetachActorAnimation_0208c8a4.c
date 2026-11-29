@@ -38,15 +38,15 @@ typedef struct ActorModelSlot {
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
 extern u32 ScriptCmd_ReturnValue_02025960(ScriptContext *context, int value);
-extern ActorModelSlot *func_02036240(u16 index);
+extern ActorModelSlot *func_02036240(int index);
 extern void func_ov001_0208a0fc(Actor *actor);
 extern void RemoveAnimationFromRenderObject_02018850(void *renderObj, void *animationObj);
-extern void ActorSlot_UnlinkByIndex_02035c28(u16 index);
+extern void ActorSlot_UnlinkByIndex_02035c28(int index);
 
 int ScriptCmd_DetachActorAnimation_0208c8a4(ScriptContext *context, ScriptOperand *operands)
 {
     u32 actorId = ScriptVm_ReadOperandInt_02025de4(context, operands);
-    ActorModelSlot *slot = func_02036240(actorId);
+    ActorModelSlot *slot = func_02036240((u16)actorId);
     Actor *actor;
     ActorModel *model;
 
@@ -61,6 +61,6 @@ int ScriptCmd_DetachActorAnimation_0208c8a4(ScriptContext *context, ScriptOperan
         model->animationId = -1;
         model->animationObj = NULL;
     }
-    ActorSlot_UnlinkByIndex_02035c28(actorId);
+    ActorSlot_UnlinkByIndex_02035c28((u16)actorId);
     return 1;
 }

@@ -47,7 +47,7 @@ extern ScreenPos data_ov076_020cd2d8;
 extern PadState *func_ov039_020bca00(void);
 extern void *func_ov039_020bc1bc(void);
 extern int func_ov076_020c44c0(SlotMenu *menu, int slot);
-extern void func_ov076_020c52f8(SlotMenu *menu, u16 slot, u16 column, int mode, ScreenPos *pos);
+extern void func_ov076_020c52f8(SlotMenu *menu, int slot, u32 column, int mode, ScreenPos *pos);
 extern BOOL func_ov076_020cbba0(MenuPanel *panel, SlotMenu *owner, int (*getValue)(SlotMenu *), void (*onClose)(SlotMenu *), ScreenPos *pos, int style);
 extern int SlotMenu_IsThirdColumnMarked_020c5190(SlotMenu *menu);
 extern int SlotMenu_IsSecondColumnMarked_020c51b0(SlotMenu *menu);
@@ -74,8 +74,8 @@ void SlotMenu_HandleSlotSelect_020c8b60(SlotMenu *menu)
     if (menu->state == 1) {
     if (menu->column == 2) {
         if (func_ov076_020c44c0(menu, slot)) {
-            func_ov076_020c52f8(menu, menu->slotIndex, menu->column, 0, &data_ov076_020cd2b4);
-            func_ov076_020c52f8(menu, menu->slotIndex, menu->column, 0, &data_ov076_020cd2c0);
+            func_ov076_020c52f8(menu, (u16)menu->slotIndex, (u16)menu->column, 0, &data_ov076_020cd2b4);
+            func_ov076_020c52f8(menu, (u16)menu->slotIndex, (u16)menu->column, 0, &data_ov076_020cd2c0);
             if (func_ov076_020cbba0(&menu->panel, menu, SlotMenu_IsThirdColumnMarked_020c5190, SlotMenu_OpenConfirmPrompt_020c4f18, &data_ov076_020cd2b4, 2)) {
                 menu->state = 2;
                 SetNavigationElementsVisible_020ccd30(func_ov039_020bc1bc(), FALSE);
@@ -90,9 +90,9 @@ void SlotMenu_HandleSlotSelect_020c8b60(SlotMenu *menu)
             PlaySoundEffect_0204d924(1, 4);
         }
     } else {
-        func_ov076_020c52f8(menu, menu->slotIndex, menu->column, 0, &data_ov076_020cd290);
-        func_ov076_020c52f8(menu, menu->slotIndex, 0, 0, &data_ov076_020cd2cc);
-        func_ov076_020c52f8(menu, menu->slotIndex, 0, 0, &data_ov076_020cd2d8);
+        func_ov076_020c52f8(menu, (u16)menu->slotIndex, (u16)menu->column, 0, &data_ov076_020cd290);
+        func_ov076_020c52f8(menu, (u16)menu->slotIndex, (u16)0, 0, &data_ov076_020cd2cc);
+        func_ov076_020c52f8(menu, (u16)menu->slotIndex, (u16)0, 0, &data_ov076_020cd2d8);
         if (func_ov076_020cbba0(&menu->panel, menu, SlotMenu_IsSecondColumnMarked_020c51b0, SlotMenu_EnterSlotView_020c4f34, &data_ov076_020cd290, 1)) {
             menu->state = 2;
             SetNavigationElementsVisible_020ccd30(func_ov039_020bc1bc(), FALSE);

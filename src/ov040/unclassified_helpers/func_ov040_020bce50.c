@@ -83,7 +83,7 @@ extern void func_ov040_020bc838(void);
 extern void func_ov040_020bc970(void);
 extern int func_ov001_0207f018(void);
 extern PartyMember *func_ov001_0207f028(int index);
-extern void func_ov007_020a1b18(PartyMember *member, u8 value);
+extern void func_ov007_020a1b18(PartyMember *member, u32 value);
 extern int func_ov035_020bafb4(void);
 extern int func_ov001_02087214(int value);
 extern void func_ov019_020a3608(int value);
@@ -92,7 +92,7 @@ extern void func_ov001_02087fd4(void);
 extern void func_ov046_020c0e38(void *buffer);
 extern void func_01ff86fc(int value, void *dst, u32 size);
 extern void func_ov001_02087e80(u16 groupIndex, s32 value);
-extern void func_ov001_02087e34(s16 value);
+extern void func_ov001_02087e34(int value);
 extern void func_ov001_02087f00(int value);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern int func_ov031_020bb054(int value);
@@ -155,7 +155,7 @@ int func_ov040_020bce50(void)
             }
         }
         if (slotTable->selectedIndex >= 0) {
-            func_ov007_020a1b18(func_ov001_0207f028(slotTable->selectedIndex), slotTable->count);
+            func_ov007_020a1b18(func_ov001_0207f028(slotTable->selectedIndex), (u8)slotTable->count);
         }
         if (func_ov035_020bafb4() >= 0) {
             func_ov019_020a3608(func_ov001_02087214(func_ov035_020bafb4()));
@@ -173,7 +173,7 @@ int func_ov040_020bce50(void)
         if (state->pendingAction == 1) {
             func_ov001_02087e80(state->actionParam, 0x5A000);
         } else if (state->pendingAction == 2) {
-            func_ov001_02087e34(state->actionParam);
+            func_ov001_02087e34((s16)state->actionParam);
         } else if (state->pendingAction == 3) {
             state->flags |= 0x10;
         }

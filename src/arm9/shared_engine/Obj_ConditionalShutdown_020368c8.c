@@ -7,14 +7,14 @@ typedef struct {
     u32 sub;
 } Container;
 
-extern void func_02036874(Container *obj, u16 arg);
+extern void func_02036874(Container *obj, int arg);
 extern void func_020359b0(Container *obj);
 extern void func_02035c48(Container *obj);
 extern void Obj_ShutdownBase_02035554(void *entity);
 
 void Obj_ConditionalShutdown_020368c8(Container *obj, u16 arg) {
     if (obj->flags & 0x80) {
-        func_02036874(obj, arg);
+        func_02036874(obj, (u16)arg);
     }
     if (obj->flags & 0x40) {
         return;

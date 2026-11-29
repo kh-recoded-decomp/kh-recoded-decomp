@@ -34,7 +34,7 @@ struct Actor {
 
 extern const VecFx32 data_02053438;
 extern VecFx32 *Actor_GetModelPosition_020cd0d8(Actor *actor);
-extern BOOL AddClampedHealth_020a75ec(Actor *actor, s16 delta);
+extern BOOL AddClampedHealth_020a75ec(Actor *actor, int delta);
 extern fx32 GetCameraToTargetDistance_020bca30(void);
 extern RespawnPoint *func_ov021_020af5f4(void);
 extern int FixedPointMultiply12(int left, int right);
@@ -52,7 +52,7 @@ void Actor_HandleFallOut_020c837c(Actor *actor) {
     if (damage > -1) {
         damage = -1;
     }
-    AddClampedHealth_020a75ec(actor, damage);
+    AddClampedHealth_020a75ec(actor, (s16)damage);
     if (actor->stats->hp != 0) {
         fx32 distance = GetCameraToTargetDistance_020bca30();
         RespawnPoint *respawn = func_ov021_020af5f4();

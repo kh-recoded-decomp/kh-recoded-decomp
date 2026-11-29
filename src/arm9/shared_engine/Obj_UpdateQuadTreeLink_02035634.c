@@ -6,7 +6,7 @@ typedef struct {
     u32 node;
 } Entity;
 
-extern u32 func_0202ef24(u32 *fields, u32 arg);
+extern u16 func_0202ef24(u32 *fields, u32 arg);
 extern void func_02033f10(u32 tree, u32 *node);
 
 u32 Obj_UpdateQuadTreeLink_02035634(u32 world, Entity *entity, u32 arg)

@@ -24,7 +24,7 @@ typedef struct FieldObjectDesc {
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(ScriptContext *context, ScriptOperand *operand);
-extern void *CreateEventTriggerClass_020812bc(u16 count, FieldObjectDesc *desc);
+extern void *CreateEventTriggerClass_020812bc(int count, FieldObjectDesc *desc);
 extern void func_ov001_0207ee04(int index, void *entry);
 
 BOOL ScriptCmd_RegisterTriggerClass_0207fd04(ScriptContext *context, ScriptOperand *operands)
@@ -42,6 +42,6 @@ BOOL ScriptCmd_RegisterTriggerClass_0207fd04(ScriptContext *context, ScriptOpera
     desc.sizeZ = ScriptVm_ReadOperandFx32_02025df8(context, &operands[8]);
     desc.unk_14 = ScriptVm_ReadOperandFx32_02025df8(context, &operands[9]);
     desc.unk_18 = ScriptVm_ReadOperandInt_02025de4(context, &operands[10]);
-    func_ov001_0207ee04(classIndex, CreateEventTriggerClass_020812bc(count, &desc));
+    func_ov001_0207ee04(classIndex, CreateEventTriggerClass_020812bc((u16)count, &desc));
     return TRUE;
 }

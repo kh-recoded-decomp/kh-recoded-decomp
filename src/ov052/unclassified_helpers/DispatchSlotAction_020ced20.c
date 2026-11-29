@@ -52,7 +52,7 @@ static inline int GetEntityState(Entity *entity)
     return entity->state;
 }
 
-extern void *func_ov001_0206db78(u8 slot);
+extern void *func_ov001_0206db78(u32 slot);
 extern u16 GetId10_020a755c(void *self);
 extern s32 GetFieldAt0x12_020a7560(void *obj);
 extern BOOL func_ov001_020645c8(u32 value);
@@ -76,7 +76,7 @@ BOOL DispatchSlotAction_020ced20(Entity *entity)
     u32 hasAttribute;
     void *self;
 
-    self = func_ov001_0206db78(entity->slot);
+    self = func_ov001_0206db78((u8)entity->slot);
     result = FALSE;
     hasAttribute = entity->attributes & 4;
 

@@ -29,7 +29,7 @@ typedef struct PanelCollider {
 extern const VecFx32 data_02053438;
 extern PanelCollider *func_ov001_02086308(void *owner, int kind);
 extern void BuildCollisionShape_02080834(void *shape, const VecFx32 *position, int kind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle, BOOL allocate, int mode);
-extern void AppendNodeToActiveList_02086fac(u8 listId, int kind, u8 tag);
+extern void AppendNodeToActiveList_02086fac(u32 listId, int kind, u8 tag);
 extern void func_ov020_020a37d8(void);
 
 u8 SpawnPanelCollider_020a3998(void *owner, int kind, u8 tag, const VecFx32 *position)
@@ -48,6 +48,6 @@ u8 SpawnPanelCollider_020a3998(void *owner, int kind, u8 tag, const VecFx32 *pos
     entry->update = func_ov020_020a37d8;
     BuildCollisionShape_02080834(entry->shape, &entry->position, 3, 0x1800, 0x1800, 0x1800, 0, 1, 4);
     entry->tag = tag;
-    AppendNodeToActiveList_02086fac(parent->listId, kind, entry->tag);
+    AppendNodeToActiveList_02086fac((u8)parent->listId, kind, entry->tag);
     return entry->tag;
 }

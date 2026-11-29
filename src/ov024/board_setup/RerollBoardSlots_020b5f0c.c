@@ -35,7 +35,14 @@ typedef struct Ov024State {
 } Ov024State;
 
 extern Ov024State g_state_020b7520;
+#if defined(__MWERKS__)
 extern u32 func_0202a9d0(u16 range);
+#define func_0202a9d0Narrow func_0202a9d0
+#else
+extern u32 func_0202a9d0(unsigned int range);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_0202a9d0Narrow(a0) func_0202a9d0((u16)(a0))
+#endif
 extern void FillRandomEmptySlots_020b6188(Ov024Board *board, int count);
 extern void func_ov024_020b61ec(Ov024Board *board);
 extern void func_ov024_020b60e0(Ov024Board *board);
@@ -52,7 +59,7 @@ void RerollBoardSlots_020b5f0c(Ov024Board *board) {
     board->needsReset = 0;
     for (i = 0; i < 6; i++) {
         board->slotValues[i] = -1;
-        board->slotRandoms[i] = func_0202a9d0(4);
+        board->slotRandoms[i] = func_0202a9d0Narrow(4);
         board->slotBonuses[i] = 0;
         board->slotKinds[i] = board->defaultKind;
     }
@@ -60,8 +67,8 @@ void RerollBoardSlots_020b5f0c(Ov024Board *board) {
     board->flags5D = 0;
     board->counter5F = 0;
     board->counter60 = 0;
-    fillCount = board->fillMin + func_0202a9d0((u16)(board->fillMax - board->fillMin + 1));
-    board->bonusCount = board->bonusMin + func_0202a9d0((u16)(board->bonusMax - board->bonusMin + 1));
+    fillCount = board->fillMin + func_0202a9d0Narrow((u16)(board->fillMax - board->fillMin + 1));
+    board->bonusCount = board->bonusMin + func_0202a9d0Narrow((u16)(board->bonusMax - board->bonusMin + 1));
     FillRandomEmptySlots_020b6188(g_state_020b7520.board, fillCount);
 
     if (board->slotValues[2] < 0 && board->slotValues[3] < 0) {
@@ -89,14 +96,14 @@ void RerollBoardSlots_020b5f0c(Ov024Board *board) {
     func_ov024_020b61ec(g_state_020b7520.board);
     func_ov024_020b60e0(board);
 
-    pick = func_0202a9d0(fillCount);
+    pick = func_0202a9d0Narrow(fillCount);
     seen = 0;
     for (i = 0; i < 6; i++) {
         if (board->slotValues[i] >= 0 && pick == seen++) {
             board->firstPick = i;
         }
     }
-    pick = func_0202a9d0(fillCount);
+    pick = func_0202a9d0Narrow(fillCount);
     seen = 0;
     for (i = 0; i < 6; i++) {
         if (board->slotValues[i] >= 0 && pick == seen++) {

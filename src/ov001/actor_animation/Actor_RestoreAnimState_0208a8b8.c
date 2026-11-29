@@ -49,7 +49,7 @@ extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *a
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern void Actor_SetVelocity_0208a268(Actor *actor, const VecFx32 *velocity);
 extern void ActivateFreeSlotEntry_0208a674(Actor *actor, int a1, int animId, int a3, int a4, int a5);
-extern void SetActorAnimSlot_0208a54c(Actor *actor, const char *name, s16 animId, int slot, u32 param);
+extern void SetActorAnimSlot_0208a54c(Actor *actor, const char *name, int animId, int slot, u32 param);
 extern u32 GetBoundedEntryField_0206db5c(int index);
 extern u8 *func_ov001_02088c1c(u32 entry);
 extern void CommitPendingAnimationSwap_0202f5c8(u16 *state);
@@ -94,7 +94,7 @@ void Actor_RestoreAnimState_0208a8b8(Actor *actor, BOOL keepParams)
             for (depth = 5; depth >= 0; depth--) {
                 slot = &actor->slots[depth][layer];
                 if (slot->animId != -1 || slot->name[0] != '\0') {
-                    SetActorAnimSlot_0208a54c(actor, slot->name, slot->animId, layer, keepParams ? 0 : slot->param);
+                    SetActorAnimSlot_0208a54c(actor, slot->name, (s16)slot->animId, layer, keepParams ? 0 : slot->param);
                     break;
                 }
             }

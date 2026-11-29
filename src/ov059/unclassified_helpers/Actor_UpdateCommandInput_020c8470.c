@@ -22,7 +22,7 @@ struct Actor {
     ActorStateFunc setState;
 };
 
-extern void *func_ov001_0206db78(u8 index);
+extern void *func_ov001_0206db78(u32 index);
 extern void Actor_GetRotatedJointPosition_020c895c(VecFx32 *out, Actor *actor);
 extern BOOL HasFlagsAt0xe_020a752c(void *holder, u16 mask);
 extern void func_ov059_020c9a54(Actor *actor, int arg);
@@ -30,7 +30,7 @@ extern void func_ov059_020c9d14(Actor *actor);
 extern void Actor_ConsumeCommand_020c9a30(Actor *actor);
 
 void Actor_UpdateCommandInput_020c8470(Actor *actor) {
-    void *input = func_ov001_0206db78(actor->playerIndex);
+    void *input = func_ov001_0206db78((u8)actor->playerIndex);
     VecFx32 pos;
 
     Actor_GetRotatedJointPosition_020c895c(&pos, actor);

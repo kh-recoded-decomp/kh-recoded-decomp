@@ -17,7 +17,7 @@ typedef struct {
 } MenuScene;
 
 extern void func_0204f2e4(void *recordBase, int recordIndex);
-extern void func_0204f204(void *base, int index, u16 frames);
+extern void func_0204f204(void *base, int index, int frames);
 
 void TickPanelSlotAnimation_020c020c(int listIndex, int slotIndex, int frames, MenuScene *scene)
 {
@@ -30,5 +30,5 @@ void TickPanelSlotAnimation_020c020c(int listIndex, int slotIndex, int frames, M
         slot = &scene->mainSlots[slotIndex];
     }
     func_0204f2e4(list, slot->panelIndex);
-    func_0204f204(list, slot->panelIndex, frames);
+    func_0204f204(list, slot->panelIndex, (u16)frames);
 }

@@ -25,7 +25,7 @@ typedef struct {
 } ScriptContext;
 
 extern StageGlobals data_ov021_020b56a4;
-extern void *GetStageMotionRecord_0209c18c(u16 motionId);
+extern void *GetStageMotionRecord_0209c18c(u32 motionId);
 extern void func_ov001_02091c34(StageTarget *target, VecFx32 *out);
 extern int GetGridCellIndex_020a12d4(void *grid, VecFx32 *position);
 extern BOOL IsGridLineClear_020a139c(void *grid, int fromCell, int toCell);
@@ -46,7 +46,7 @@ int ScriptCmd_CheckTargetLineOfSight_020b0eec(ScriptContext *context)
     if (target == NULL) {
         return 0;
     }
-    grid = GetStageMotionRecord_0209c18c(actor->motionId);
+    grid = GetStageMotionRecord_0209c18c((u16)actor->motionId);
     if (grid == NULL) {
         return 0;
     }

@@ -17,8 +17,8 @@ typedef struct {
 } StageGlobals;
 
 extern StageGlobals data_ov021_020b56a4;
-extern StageEventRecord *GetStageEventRecord_0209c0ec(u16 eventId);
-extern StageActor *GetStageActor_0209c040(s16 actorId);
+extern StageEventRecord *GetStageEventRecord_0209c0ec(u32 eventId);
+extern StageActor *GetStageActor_0209c040(int actorId);
 extern StageActor *FindStageObjectById_0209c290(u16 id);
 extern StageActor *GetLinkedStageActor_0209c2f0(StageActor *actor);
 
@@ -35,14 +35,14 @@ StageActor *ResolveStageActorRef_020b02b8(void *context, int ref)
         case 0:
             eventId = actor->eventBase + ref;
             if (eventId != 0) {
-                record = GetStageEventRecord_0209c0ec(eventId);
+                record = GetStageEventRecord_0209c0ec((u16)eventId);
                 if (record == NULL) {
                     return NULL;
                 }
                 if (record->actorId == 0) {
                     return NULL;
                 }
-                actor = GetStageActor_0209c040(record->actorId);
+                actor = GetStageActor_0209c040((s16)record->actorId);
                 if (actor == NULL) {
                     return NULL;
                 }

@@ -92,7 +92,7 @@ extern int func_ov001_02087248(void);
 extern BossInfo *func_ov001_02087214(int index);
 extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *ptr);
-extern int func_ov001_02068984(void);
+extern u8 func_ov001_02068984(void);
 extern void *func_0202c48c(void *file, int mode);
 extern void func_01ff86fc(u32 value, void *dst, u32 size);
 extern void func_01ff8740(u32 value, void *dst, u32 size);

@@ -63,8 +63,8 @@ extern void AddSessionCounter(int id, int arg);
 extern u8 *ActorRegistry_GetEntityByIndex(int slot);
 extern void RebindAnimTracks(void *anim, int animId, int arg);
 extern void Flags16_ClearBit1(void *anim);
-extern void DropRequest_InitKind0(DropRequest *request, int dropItem, int variant, u16 group, u8 index);
-extern void DropRequest_InitKind1(DropRequest *request, int dropItem, int variant, u16 group, u8 index);
+extern void DropRequest_InitKind0(DropRequest *request, int dropItem, int variant, u32 group, u32 index);
+extern void DropRequest_InitKind1(DropRequest *request, int dropItem, int variant, u32 group, u32 index);
 extern void GrantEntryUnlockReward(FieldObject *object, DropRequest *request);
 extern void RollRewardOrbDrop(int variant, VecFx32 *position);
 extern void ClearRecordSlotFlag(int slot);
@@ -115,9 +115,9 @@ int HandleFieldObjectActivation(FieldObject *object, HitInfo *hit)
     if (!(object->flags & 0x10) && hit->dropSlot != 0xff) {
         if (object->dropItem >= 0 || object->dropVariant >= 0) {
             if (object->kind == 10) {
-                DropRequest_InitKind0(&request, object->dropItem, object->dropVariant, object->dropGroup, object->dropIndex);
+                DropRequest_InitKind0(&request, object->dropItem, object->dropVariant, (u16)object->dropGroup, (u8)object->dropIndex);
             } else {
-                DropRequest_InitKind1(&request, object->dropItem, object->dropVariant, object->dropGroup, object->dropIndex);
+                DropRequest_InitKind1(&request, object->dropItem, object->dropVariant, (u16)object->dropGroup, (u8)object->dropIndex);
             }
             GrantEntryUnlockReward(object, &request);
             if (object->dropItem >= 0 && object->dropVariant >= 0) {

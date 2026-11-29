@@ -28,7 +28,7 @@ typedef struct ConnectModeEntry {
 extern ConnectState *data_ov015_0207e964;
 extern ConnectModeEntry data_ov015_0207e808[];
 extern unsigned int func_0202a9d0(unsigned int range);
-extern void MIi_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MIi_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 
 int TickConnectState_02072a9c(void) {
     if (data_ov015_0207e964->sendPending) {
@@ -38,7 +38,7 @@ int TickConnectState_02072a9c(void) {
     } else if (data_ov015_0207e964->sendDone) {
         if (func_0202a9d0(5000) == 100 && !data_ov015_0207e964->bonusLocked && !data_ov015_0207e964->bonusRolled) {
             data_ov015_0207e964->bonusRolled = 1;
-            MIi_CpuFill8_01ff8830(data_ov015_0207e964->card, 0, 0x70);
+            MIi_CpuFill8_01ff8830(data_ov015_0207e964->card, (u8)0, 0x70);
             data_ov015_0207e964->bonusKind = 3;
             data_ov015_0207e964->bonusActive = 1;
         }

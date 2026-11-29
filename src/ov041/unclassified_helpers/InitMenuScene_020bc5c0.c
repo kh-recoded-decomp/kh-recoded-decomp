@@ -81,8 +81,22 @@ extern void func_ov041_020c09cc(int slot, Member *member, int index);
 extern void PXI_Init_020be068(void);
 extern void InitSlotGroups_020bda68(void);
 extern void InitResourceLevels_020bdc6c(void);
+#if defined(__MWERKS__)
 extern void func_ov041_020c0bf4(u8 slot, u8 subMode);
+#define func_ov041_020c0bf4Narrow func_ov041_020c0bf4
+#else
+extern void func_ov041_020c0bf4(int slot, int subMode);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov041_020c0bf4Narrow(a0, a1) func_ov041_020c0bf4((u8)(a0), (u8)(a1))
+#endif
+#if defined(__MWERKS__)
 extern void func_ov041_020c3658(u8 slot);
+#define func_ov041_020c3658Narrow func_ov041_020c3658
+#else
+extern void func_ov041_020c3658(int slot);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov041_020c3658Narrow(a0) func_ov041_020c3658((u8)(a0))
+#endif
 extern PlayerFlagRecord *GetPlayerFlagRecord_0205036c(int index);
 extern void SetMenuEntryHighlight_0207830c(int menu, int index, int highlighted);
 extern SelectionRecord *GetOverlaySelectionRecord(int index);
@@ -224,9 +238,9 @@ void InitMenuScene_020bc5c0(Scene **scenePtr, SceneSetup *setup) {
         scene->flags |= 2;
     }
     for (i = 0; i < scene->slotCount; i++) {
-        func_ov041_020c0bf4(i, scene->subMode);
+        func_ov041_020c0bf4Narrow(i, scene->subMode);
         if ((scene->flags & 0x80) && scene->entries[i].kind == 0) {
-            func_ov041_020c3658(i);
+            func_ov041_020c3658Narrow(i);
         }
     }
     for (i = 0; i < 8; i++) {

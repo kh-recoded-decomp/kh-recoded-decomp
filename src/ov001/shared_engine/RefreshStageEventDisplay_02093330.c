@@ -75,7 +75,7 @@ typedef struct StageEvent {
 
 extern const DisplayStyle data_ov001_0209e4b4[];
 extern BOOL func_ov001_0209d064(u32 id);
-extern StageActor *GetStageActor_0209c040(s16 id);
+extern StageActor *GetStageActor_0209c040(int id);
 extern void LoadScaledOffsetPair_0209d230(fx32 *out, int index);
 extern void PlayActorAnimationSlot_02091a00(StageActor *actor, int slot, u32 anim, int frames, BOOL loop);
 extern void HookMaterialAnimAlpha_0208f554(void *target);
@@ -83,7 +83,7 @@ extern StageActor *GetLinkedStageActor_0209c2f0(StageActor *actor);
 extern void func_01ff88c4(void *dst, u32 value, u32 size);
 extern void FindStageAttachPoint_02097890(StageEvent *event, u32 key, AttachPoint *out);
 extern u16 SpawnStageObjectActor_02096ae0(StageEvent *event, SpawnRequest *request, int flags);
-extern StageController *GetStageController_0209c120(u16 slot);
+extern StageController *GetStageController_0209c120(u32 slot);
 extern void Obj_SetField14_0209839c(StageController *controller, s32 value);
 extern s64 FX_DivFx64c_01ff9c94(fx32 numer, fx32 denom);
 extern fx32 FX_Mul32x64c_02006468(fx32 value, s64 scale);
@@ -103,7 +103,7 @@ void RefreshStageEventDisplay_02093330(StageEvent *event)
         return;
     }
     if (event->objectId != 0x63 && func_ov001_0209d064(event->objectId)) {
-        GetStageActor_0209c040(event->actorId);
+        GetStageActor_0209c040((s16)event->actorId);
         if (event->mode == 4 && event->width == event->height) {
             event->pendingStyle = 4;
             event->style = event->pendingStyle;
@@ -115,7 +115,7 @@ void RefreshStageEventDisplay_02093330(StageEvent *event)
             LoadScaledOffsetPair_0209d230(event->offsetPair, event->defaultOffsetIndex);
         }
         scale = style->scale;
-        actor = GetStageActor_0209c040(event->actorId);
+        actor = GetStageActor_0209c040((s16)event->actorId);
         if (actor != NULL) {
             do {
                 if (event->mode == 4) {
@@ -156,7 +156,7 @@ void RefreshStageEventDisplay_02093330(StageEvent *event)
             request.nameIndex = point.nameIndex;
             request.mirrored = 0;
             slot = SpawnStageObjectActor_02096ae0(event, &request, 0);
-            controller = GetStageController_0209c120(slot);
+            controller = GetStageController_0209c120((u16)slot);
             if (controller != NULL) {
                 controller->flags |= 4;
                 controller->flags |= 8;
@@ -165,9 +165,9 @@ void RefreshStageEventDisplay_02093330(StageEvent *event)
             event->markerSlot = slot;
         }
         if (event->markerSlot != 0) {
-            StageController *controller = GetStageController_0209c120(event->markerSlot);
+            StageController *controller = GetStageController_0209c120((u16)event->markerSlot);
             if (controller != NULL && controller->actorId != 0) {
-                StageActor *marker = GetStageActor_0209c040(controller->actorId);
+                StageActor *marker = GetStageActor_0209c040((s16)controller->actorId);
                 PlayActorAnimationSlot_02091a00(marker, 0, (s16)style->anim, 0, 1);
                 PlayActorAnimationSlot_02091a00(marker, 4, (s16)style->anim, 0, 1);
                 PlayActorAnimationSlot_02091a00(marker, 3, (s16)style->anim, 0, 1);

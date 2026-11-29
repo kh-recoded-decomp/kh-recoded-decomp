@@ -73,8 +73,19 @@ extern const VecFx32 gZeroVecFx32;
 extern BOOL GetSessionFlagsMask20(void);
 extern void UpdateEventTargetMode(WanderObject *object);
 extern BOOL StageEvents_CheckEvent(u16 eventIndex);
+#if defined(__MWERKS__)
 extern int ReadStageObjectEventHeaderValuePlusOne(int objectIndex, u32 entryIndex);
+#else
+extern u16 ReadStageObjectEventHeaderValuePlusOne(int objectIndex, u32 entryIndex);
+#endif
+#if defined(__MWERKS__)
 extern BOOL GetStageEventTargetInfo(u16 id, EventTargetInfo *out);
+#define GetStageEventTargetInfoNarrow GetStageEventTargetInfo
+#else
+extern BOOL GetStageEventTargetInfo(u32 id, EventTargetInfo *out);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define GetStageEventTargetInfoNarrow(a0, a1) GetStageEventTargetInfo((u16)(a0), a1)
+#endif
 extern int GetAreaObjectListId(void);
 extern StageObject *GetFieldEntryByPoolAndIndex(u32 group, u32 index);
 extern void StartLaunchMotion(WanderObject *object, const VecFx32 *velocity);
@@ -133,7 +144,7 @@ BOOL UpdateWanderActor(WanderObject *object)
                 dest = object->motion[0].origin;
                 found = TRUE;
             } else {
-                GetStageEventTargetInfo(ReadStageObjectEventHeaderValuePlusOne(object->waitId, 0), &info);
+                GetStageEventTargetInfoNarrow(ReadStageObjectEventHeaderValuePlusOne(object->waitId, 0), &info);
                 object->motion[0].origin = info.position;
                 object->motion[0].origin.y += 0x800;
             }

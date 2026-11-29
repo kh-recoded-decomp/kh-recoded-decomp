@@ -20,7 +20,7 @@ typedef struct ScriptElem {
 
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, void *operand);
 extern s32 ScriptCmd_ReturnValue_02025960(void *vm, s32 value);
-extern ScriptActor *func_02036240(u16 id);
+extern ScriptActor *func_02036240(int id);
 extern void ScriptCmd_SetElemField_02025e18(void *vm, ScriptElem *elem);
 extern u32 ScriptCmd_SetElemFieldIfFlagSet_0208de1c(void *vm, ScriptElem *elem);
 
@@ -32,7 +32,7 @@ void ScriptCmd_BindActorTarget_0208ddc8(void *vm, ScriptElem *elem)
 
     elem->actorId = actorId;
     elem->value = value;
-    elem->target = func_02036240(actorId)->target;
+    elem->target = func_02036240((u16)actorId)->target;
     if (elem->state == 0) {
         elem->mode = 2;
         elem->state = 1;

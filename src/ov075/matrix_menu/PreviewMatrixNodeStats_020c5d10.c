@@ -41,8 +41,8 @@ extern BonusRecord *GetRecordSlotPair0Entry_02051ec8(s32 index);
 extern void ComputePlayerStats_02050b30(void *state, UnitStats *out, BOOL recompute, int scaleParam);
 extern void DrawNodeGroupRecords_020c5c58(MatrixMenu *menu, UnitStats *stats, int defaultIndex);
 extern void ApplyLinkedGroupBonuses_020c5ca8(MatrixMenu *menu, UnitStats *stats);
-extern void RevertLevelBonus_020c5c04(UnitStats *stats, BonusRecord *bonus, u8 count);
-extern void ApplyLevelBonus_020c5bb0(UnitStats *stats, BonusRecord *bonus, u8 count);
+extern void RevertLevelBonus_020c5c04(UnitStats *stats, BonusRecord *bonus, int count);
+extern void ApplyLevelBonus_020c5bb0(UnitStats *stats, BonusRecord *bonus, int count);
 extern void ScaleStatsByPercent_02050a80(UnitStats *stats, BOOL useOverlay);
 extern void LoadLevelStats_0204f804(u32 level, UnitStats *stats);
 extern int ArmObject_0205115c(void);
@@ -90,11 +90,11 @@ void PreviewMatrixNodeStats_020c5d10(MatrixMenu *menu, int oldIndex, int newInde
             ApplyLinkedGroupBonuses_020c5ca8(menu, &stats);
         } else {
             if (record != NULL) {
-                RevertLevelBonus_020c5c04(&stats, record, (mode & 1 ? 1 : 0) + 1);
+                RevertLevelBonus_020c5c04(&stats, record, (u8)((mode & 1 ? 1 : 0) + 1));
             }
             record = GetRecordSlotPair0Entry_02051ec8(newIndex);
             if (record != NULL) {
-                ApplyLevelBonus_020c5bb0(&stats, record, (mode & 1 ? 1 : 0) + 1);
+                ApplyLevelBonus_020c5bb0(&stats, record, (u8)((mode & 1 ? 1 : 0) + 1));
             }
         }
     }

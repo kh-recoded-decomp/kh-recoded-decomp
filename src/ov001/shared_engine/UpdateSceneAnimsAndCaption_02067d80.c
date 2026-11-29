@@ -43,8 +43,22 @@ typedef struct SceneContext {
 
 extern SceneContext *data_ov001_020a046c;
 extern u16 AdvanceAnimationTracks_0202ef24(SceneAnim *anim, fx32 delta);
+#if defined(__MWERKS__)
 extern int func_0202f4b8(SceneAnim *anim, u16 track);
+#define func_0202f4b8Narrow func_0202f4b8
+#else
+extern int func_0202f4b8(SceneAnim *anim, int track);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_0202f4b8Narrow(a0, a1) func_0202f4b8(a0, (u16)(a1))
+#endif
+#if defined(__MWERKS__)
 extern void func_01ffb2f8(SceneAnim *anim, u16 track, fx32 frame);
+#define func_01ffb2f8Narrow func_01ffb2f8
+#else
+extern void func_01ffb2f8(SceneAnim *anim, int track, fx32 frame);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_01ffb2f8Narrow(a0, a1, a2) func_01ffb2f8(a0, (u16)(a1), a2)
+#endif
 extern void func_0202f4d8(SceneAnim *anim);
 extern int func_ov001_020644b0(void);
 extern int func_ov001_0206dc38(void);
@@ -74,7 +88,7 @@ void UpdateSceneAnimsAndCaption_02067d80(fx32 delta)
             if ((anim->flags & 2) && mask != 0) {
                 for (track = 0; track < 5; track++) {
                     if (mask & 1) {
-                        func_01ffb2f8(anim, track, func_0202f4b8(anim, track) - 0x1000);
+                        func_01ffb2f8Narrow(anim, track, func_0202f4b8Narrow(anim, track) - 0x1000);
                         mask >>= 1;
                     }
                 }

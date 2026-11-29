@@ -33,7 +33,7 @@ extern const u8 data_020559d8[];
 extern void func_0204cae4(void);
 extern void func_0204cedc(void);
 extern int func_0204cf58(int value);
-extern void func_0204d004(u16 fadeFrames);
+extern void func_0204d004(BOOL fadeFrames);
 extern void func_0204ccf0(SoundSlot *slot);
 extern void func_0204cd64(SoundSlot *slot);
 extern void RequestSoundLoad_0204cfac(u32 soundId);
@@ -92,7 +92,7 @@ void SoundMgr_Update_0204d150(void)
                 break;
             case 3:
                 work->pendingBgmId = -1;
-                func_0204d004(work->commandFadeFrames);
+                func_0204d004((u16)work->commandFadeFrames);
                 break;
             case 4:
                 work->pendingBgmId = -1;
@@ -138,7 +138,7 @@ void SoundMgr_Update_0204d150(void)
             }
             if (command == 3) {
                 work->pendingBgmId = -1;
-                func_0204d004(work->commandFadeFrames);
+                func_0204d004((u16)work->commandFadeFrames);
             }
             break;
         }

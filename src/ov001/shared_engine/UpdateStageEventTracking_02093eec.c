@@ -72,12 +72,12 @@ typedef struct AttachPoint {
 } AttachPoint;
 
 extern char data_ov001_020a02dc[];
-extern StageActor *FindRecordById_0209c2dc(u16 id);
+extern StageActor *FindRecordById_0209c2dc(int id);
 extern StageActor *GetLinkedStageActor_0209c2f0(StageActor *actor);
 extern void func_ov001_020909e4(StageActor *actor, int arg);
-extern StageActor *GetStageActor_0209c040(s16 id);
-extern MotionRecord *GetStageMotionRecord_0209c18c(u16 id);
-extern AuxRecord *GetStageAuxRecord_0209c1b0(u16 id);
+extern StageActor *GetStageActor_0209c040(int id);
+extern MotionRecord *GetStageMotionRecord_0209c18c(u32 id);
+extern AuxRecord *GetStageAuxRecord_0209c1b0(u32 id);
 extern u16 FindActorResourceIndexByName_02091248(StageActor *actor, const char *name);
 extern void GetNodePosition_02091600(StageActor *owner, u32 nodeId, VecFx32 *out);
 extern u32 func_ov001_02097324(StageEvent *event, StageActor *actor, int argA, int argB);
@@ -113,7 +113,7 @@ void UpdateStageEventTracking_02093eec(StageEvent *event)
     BOOL refresh;
     int delta;
 
-    actor = FindRecordById_0209c2dc(event->actorId);
+    actor = FindRecordById_0209c2dc((u16)event->actorId);
     record = actor;
     refresh = TRUE;
     if (event->state != 3 && event->state != 4 && record->groupId == 0xff) {
@@ -131,8 +131,8 @@ void UpdateStageEventTracking_02093eec(StageEvent *event)
         event->holdB = 0;
     }
     if (event->motionId != 0 && event->anchorId != 0) {
-        owner = GetStageActor_0209c040(event->anchorId);
-        motion = GetStageMotionRecord_0209c18c(event->motionId);
+        owner = GetStageActor_0209c040((s16)event->anchorId);
+        motion = GetStageMotionRecord_0209c18c((u16)event->motionId);
         if (motion != NULL && owner != NULL && motion->active != 0) {
             GetNodePosition_02091600(owner, FindActorResourceIndexByName_02091248(owner, data_ov001_020a02dc), &anchorPos);
             VEC_Subtract_01ff9e3c(&motion->position, &motion->previous, &motion->delta);
@@ -140,7 +140,7 @@ void UpdateStageEventTracking_02093eec(StageEvent *event)
             motion->position = anchorPos;
         }
     }
-    for (actor = GetStageActor_0209c040(event->actorId); actor != NULL; actor = GetLinkedStageActor_0209c2f0(actor)) {
+    for (actor = GetStageActor_0209c040((s16)event->actorId); actor != NULL; actor = GetLinkedStageActor_0209c2f0(actor)) {
         if (actor->moveMode == 0 && actor->eventArgA != 0 && !(actor->flags.bits & 0x40000)) {
             func_ov001_02097324(event, actor, actor->eventArgA, actor->eventArgB);
         }
@@ -148,8 +148,8 @@ void UpdateStageEventTracking_02093eec(StageEvent *event)
     if (event->auxId == 0) {
         return;
     }
-    aux = GetStageAuxRecord_0209c1b0(event->auxId);
-    owner = GetStageActor_0209c040(event->actorId);
+    aux = GetStageAuxRecord_0209c1b0((u16)event->auxId);
+    owner = GetStageActor_0209c040((s16)event->actorId);
     if (aux == NULL || aux->source == NULL) {
         return;
     }

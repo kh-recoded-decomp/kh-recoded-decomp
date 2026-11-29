@@ -10,7 +10,7 @@ typedef struct {
 
 extern const VecFx32 data_ov058_020d8a2c;
 
-extern BOOL AdvanceAnimationTracks_0202ef24(EmitterRig *rig, fx32 step);
+extern u16 AdvanceAnimationTracks_0202ef24(EmitterRig *rig, fx32 step);
 
 void UpdateRaisedModelAnimation_020d7904(EmitterRig *rig, fx32 step)
 {

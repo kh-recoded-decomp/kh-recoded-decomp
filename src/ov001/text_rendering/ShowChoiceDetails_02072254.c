@@ -44,13 +44,13 @@ extern BOOL IsMenuSlotBusy_02078910(void);
 extern void PlaySoundChecked_0204d8d0(void *ptr, int arg);
 extern void ClearChoiceHighlight_020701a8(ChoiceScene *scene);
 extern u64 OS_GetTick_02003fd4(void);
-extern void *FindActiveRecordById_020b8184(void *tracker, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *tracker, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *tracker, void *record);
 extern void CallVirtualHandlerSlot1_02001574(void *layer, int arg);
 extern int func_02001908(void *layer, const u16 *text, int flags);
 extern void Obj_SetField14_02001490(void *layer, void *box);
 extern void DrawTextAnchored_020015a0(void *layer, int x, int y, int color, u32 flags, const u16 *text);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern int func_ov027_020ba2e0(void *formatter, u32 id, u16 *buffer, u32 size, ...);
 extern void FlushBufferAndRunCallback_0200153c(void *layer);
 extern void *UpdateWidgetLayerDefault_020b9df0(ChoiceScene *scene, int layer);
@@ -92,7 +92,7 @@ void ShowChoiceDetails_02072254(ChoiceEntry *entry, BOOL confirm)
     ClearChoiceHighlight_020701a8(scene);
     *(u64 *)scene->shownTick = OS_GetTick_02003fd4();
     TagTracker_InvokeCallback_020b8210(scene->tracker,
-                                       FindActiveRecordById_020b8184(scene->tracker, confirm ? 0x34 : 0x36));
+                                       FindActiveRecordById_020b8184(scene->tracker, (u16)(confirm ? 0x34 : 0x36)));
     CallVirtualHandlerSlot1_02001574(scene->textLayer, 1);
     if (func_02001908(scene->textLayer, scene->names[entry->nameIndex], 0) >= 0x32) {
         Obj_SetField14_02001490(scene->textLayer, scene->boxWide);

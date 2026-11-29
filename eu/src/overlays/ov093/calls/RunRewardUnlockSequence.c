@@ -49,7 +49,7 @@ extern void SetGlobalPackedBit(int bitIndex);
 extern void SetSceneState(int state, SceneWork *work);
 extern RecordB *GetRecordTableBEntry(s32 index);
 extern void *GetPackedFileEntry(PackedFileView *view, int index);
-extern u32 GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern void *OS_SNPrintf_0202e094(char *dst, unsigned int len, const char *fmt, ...);
 extern s32 SetSharedFlagBits(u32 handle);
 extern void TrophyPopup_QueueMessage(int x, int y, char *text, int charBase);

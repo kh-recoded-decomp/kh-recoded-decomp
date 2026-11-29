@@ -37,7 +37,7 @@ typedef struct BoardHelpGlobals {
 } BoardHelpGlobals;
 
 extern BoardHelpGlobals gBoardScreenGlobals;
-extern int GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern const u16 *GetPackedFileEntry(const PackedTextView *view, int index);
 extern u16 *FormatPackedWideText(const PackedTextView *view, unsigned index,
                               u16 *buffer, unsigned capacity, ...);

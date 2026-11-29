@@ -19,10 +19,10 @@ extern u32 func_ov040_020bdc24(u32 code);
 extern u32 RewardFlagToItemCode_020bdb8c(u32 flagId);
 extern int AddToStackSlot_02050250(const StackSlot *request);
 extern void func_ov001_02078360(int a, int b);
-extern int func_ov001_0207865c(void);
+extern u16 func_ov001_0207865c(void);
 extern void func_02050380(StackSlot *replaced, StackSlot *request, int slot);
 extern void func_ov001_020785c0(s32 slotId, u16 value);
-extern void func_ov001_02078500(s32 slotId, u16 slot, u16 amount);
+extern void func_ov001_02078500(s32 slotId, u32 slot, u16 amount);
 extern void func_ov001_020788b8(s32 id, u16 value);
 
 BOOL GrantRewardItem_020be02c(void *unused, u32 *code, u32 *count)
@@ -49,7 +49,7 @@ BOOL GrantRewardItem_020be02c(void *unused, u32 *code, u32 *count)
         *code = RewardFlagToItemCode_020bdb8c(replaced.id);
         *count = replaced.count;
     } else {
-        func_ov001_02078500(request.id, slot, request.count);
+        func_ov001_02078500(request.id, (u16)slot, request.count);
     }
     func_ov001_020788b8(*code, 0);
     popup->pendingItem = NULL;

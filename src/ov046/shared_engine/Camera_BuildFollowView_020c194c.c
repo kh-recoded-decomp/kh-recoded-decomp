@@ -10,7 +10,7 @@ typedef struct CameraView CameraView;
 
 extern CameraManager *g_cameraManager_020c34e0;
 extern const s16 data_0205356c[];
-extern int GetBiasAdjustedField_0206dc80(int playerIndex);
+extern u16 GetBiasAdjustedField_0206dc80(int playerIndex);
 extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
 extern void func_ov046_020c179c(CameraView *view, u16 heading);
 

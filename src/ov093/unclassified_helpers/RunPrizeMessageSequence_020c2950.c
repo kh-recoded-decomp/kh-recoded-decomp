@@ -30,7 +30,7 @@ extern const char data_ov093_020c4e60[];
 extern void SetSceneState_020c231c(int state, SceneWork *work);
 extern RecordEntry *GetRecordSlotPair0Entry_02051ec8(s32 index);
 extern void *func_ov027_020ba2a8(int *archive, int index);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void *OS_SNPrintf_0202e080(char *dst, unsigned int len, const char *fmt, ...);
 extern void func_ov093_020c3c18(int x, int y, void *data, int cellIndex);
 extern int func_ov093_020c3c24(void);

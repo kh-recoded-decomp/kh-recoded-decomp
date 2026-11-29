@@ -61,10 +61,21 @@ typedef struct {
 } ShotProjectile;
 
 extern const VecFx32 data_02053438;
+#if defined(__MWERKS__)
 extern s32 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
+#else
+extern u16 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
+#endif
 extern VecFx32 *func_ov052_020ceb54(ShotActor *actor);
 extern void ZeroBytes0x40_020ab08c(ShotDesc *desc);
+#if defined(__MWERKS__)
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+#define RotateOffsetAroundY_020a9160Narrow RotateOffsetAroundY_020a9160
+#else
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define RotateOffsetAroundY_020a9160Narrow(a0, a1, a2, a3) RotateOffsetAroundY_020a9160(a0, a1, (u16)(a2), a3)
+#endif
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern ShotProjectile *TryConsumeLimitedUse_020ab098(void *owner, ShotDesc *desc);
 extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u32 flags);
@@ -81,8 +92,8 @@ BOOL FireLinkedShot_020d3078(ShotActor *actor, void *arg, ShotPattern *pattern, 
     angle = (u16)(GetLinkedAngleOffset_020ceb7c(actor) + 0x8000);
     shot = actor->shot;
     ZeroBytes0x40_020ab08c(&desc);
-    RotateOffsetAroundY_020a9160(&desc.position, func_ov052_020ceb54(actor), angle, &aim->offset);
-    RotateOffsetAroundY_020a9160(&direction, &data_02053438, angle, &aim->direction);
+    RotateOffsetAroundY_020a9160Narrow(&desc.position, func_ov052_020ceb54(actor), angle, &aim->offset);
+    RotateOffsetAroundY_020a9160Narrow(&direction, &data_02053438, angle, &aim->direction);
     desc.direction = direction;
     func_01ffaff4(&desc.direction, &desc.direction);
     desc.flags = 0;

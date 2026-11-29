@@ -132,7 +132,7 @@ extern BOOL SlotMenu_IsThirdColumnMarked_020c5190(SlotMenu *menu);
 extern BOOL SlotMenu_IsSecondColumnMarked_020c51b0(SlotMenu *menu);
 extern BOOL func_ov076_020c51cc(SlotMenu *menu);
 extern BOOL SlotMenu_IsPointTotalOverLimit_020c52d0(SlotMenu *menu);
-extern void SlotMenu_MoveCursorToSlot_020c52f8(SlotMenu *menu, u16 slot, u16 column, int mode, CursorMarker *cursor);
+extern void SlotMenu_MoveCursorToSlot_020c52f8(SlotMenu *menu, int slot, u32 column, int mode, CursorMarker *cursor);
 extern void SlotMenu_UpdatePairedCategory_020c53c8(SlotMenu *menu);
 extern BOOL SlotMenu_CheckPointLimit_020c544c(SlotMenu *menu, BOOL showWarning);
 extern void PXI_Init_020c5c0c(SlotMenu *menu);
@@ -222,8 +222,8 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
             menu->stateTimer = 0;
             menu->iconId = -1;
             SlotMenu_CheckPointLimit_020c544c(menu, FALSE);
-            SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, menu->column, 1, &data_ov076_020cd29c);
-            SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, menu->column, 1, &data_ov076_020cd2a8);
+            SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)menu->column, 1, &data_ov076_020cd29c);
+            SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)menu->column, 1, &data_ov076_020cd2a8);
             if (func_ov076_020cbba0(menu->panel, menu, SlotMenu_IsPointTotalOverLimit_020c52d0, SlotMenu_ResetToBrowse_020c4ea8, &data_ov076_020cd284, 1)) {
                 menu->state = 2;
                 SetNavigationElementsVisible_020ccd30(func_ov039_020bc1bc(), FALSE);
@@ -319,8 +319,8 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
                         menu->hintSlot = -1;
                         if (menu->column == 2) {
                             if (SlotMenu_CanCombineSlotPair_020c44c0(menu, menu->list.slotIndex)) {
-                                SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, menu->column, 0, &data_ov076_020cd2b4);
-                                SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, menu->column, 0, &data_ov076_020cd2c0);
+                                SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)menu->column, 0, &data_ov076_020cd2b4);
+                                SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)menu->column, 0, &data_ov076_020cd2c0);
                                 if (func_ov076_020cbba0(menu->panel, menu, SlotMenu_IsThirdColumnMarked_020c5190, SlotMenu_OpenConfirmPrompt_020c4f18, &data_ov076_020cd2b4, 2)) {
                                     menu->state = 2;
                                     SetNavigationElementsVisible_020ccd30(func_ov039_020bc1bc(), FALSE);
@@ -337,9 +337,9 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
                             }
                             PlaySoundEffect_0204d924(1, 4);
                         } else {
-                            SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, menu->column, 0, &data_ov076_020cd290);
-                            SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, 0, 0, &data_ov076_020cd2cc);
-                            SlotMenu_MoveCursorToSlot_020c52f8(menu, menu->list.slotIndex, 0, 0, &data_ov076_020cd2d8);
+                            SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)menu->column, 0, &data_ov076_020cd290);
+                            SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)0, 0, &data_ov076_020cd2cc);
+                            SlotMenu_MoveCursorToSlot_020c52f8(menu, (u16)menu->list.slotIndex, (u16)0, 0, &data_ov076_020cd2d8);
                             if (func_ov076_020cbba0(menu->panel, menu, SlotMenu_IsSecondColumnMarked_020c51b0, SlotMenu_EnterSlotView_020c4f34, &data_ov076_020cd290, 1)) {
                                 menu->state = 2;
                                 SetNavigationElementsVisible_020ccd30(func_ov039_020bc1bc(), FALSE);

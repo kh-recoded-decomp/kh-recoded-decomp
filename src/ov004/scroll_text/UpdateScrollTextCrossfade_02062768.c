@@ -28,7 +28,7 @@ typedef struct {
 
 extern ScrollTextGlobals g_scrollText_020645a0;
 
-extern int func_ov004_0206142c(FrameTimer *timer, int scale);
+extern u16 func_ov004_0206142c(FrameTimer *timer, int scale);
 extern void G2x_SetBlendAlpha_02006850(u32 regAddr, int plane1, int plane2, int ev1, int ev2);
 
 void UpdateScrollTextCrossfade_02062768(void)

@@ -42,7 +42,7 @@ struct TimedUnit {
 
 extern const VecFx32 data_ov056_020d7fa0;
 extern EntryInfo *GetBoundedEntryField_0206db5c(int index);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern BOOL StepEffectAnimation_020aebd4(TimedUnit *unit, s32 step);
 extern void SpawnOffsetProjectile_020d79e8(TimedUnit *unit, u32 kind, u32 subKind, s32 power);
 
@@ -60,7 +60,7 @@ void UpdateTimedUnitEntries_020d7ad0(TimedUnit *unit, s32 step)
             info = GetBoundedEntryField_0206db5c(unit->entryIndex);
             pos = data_ov056_020d7fa0;
             angle = info->facing - 0x8000;
-            RotateOffsetAroundY_020a9160(&pos, &info->position, angle + 0x8000, &pos);
+            RotateOffsetAroundY_020a9160(&pos, &info->position, (u16)(angle + 0x8000), &pos);
             entry->position = pos;
             if (unit->handlers[entry->phase](unit, entry, step)) {
                 unit->activeCount--;

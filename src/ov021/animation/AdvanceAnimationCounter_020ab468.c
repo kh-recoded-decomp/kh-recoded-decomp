@@ -1,4 +1,4 @@
-extern unsigned int func_ov021_020ab41c();
+extern short func_ov021_020ab41c();
 
 unsigned int AdvanceAnimationCounter_020ab468(unsigned int context,int animation,int step)
 

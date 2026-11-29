@@ -79,7 +79,7 @@ extern CarryEntity *GetBoundedEntryField_0206db5c(int index);
 extern void ResetModelGroup_020aa908(CarryModel *model);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
 extern u8 func_ov021_020a8ca0(MarkerRequest *request, int groupId);
-extern u32 GetLinkedAngleOffset_020ceb7c(CarryEntity *entity);
+extern u16 GetLinkedAngleOffset_020ceb7c(CarryEntity *entity);
 extern VecFx32 *func_ov052_020ceb54(CarryEntity *entity);
 extern void func_ov030_020bbacc(void);
 

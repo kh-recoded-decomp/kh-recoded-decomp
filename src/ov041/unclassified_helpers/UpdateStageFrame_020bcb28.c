@@ -23,9 +23,9 @@ extern void (*data_ov041_020cf8c0[])(void);
 extern void func_ov041_020be078(void);
 extern void UpdateSceneFade_020bcce8(void);
 extern BOOL IsHudFlag9Set_02072884(void);
-extern void UpdateChannelLevel_020bc250(u8 kind, u16 id);
-extern void func_ov001_02074fa8(u8 kind, u16 id, int mode);
-extern void RefreshActiveMenuEntry_02074f7c(u8 kind, u16 id, int mode);
+extern void UpdateChannelLevel_020bc250(int kind, int id);
+extern void func_ov001_02074fa8(int kind, u32 id, int mode);
+extern void RefreshActiveMenuEntry_02074f7c(int kind, int id, int mode);
 
 int UpdateStageFrame_020bcb28(void) {
     StageWork *work = *(StageWork **)(data_ov035_020bc4e0 + 0xb8);
@@ -44,10 +44,10 @@ int UpdateStageFrame_020bcb28(void) {
         id = entry->entryId;
         kind = entry->kind;
         if (IsHudFlag9Set_02072884()) {
-            UpdateChannelLevel_020bc250(kind, id);
-            func_ov001_02074fa8(kind, id, 7);
+            UpdateChannelLevel_020bc250((u8)kind, (u16)id);
+            func_ov001_02074fa8((u8)kind, (u16)id, 7);
         } else {
-            RefreshActiveMenuEntry_02074f7c(kind, id, 7);
+            RefreshActiveMenuEntry_02074f7c((u8)kind, (u16)id, 7);
         }
     }
     if (work->phase == 0x16) {

@@ -35,7 +35,7 @@ extern void *NNS_FndGetNextListObject_02012a38(NNSFndList *list, void *object);
 extern void RemoveIntrusiveListObject_020129d8(NNSFndList *list, void *object);
 extern void AppendIntrusiveListObject_020128d0(NNSFndList *list, void *object);
 extern void OS_WakeupThread_02002af8(OSThreadQueue *queue);
-extern void MI_CpuFill8_01ff8830(void *dest, u8 value, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dest, u32 value, u32 size);
 extern LoadCommand *AllocLoadCommand_02020a94(void);
 extern void FreeLoadCommand_02020ad8(LoadCommand *command);
 
@@ -55,7 +55,7 @@ void StrmCallback_02020b9c(int status, int numChannels, void *buffer[], u32 len,
         }
 
         for (channel = 0; channel < command->numChannels; channel++) {
-            MI_CpuFill8_01ff8830(command->buffer[channel], 0, command->bufLen);
+            MI_CpuFill8_01ff8830(command->buffer[channel], (u8)0, command->bufLen);
         }
 
         RemoveIntrusiveListObject_020129d8(&g_strmThread_0205ecd0.commandList, command);

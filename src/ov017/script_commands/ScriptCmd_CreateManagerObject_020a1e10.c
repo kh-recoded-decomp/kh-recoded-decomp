@@ -10,8 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *vm, ScriptOperand *operand);
 extern void *func_ov017_020a4204(void);
-extern void func_ov017_020a3ae8(void *manager, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
-                                s8 linkIndex, s8 linkGroup, s16 eventId, int mode, fx32 speed, int modeParam);
+extern void func_ov017_020a3ae8(void *manager, int objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position, s8 linkIndex, s8 linkGroup, s16 eventId, int mode, fx32 speed, int modeParam);
 
 int ScriptCmd_CreateManagerObject_020a1e10(void *vm, ScriptOperand *operands)
 {
@@ -36,7 +35,7 @@ int ScriptCmd_CreateManagerObject_020a1e10(void *vm, ScriptOperand *operands)
     eventId = ScriptVm_ReadOperandInt_02025de4(vm, operands + 9);
     modeParam = ScriptVm_ReadOperandInt_02025de4(vm, operands + 10);
 
-    func_ov017_020a3ae8(func_ov017_020a4204(), objectId, slot, packed, (u16)(packed >> 16), &position,
+    func_ov017_020a3ae8(func_ov017_020a4204(), (u16)objectId, slot, packed, (u16)(packed >> 16), &position,
                         linkIndex, linkGroup, eventId, mode, speed, modeParam);
     return 1;
 }

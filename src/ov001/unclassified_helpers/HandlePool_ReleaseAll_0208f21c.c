@@ -12,7 +12,7 @@ typedef struct HandlePool {
     PoolNode *usedList;
 } HandlePool;
 
-extern int func_ov001_0208f240(HandlePool *pool, PoolNode *node);
+extern u16 func_ov001_0208f240(HandlePool *pool, PoolNode *node);
 extern void HandlePool_ReleaseHandle_0208f1a8(HandlePool *pool, int handle);
 
 void HandlePool_ReleaseAll_0208f21c(HandlePool *pool)

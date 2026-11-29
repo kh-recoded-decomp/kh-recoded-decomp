@@ -51,7 +51,7 @@ typedef struct ListPanel {
 } ListPanel;
 
 extern void RebuildSlotChain(ListPanel *panel, int arg1, int arg2);
-extern void DrawSlotTileBlock(ListPanel *panel, u16 value, int screen, u16 y, u16 width, u16 tile, u16 palette);
+extern void DrawSlotTileBlock(ListPanel *panel, int value, int screen, int y, int width, u16 tile, int palette);
 extern void RefreshSlotRowColors(ListPanel *panel);
 
 void RebuildListEntryStatesAndRedraw(ListPanel *panel, int arg1, int arg2)
@@ -137,13 +137,13 @@ void RebuildListEntryStatesAndRedraw(ListPanel *panel, int arg1, int arg2)
             palette = 0xb;
             break;
         }
-        DrawSlotTileBlock(panel, entry->value, panel->screen, entry->y, entry->width, tile, palette);
+        DrawSlotTileBlock(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, tile, (u16)palette);
     }
     for (i = 0; i < selDepth; i++) {
         int row = panel->path[i]->parentRow;
         entry = &rows->entries[row];
-        DrawSlotTileBlock(panel, entry->value, panel->screen, entry->y, entry->width,
-                            panel->list->baseTile + row * 0x18, panel->locked != 0 ? 9 : 10);
+        DrawSlotTileBlock(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width,
+                            panel->list->baseTile + row * 0x18, (u16)(panel->locked != 0 ? 9 : 10));
     }
     RefreshSlotRowColors(panel);
 }

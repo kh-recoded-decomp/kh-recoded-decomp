@@ -47,7 +47,7 @@ extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern BOOL TestSegmentAgainstPolygon_0203c258(CollisionShape *segmentShape, CollisionShape *polygonShape, void *contact, u32 flags);
 extern void func_02047cec(SweepResult *out);
 extern void SubtractVecFx32Out_02047d2c(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
+extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, s32 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern void AddVecFx32Out_02047f98(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
 extern BOOL func_020481c4(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern BOOL func_0204792c(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
@@ -129,7 +129,7 @@ BOOL SweepSegmentAgainstPolygon_02048c7c(CollisionShape *segmentShape, Collision
     offset = VecSub(&center, &polygon->edges[0].vertex);
     extent = AbsDotProduct_0204a96c(&halfAxis, &polygon->normal);
     axis = polygon->normal;
-    if (!func_02047d5c(extent, &offset, &axis, 0, velocity, &result, NULL)) {
+    if (!func_02047d5c(extent, &offset, &axis, (u8)0, velocity, &result, NULL)) {
         return FALSE;
     }
     edgeCount = polygon->edgeCount;

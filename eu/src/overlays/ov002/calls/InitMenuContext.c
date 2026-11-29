@@ -99,7 +99,7 @@ extern const char sOv002_WxcWlmP2_0206c410[];
 
 extern void InitOv002SubPanelGraphics(void);
 extern void *NNSi_FndAllocFromDefaultHeap(u32 size);
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
+extern void MI_CpuFill8(void *dst, u32 value, u32 size);
 extern void LoadPackedFileView(void *view, u32 path, BOOL fromTop);
 extern int Msg_OpenContainerAndReadHeader(const char *path, u32 kind, u32 fromTop);
 extern void GX_SetBankForSubOBJExtPltt(int bank);
@@ -214,7 +214,7 @@ void InitMenuContext(int entryMode)
 
     InitOv002SubPanelGraphics();
     gOv002MenuWork = NNSi_FndAllocFromDefaultHeap(sizeof(MenuContext));
-    MI_CpuFill8(gOv002MenuWork, 0, sizeof(MenuContext));
+    MI_CpuFill8(gOv002MenuWork, (u8)0, sizeof(MenuContext));
     gOv002MenuWork->state = -1;
     gOv002MenuWork->mode = 0;
     LoadPackedFileView(gOv002MenuWork->fileView, gPanelUiResourcePaths[2], TRUE);

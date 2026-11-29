@@ -50,7 +50,7 @@ extern const s16 g_sinTable_0205356c[];
 
 extern void ComputeApproachTarget_020d8814(VecFx32 *out, int mode);
 extern int func_ov058_020d893c(void);
-extern int func_ov058_020d88e4(int mode);
+extern u16 func_ov058_020d88e4(int mode);
 extern int func_ov001_0206db8c(int index);
 extern BOOL IsGroupMemberActive_020a8d1c(int groupId, int index);
 extern void func_ov021_020a8ab4(TrackRequest *request);

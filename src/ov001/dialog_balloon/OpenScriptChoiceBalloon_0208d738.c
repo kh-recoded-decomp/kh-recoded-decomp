@@ -44,8 +44,22 @@ extern u32 ReadSessionPackedBits_02064574(int bitOffset, u32 bitCount);
 extern int CountFlaggedGroupEntries_0208c3d0(int group);
 extern int CountGroupFlaggedEntries_0208c40c(int group);
 extern u16 *FormatWideText_0208c338(const u16 *format, u16 *dest, u32 destLength, ...);
+#if defined(__MWERKS__)
 extern BOOL func_02036810(u16 actorId);
+#define func_02036810Narrow func_02036810
+#else
+extern BOOL func_02036810(int actorId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_02036810Narrow(a0) func_02036810((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern ActorNode *func_02036240(u16 actorId);
+#define func_02036240Narrow func_02036240
+#else
+extern ActorNode *func_02036240(int actorId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_02036240Narrow(a0) func_02036240((u16)(a0))
+#endif
 extern void OpenType8BalloonAtPosition_02071980(int style, const VecFx32 *worldPos, void *message, void *options);
 
 BOOL OpenScriptChoiceBalloon_0208d738(ScriptContext *context, ScriptOperand *operand)
@@ -148,8 +162,8 @@ BOOL OpenScriptChoiceBalloon_0208d738(ScriptContext *context, ScriptOperand *ope
             FormatWideText_0208c338(message, formatted, 0x100, flagged, available, total);
         }
         OpenType8BalloonAtPosition_02071980(context->balloon->balloonStyle, NULL, formatted, &options);
-    } else if (func_02036810(actorId)) {
-        position = func_02036240(actorId)->position;
+    } else if (func_02036810Narrow(actorId)) {
+        position = func_02036240Narrow(actorId)->position;
         OpenType8BalloonAtPosition_02071980(context->balloon->balloonStyle, &position, message, &options);
     } else {
         OpenType8BalloonAtPosition_02071980(context->balloon->balloonStyle, NULL, message, &options);

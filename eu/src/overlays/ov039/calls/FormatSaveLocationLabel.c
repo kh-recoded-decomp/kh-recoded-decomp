@@ -16,7 +16,7 @@ extern const u16 sGridLabelSingleFormat[];
 extern int GetMenuSelection(void);
 extern u32 GetRuntimeStateFlags(void);
 extern int GetCurrentFieldStageCode(void);
-extern int GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern const u16 *GetGridTableValue(int worldId, int areaId);
 extern int OS_SNPrintf_0202e094(u16 *dst, u32 len, const u16 *fmt, ...);
 

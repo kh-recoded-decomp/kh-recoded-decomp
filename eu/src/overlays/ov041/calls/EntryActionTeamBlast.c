@@ -18,11 +18,11 @@ typedef float f32;
 extern StageEntryAction *GetEntryAction(StageEntry *entry);
 extern int GetEntryAnimationFrame(StageEntry *entry);
 extern void ReleaseEntryStatusItem(u8 entryIndex);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void FillActionTargets(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
 extern void GetEntryMoveEnds(StageEntry *entry, VecFx32 *start, VecFx32 *end, BOOL toTarget);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void AimEntryPathModel(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, BOOL reverse,
                               const fx32 *scale);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
@@ -95,7 +95,7 @@ void EntryActionTeamBlast(u8 entryIndex)
                 gStageEntryRenderCapturePrefix.teamLeader = 2;
                 break;
             case 3:
-                gStageEntryRenderCapturePrefix.teamLeader = NextSharedRandom16Scaled(2000) / 1000 + 1;
+                gStageEntryRenderCapturePrefix.teamLeader = NextSharedRandom16Scaled((u16)2000) / 1000 + 1;
                 break;
             }
             break;
@@ -116,7 +116,7 @@ void EntryActionTeamBlast(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->animation, 1, 0);
         frame = GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 1, 1);
+        GetStageGridPosition(&end, (u8)1, (u8)1);
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
         if (gStageEntryRenderCapturePrefix.teamLeader == entry->index) {
             PlayStageSound(0x35, 0, TRUE);
@@ -151,7 +151,7 @@ void EntryActionTeamBlast(u8 entryIndex)
         if (IsStageEntryFrozen(entry)) {
             break;
         }
-        GetStageGridPosition(&middle, 1, 1);
+        GetStageGridPosition(&middle, (u8)1, (u8)1);
         SpawnStageItem(entry, action->effectCategory, action->effectIndex, action->effectAnimation, &middle, FALSE);
         if (partners == 0) {
             PlayStageSound(0x1a0, 0x18, TRUE);
@@ -174,7 +174,7 @@ void EntryActionTeamBlast(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->animation, 1, 0);
         frame = GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 1, 1);
+        GetStageGridPosition(&end, (u8)1, (u8)1);
         end.x += 0xe66;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
         if (gStageEntryRenderCapturePrefix.teamLeader == entry->index) {
@@ -189,7 +189,7 @@ void EntryActionTeamBlast(u8 entryIndex)
         if (frame < FRAME_TO_FX32(action->effectLength)) {
             break;
         }
-        GetStageGridPosition(&middle, 1, 1);
+        GetStageGridPosition(&middle, (u8)1, (u8)1);
         entry->effects[0] =
             SpawnStageItem(entry, action->effectCategory, action->effectIndex, action->effectAnimation, &middle, FALSE);
         if (partners == 1) {
@@ -229,7 +229,7 @@ void EntryActionTeamBlast(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->animation, 1, 0);
         frame = GetEntryAnimationFrame(entry);
         SpawnRunDust(entry);
-        GetStageGridPosition(&middle, 1, 1);
+        GetStageGridPosition(&middle, (u8)1, (u8)1);
         SpawnStageItem(entry, action->effectCategory, action->effectIndex, action->effectAnimation, &middle, FALSE);
         if (partners == 2) {
             PlayStageSound(0x1a0, 0x25, TRUE);
@@ -327,14 +327,14 @@ void EntryActionTeamBlast(u8 entryIndex)
 
                     ReleaseStageItem(entry->effects[0]);
                     entry->effects[0] = NULL;
-                    GetStageGridPosition(&middle, 1, 1);
+                    GetStageGridPosition(&middle, (u8)1, (u8)1);
                     entry->effects[1] = SpawnStageItem(entry, action->effectCategory, action->effectIndex,
                                                        action->effectAnimation + 1, &middle, FALSE);
                 }
             } else if (!(entry->effects[0]->flags & 4)) {
                 VecFx32 middle;
 
-                GetStageGridPosition(&middle, 1, 1);
+                GetStageGridPosition(&middle, (u8)1, (u8)1);
                 entry->effects[1] = SpawnStageItem(entry, action->effectCategory, action->effectIndex,
                                                    action->effectAnimation + 1, &middle, FALSE);
                 entry->effects[0] = NULL;

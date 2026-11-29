@@ -9,8 +9,8 @@ enum {
 
 #define SAVE_SLOT_SIGNATURE 0xc3f793a3U
 
-extern void CARD_LockBackup(u16 lockId);
-extern void CARD_UnlockBackup(u16 lockId);
+extern void CARD_LockBackup(int lockId);
+extern void CARD_UnlockBackup(int lockId);
 extern void IncrementBusyCounter(void);
 extern void DecrementBusyCounterIfPositive(void);
 extern int ReadCardBackupSync(u32 source, void *destination, u32 size);
@@ -23,10 +23,10 @@ int BeginSaveSlotWrite(int slot)
 {
     u8 probe;
 
-    CARD_LockBackup(gSaveIoStatePrefix.lockId);
+    CARD_LockBackup((u16)gSaveIoStatePrefix.lockId);
     IncrementBusyCounter();
     if (ReadCardBackupSync(0, &probe, 1) != 0) {
-        CARD_UnlockBackup(gSaveIoStatePrefix.lockId);
+        CARD_UnlockBackup((u16)gSaveIoStatePrefix.lockId);
         DecrementBusyCounterIfPositive();
         return 0;
     }

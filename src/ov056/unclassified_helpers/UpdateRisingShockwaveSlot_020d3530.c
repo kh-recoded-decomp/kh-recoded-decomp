@@ -74,7 +74,7 @@ extern int func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 extern void SetGroupSlotTarget_020a8ea8(int groupId, int index, s32 target);
 extern GroupMember *GetGroupMemberData_020a8eec(int groupId, int index);
 extern void StopAndClearSoundEmitter_020a8e14(s32 groupId, s32 emitterIndex);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern void func_ov056_020d3b4c(AnimRecord *record, Actor *actor, s32 height);
@@ -109,7 +109,7 @@ void UpdateRisingShockwaveSlot_020d3530(Actor *actor)
             request.pos.x = 0;
             request.pos.y = 0;
             request.pos.z = 0x99a;
-            RotateOffsetAroundY_020a9160(&offset, func_ov052_020ceb54(actor), angle, &request.pos);
+            RotateOffsetAroundY_020a9160(&offset, func_ov052_020ceb54(actor), (u16)angle, &request.pos);
             request.pos = offset;
             request.angle = angle;
             request.doubled = 1;

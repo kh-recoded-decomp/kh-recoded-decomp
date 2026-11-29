@@ -17,7 +17,7 @@ extern void ForEachListElement(WidgetRoot *root);
 extern void SampleTweenValue(void *tween, s32 *value);
 extern void SetClampedFadeLevel(WidgetRoot *root, int level);
 extern BOOL RouteNewTouchToWidget(WidgetRoot *root);
-extern void MoveFocusByDpad(WidgetRoot *root, u16 keys);
+extern void MoveFocusByDpad(WidgetRoot *root, int keys);
 extern void UpdateDisplayObjectListImmediate(WidgetRoot *root);
 extern void UpdateDisplayObjectListQueued(WidgetRoot *root);
 
@@ -37,7 +37,7 @@ void UpdateWidgetRoot(WidgetRoot *root, u16 keys, BOOL notify, BOOL fireAlarm)
         handled = RouteNewTouchToWidget(root);
     }
     if (!handled && root->dpadEnabled) {
-        MoveFocusByDpad(root, keys);
+        MoveFocusByDpad(root, (u16)keys);
     } else {
         root->allowedDirs = 0xF0;
     }

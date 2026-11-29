@@ -24,13 +24,13 @@ typedef struct MotionActor {
     s32 entityId;
 } MotionActor;
 
-extern int func_020367f0(u16 entityId);
+extern s16 func_020367f0(int entityId);
 extern int BuildSlotMask_0202f034(void *anim, int speed);
-extern int Anim_GetFrame_0202f4a0(void *anim, u16 track);
-extern int func_0202f4b8(void *anim, u16 track);
-extern void func_01ffb2f8(void *anim, u16 track, int frame);
+extern int Anim_GetFrame_0202f4a0(void *anim, int track);
+extern int func_0202f4b8(void *anim, int track);
+extern void func_01ffb2f8(void *anim, int track, int frame);
 extern void ApplyPendingSeqRequests_02089a14(MotionActor *actor);
-extern void ActorSlot_UnlinkByIndex_02035c28(u16 entityId);
+extern void ActorSlot_UnlinkByIndex_02035c28(int entityId);
 extern void func_ov001_02088b58(MotionActor *actor);
 extern void func_ov001_02088fe4(MotionActor *actor, int track);
 extern void func_ov001_0208a3e0(MotionActor *actor);
@@ -42,7 +42,7 @@ void UpdateActorMotionTracks_02089394(MotionActor *actor)
     MotionEntity *entity = *actor->entitySlot;
     BOOL any = FALSE;
     BOOL fire = FALSE;
-    int mask = BuildSlotMask_0202f034(&entity->animFlags, func_020367f0((u16)actor->entityId));
+    int mask = BuildSlotMask_0202f034(&entity->animFlags, func_020367f0((u16)((u16)actor->entityId)));
     int i;
     int j;
     MotionTrack *track;
@@ -57,7 +57,7 @@ void UpdateActorMotionTracks_02089394(MotionActor *actor)
                 fire = TRUE;
             }
         } else if (i == 0) {
-            if (Anim_GetFrame_0202f4a0(&entity->animFlags, (u16)i) >= track->endFrame) {
+            if (Anim_GetFrame_0202f4a0(&entity->animFlags, (u16)((u16)i)) >= track->endFrame) {
                 fire = TRUE;
             }
         }
@@ -66,18 +66,18 @@ void UpdateActorMotionTracks_02089394(MotionActor *actor)
             if (track->frame == -2) {
                 if (*actor->entitySlot != NULL) {
                     for (j = 0; j < 5; j++) {
-                        func_01ffb2f8(&entity->animFlags, (u16)j, 0);
+                        func_01ffb2f8(&entity->animFlags, (u16)((u16)j), 0);
                     }
                 }
-                ActorSlot_UnlinkByIndex_02035c28((u16)actor->entityId);
+                ActorSlot_UnlinkByIndex_02035c28((u16)((u16)actor->entityId));
                 func_ov001_02088b58(actor);
                 actor->flags = 0x2000;
                 return;
             }
             func_ov001_02088fe4(actor, i);
             if (i == 0) {
-                func_01ffb2f8(&entity->animFlags, 0, 0);
-                actor->tracks[i].endFrame = func_0202f4b8(&entity->animFlags, (u16)i) - 0x1000;
+                func_01ffb2f8(&entity->animFlags, (u16)0, 0);
+                actor->tracks[i].endFrame = func_0202f4b8(&entity->animFlags, (u16)((u16)i)) - 0x1000;
                 if (actor->flags & 0x80) {
                     func_ov001_0208a3e0(actor);
                 }

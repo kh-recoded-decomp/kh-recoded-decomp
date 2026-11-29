@@ -50,7 +50,7 @@ typedef struct Actor {
     fx32 dropDelta;
 } Actor;
 
-extern ActorNode *func_02036240(u8 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern u16 AdvanceAnimationTracks_0202ef24(void *state, fx32 delta);
 extern void ResetLinkAnimation_020a23b0(Actor *self);
 extern int func_ov035_020bae64(void);
@@ -96,14 +96,14 @@ BOOL UpdateLinkObject_020a2ecc(Actor *self)
         }
     }
     if (self->flags & 0x80) {
-        if (AdvanceAnimationTracks_0202ef24(func_02036240(self->actorId)->anim, 0x1000)) {
+        if (AdvanceAnimationTracks_0202ef24(func_02036240((u8)self->actorId)->anim, 0x1000)) {
             ResetLinkAnimation_020a23b0(self);
         } else {
             return FALSE;
         }
     }
     if (self->state == 0 && (self->flags & 0x100) && IsCallbackReady(self)) {
-        node = func_02036240(self->actorId);
+        node = func_02036240((u8)self->actorId);
         self->flags |= 0x80;
         self->animIndex = 1;
         RebindAnimTracks_020809d0(node->anim, self->animIndex, 0);
@@ -133,7 +133,7 @@ BOOL UpdateLinkObject_020a2ecc(Actor *self)
             BuildCollisionShape_02080834(&self->shape, &self->position, 3, 0x1800, 0x1800, 0x1800, 0, 0, -1);
             self->stateMid = 4;
         }
-        Obj_SetPosition_0203569c(func_02036240(self->actorId), &self->position);
+        Obj_SetPosition_0203569c(func_02036240((u8)self->actorId), &self->position);
         if (self->flags & 0x100) {
             self->linkedNode->position = self->position;
         }

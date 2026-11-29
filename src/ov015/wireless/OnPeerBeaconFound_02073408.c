@@ -21,7 +21,7 @@ typedef struct ConnectState {
 extern ConnectState *data_ov015_0207e964;
 extern BOOL IsKnownMacAddress_02072490(u8 *macAddress);
 extern u32 func_0202a9d0(u32 range);
-extern void MIi_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MIi_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 extern void func_01ff89a8(const void *src, void *dst, u32 size);
 
 void OnPeerBeaconFound_02073408(u8 *macAddress)
@@ -46,7 +46,7 @@ void OnPeerBeaconFound_02073408(u8 *macAddress)
         return;
     }
     data_ov015_0207e964->peerKnown = 1;
-    MIi_CpuFill8_01ff8830(data_ov015_0207e964->peerCard, 0, 0x70);
+    MIi_CpuFill8_01ff8830(data_ov015_0207e964->peerCard, (u8)0, 0x70);
     func_01ff89a8(macAddress, data_ov015_0207e964->peerMac, 6);
     data_ov015_0207e964->peerReady = 1;
 }

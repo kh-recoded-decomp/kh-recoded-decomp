@@ -28,7 +28,7 @@ extern u8 data_ov015_0207efa0[];
 extern u8 data_ov015_0207eb60[];
 extern u8 data_ov015_0207e9f4[];
 extern void func_ov015_02074ce0(void *arg);
-extern void MIi_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MIi_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 extern BOOL func_ov015_02074d00(void);
 
 BOOL WH_Initialize_02074c24(void)
@@ -47,9 +47,9 @@ BOOL WH_Initialize_02074c24(void)
     data_ov015_0207e980.receiver = 0;
     data_ov015_0207ea20.userGameInfo = NULL;
     data_ov015_0207ea20.userGameInfoLength = 0;
-    MIi_CpuFill8_01ff8830(data_ov015_0207efa0, 0, 0x400);
-    MIi_CpuFill8_01ff8830(data_ov015_0207eb60, 0, 0xc0);
-    MIi_CpuFill8_01ff8830(data_ov015_0207e9f4, 0, 0x18);
+    MIi_CpuFill8_01ff8830(data_ov015_0207efa0, (u8)0, 0x400);
+    MIi_CpuFill8_01ff8830(data_ov015_0207eb60, (u8)0, 0xc0);
+    MIi_CpuFill8_01ff8830(data_ov015_0207e9f4, (u8)0, 0x18);
     data_ov015_0207e980.parentState = 0;
     if (!func_ov015_02074d00()) {
         return FALSE;

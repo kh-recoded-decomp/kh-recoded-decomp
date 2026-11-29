@@ -24,7 +24,7 @@ typedef struct ItemScreen {
 } ItemScreen;
 
 extern void ItemList_BuildStock_020c8fa0(ItemScreen *screen);
-extern void *GetActiveRecordEntryOrNull_02029548(u16 index);
+extern void *GetActiveRecordEntryOrNull_02029548(int index);
 extern void func_02021c94(void *base, u32 count, u32 size, void *compare);
 extern int ItemList_CompareStock_020c8f30(const void *a, const void *b);
 
@@ -59,7 +59,7 @@ void ItemList_BuildForType_020c92e8(ItemScreen *screen, u32 type)
         if (all || type == 2 || type == 3) {
             record = screen->records;
             for (j = 0; j < 600; j++, record++) {
-                if (GetActiveRecordEntryOrNull_02029548(j) != NULL && record->info->sortKey < 9999 &&
+                if (GetActiveRecordEntryOrNull_02029548((u16)j) != NULL && record->info->sortKey < 9999 &&
                     record->count != 0 && (all || type == record->info->type)) {
                     *out++ = record;
                     screen->listCount++;

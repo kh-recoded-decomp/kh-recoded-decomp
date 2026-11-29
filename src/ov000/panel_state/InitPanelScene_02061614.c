@@ -9,7 +9,7 @@ typedef struct {
     u32 animationFinished;
 } Panel;
 
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void func_0202ecf8(void *animState, u32 resourceKey, int flags, int count);
 extern void selectJointAnimationBlend_0202f2cc(void *animState, u16 trackIndex, void *blendTable, s16 blendIndex);
 extern void InitPanelCamera_020615b8(Panel *panel);

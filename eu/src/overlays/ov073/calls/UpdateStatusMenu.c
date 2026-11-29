@@ -81,7 +81,7 @@ extern int IsStatePhase4(void);
 extern TouchState *GetMenuInputState(void);
 extern BOOL IsStatePhaseActive(void);
 extern int GetSecondaryElementEnabled(void);
-extern u32 GetEventStateWordCa48(void);
+extern u16 GetEventStateWordCa48(void);
 extern BOOL PlaySoundEffect(int seqArcNo, int index);
 extern void ResetStatusPageState(StatusMenu *menu);
 extern void ClearSharedStateFlag(StatusMenu *menu, u8 mask);

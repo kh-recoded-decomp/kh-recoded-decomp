@@ -12,7 +12,7 @@ struct Actor {
     ActorStateFunc setState;
 };
 
-extern void *func_ov001_0206db78(u8 index);
+extern void *func_ov001_0206db78(u32 index);
 extern s32 func_ov059_020c9880(Actor *actor);
 extern BOOL HasFlagsAt0xc_020a751c(void *holder, u16 mask);
 extern BOOL func_ov021_020a7504(void *target);
@@ -23,7 +23,7 @@ extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
 extern void func_ov059_020c9b6c(Actor *actor, void *input);
 
 int Actor_SelectInputState_020ca22c(Actor *actor) {
-    void *input = func_ov001_0206db78(actor->playerIndex);
+    void *input = func_ov001_0206db78((u8)actor->playerIndex);
 
     if (func_ov059_020c9880(actor) == 0) {
         if (HasFlagsAt0xc_020a751c(input, 2)) {

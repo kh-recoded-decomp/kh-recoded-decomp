@@ -19,7 +19,7 @@ extern StageResourceItem *SpawnStageItem(StageEntry *owner, int category, u8 ind
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
 extern s32 GetHudLabelId(int labelIndex);
 extern void ShowFieldMessageLine_02072ad0(int kind, ...);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void ChooseEntryMainTarget(StageEntry *entry);
 extern void FinishEntryAction(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
@@ -41,7 +41,7 @@ extern void SetAnimationFrameIfChanged(StageEntry *entry, int frame);
 
 static inline void PlayAttackVoice(StageEntry *entry)
 {
-    int pick = NextSharedRandom16Scaled(2000) / 1000;
+    int pick = NextSharedRandom16Scaled((u16)2000) / 1000;
 
     PlayStageSound(gAttackVoices[0xff - entry->kind][pick].seqArc, gAttackVoices[0xff - entry->kind][pick].index, TRUE);
 }
@@ -74,7 +74,7 @@ void EntryActionSpecialCombo(u8 entryIndex)
         gStageEntryRenderCapturePrefix.comboHit = 1;
         gStageEntryRenderCapturePrefix.comboStage = 0;
         gStageEntryRenderCapturePrefix.comboLength =
-            NextSharedRandom16Scaled((action->maxRepeats - action->minRepeats) * 1000) / 1000 + action->minRepeats - 1;
+            NextSharedRandom16Scaled((u16)((action->maxRepeats - action->minRepeats) * 1000)) / 1000 + action->minRepeats - 1;
         entry->stateStep++;
     case 1: {
         VecFx32 position;
@@ -223,7 +223,7 @@ void EntryActionSpecialCombo(u8 entryIndex)
                 if (gStageEntryRenderCapturePrefix.comboHit == gStageEntryRenderCapturePrefix.comboLength) {
                     gStageEntryRenderCapturePrefix.comboStage = COMBO_FINISHER;
                 } else if (gStageEntryRenderCapturePrefix.comboHit < gStageEntryRenderCapturePrefix.comboLength) {
-                    gStageEntryRenderCapturePrefix.comboStage = NextSharedRandom16Scaled(2) + 1;
+                    gStageEntryRenderCapturePrefix.comboStage = NextSharedRandom16Scaled((u16)2) + 1;
                 }
             } else {
                 gStageEntryRenderCapturePrefix.comboStage = 0;

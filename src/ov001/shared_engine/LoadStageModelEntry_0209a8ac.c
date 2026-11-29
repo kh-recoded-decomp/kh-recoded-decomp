@@ -33,7 +33,7 @@ extern char data_ov001_020a0420[];
 extern char data_ov001_020a0428[];
 
 extern void func_01ff8830(void *dst, int value, u32 size);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern int OS_SNPrintf_02002468(char *dst, u32 size, const char *fmt, ...);
 extern int findSharedResourceByName_0202cd8c(u8 *table, void *name);
 extern ModelHeader *func_ov001_020993d0(u32 fileId, u32 mode, BOOL allocFromEnd);
@@ -44,7 +44,7 @@ extern void LoadActorAnimationSet_0209bfd0(void *animSet, void *model, u32 fileI
 extern u32 func_0202c478(u32 fileId, u32 mode);
 extern u32 func_0202cb7c(u32 fileId);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *ptr);
-extern u8 GetModelMaterialPolygonID_0208f59c(void *model, u8 index);
+extern u8 GetModelMaterialPolygonID_0208f59c(void *model, u32 index);
 
 #define ARCHIVE_FILE_ID(base) (((((u32)(base) + 0x8000) & 0xfffffc) << 7) | 0x80000000)
 
@@ -139,7 +139,7 @@ store:
     }
     if (entry != NULL) {
         for (i = 0; i < 11; i++) {
-            u8 polygonId = GetModelMaterialPolygonID_0208f59c(entry->model, i);
+            u8 polygonId = GetModelMaterialPolygonID_0208f59c(entry->model, (u8)i);
             if (polygonId == 0xff) {
                 break;
             }

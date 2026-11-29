@@ -17,7 +17,7 @@ typedef struct Actor {
 
 extern u32 func_ov001_020899f4(UNDEF4 arg);
 extern s32 func_0202f4b8(s32 arg0, s32 arg1);
-extern s32 func_020367f0(s32 arg0);
+extern s16 func_020367f0(s32 arg0);
 extern s32 func_02023dbc(s32 arg0, s32 arg1);
 
 void func_ov001_0208a36c(Actor *actor, UNDEF4 param2)

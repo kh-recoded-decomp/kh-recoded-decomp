@@ -61,12 +61,40 @@ extern void *UpdateScreenWidgetLayer_020bc1e4(int screen);
 extern void func_01ff8ad8(const void *src, void *dst, u32 len);
 extern void SetScreenLayerDirty_020bc104(int screen);
 extern void CallVirtualHandlerSlot1_02001574(TextLayer *layer, int arg);
+#if defined(__MWERKS__)
 extern void DrawTableString_020bf53c(ScoreScreen *screen, s16 x, s16 y, int stringIndex);
+#define DrawTableString_020bf53cNarrow DrawTableString_020bf53c
+#else
+extern void DrawTableString_020bf53c(ScoreScreen *screen, int x, int y, int stringIndex);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define DrawTableString_020bf53cNarrow(a0, a1, a2, a3) DrawTableString_020bf53c(a0, (s16)(a1), (s16)(a2), a3)
+#endif
 extern void func_ov083_020bf56c(ScoreScreen *screen, s16 x, s16 y, int color, const char *format, ...);
 extern void SetEntrySlotsVisible_020b9580(void *cells, int *slots, int visible);
+#if defined(__MWERKS__)
 extern int func_ov083_020bf5fc(s16 value, s16 other);
+#define func_ov083_020bf5fcNarrow func_ov083_020bf5fc
+#else
+extern int func_ov083_020bf5fc(int value, int other);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov083_020bf5fcNarrow(a0, a1) func_ov083_020bf5fc((s16)(a0), (s16)(a1))
+#endif
+#if defined(__MWERKS__)
 extern int func_ov083_020bf5ac(s16 value, s16 other, s16 limit);
+#define func_ov083_020bf5acNarrow func_ov083_020bf5ac
+#else
+extern int func_ov083_020bf5ac(int value, int other, int limit);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov083_020bf5acNarrow(a0, a1, a2) func_ov083_020bf5ac((s16)(a0), (s16)(a1), (s16)(a2))
+#endif
+#if defined(__MWERKS__)
 extern int func_ov083_020bf5cc(s16 value, s16 other, s16 limit);
+#define func_ov083_020bf5ccNarrow func_ov083_020bf5cc
+#else
+extern int func_ov083_020bf5cc(int value, int other, int limit);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov083_020bf5ccNarrow(a0, a1, a2) func_ov083_020bf5cc((s16)(a0), (s16)(a1), (s16)(a2))
+#endif
 extern int func_020275c8(void);
 extern void Text_UploadTileBuffer_02001520(TextLayer *layer);
 extern void DrawTextAnchored_020015a0(TextLayer *layer, int x, int y, int color, int flags, const u16 *text);
@@ -99,15 +127,15 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
         valueColumn = screen->valueColumn;
         row = screen->row;
         CallVirtualHandlerSlot1_02001574(&screen->textLayers[0], 0);
-        DrawTableString_020bf53c(screen, labelColumn, row + 16, 6);
-        DrawTableString_020bf53c(screen, valueColumn, row, 7);
+        DrawTableString_020bf53cNarrow(screen, labelColumn, row + 16, 6);
+        DrawTableString_020bf53cNarrow(screen, valueColumn, row, 7);
         row += 16;
-        DrawTableString_020bf53c(screen, valueColumn, row, 10);
+        DrawTableString_020bf53cNarrow(screen, valueColumn, row, 10);
         row += 16;
-        DrawTableString_020bf53c(screen, valueColumn, row, 12);
+        DrawTableString_020bf53cNarrow(screen, valueColumn, row, 12);
         row += 16;
-        DrawTableString_020bf53c(screen, valueColumn, row, 11);
-        DrawTableString_020bf53c(screen, valueColumn, (u8)(row + 16), 13);
+        DrawTableString_020bf53cNarrow(screen, valueColumn, row, 11);
+        DrawTableString_020bf53cNarrow(screen, valueColumn, (u8)(row + 16), 13);
 
         labelColumn += 0x58;
         valueColumn += 0x68;
@@ -132,14 +160,14 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
             }
             markRow = row + 16;
             func_ov083_020bf56c(screen, labelColumn, markRow,
-                                func_ov083_020bf5fc(screen->markValue, screen->markOverride),
+                                func_ov083_020bf5fcNarrow(screen->markValue, screen->markOverride),
                                 data_ov083_020bf6d8, shown);
             if (screen->markOverride >= 0) {
                 func_ov083_020bf56c(screen, labelColumn - 0x18, markRow, 2, data_ov083_020bf6d8, screen->markValue);
             }
         }
 
-        color = func_ov083_020bf5ac(screen->baseB, screen->valueB, screen->limitB);
+        color = func_ov083_020bf5acNarrow(screen->baseB, screen->valueB, screen->limitB);
         if (color != 2) {
             func_ov083_020bf56c(screen, valueColumn, row, color, data_ov083_020bf6d8,
                                 screen->valueB >= 0 ? screen->valueB : screen->baseB);
@@ -154,7 +182,7 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
             value = screen->baseC;
         }
         func_ov083_020bf56c(screen, valueColumn, row,
-                            func_ov083_020bf5ac(screen->baseC, screen->valueC, screen->limitC),
+                            func_ov083_020bf5acNarrow(screen->baseC, screen->valueC, screen->limitC),
                             data_ov083_020bf6d8, value);
         row += 16;
 
@@ -164,7 +192,7 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
             value = screen->baseD;
         }
         func_ov083_020bf56c(screen, valueColumn, row,
-                            func_ov083_020bf5ac(screen->baseD, screen->valueD, screen->limitD),
+                            func_ov083_020bf5acNarrow(screen->baseD, screen->valueD, screen->limitD),
                             data_ov083_020bf6d8, value);
         row += 16;
 
@@ -174,7 +202,7 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
             value = screen->baseE;
         }
         func_ov083_020bf56c(screen, valueColumn, row,
-                            func_ov083_020bf5ac(screen->baseE, screen->valueE, screen->limitE),
+                            func_ov083_020bf5acNarrow(screen->baseE, screen->valueE, screen->limitE),
                             data_ov083_020bf6d8, value);
 
         value = screen->valueF;
@@ -182,7 +210,7 @@ void UpdateScoreScreen_020bef1c(ScoreScreen *screen)
             value = screen->baseF;
         }
         func_ov083_020bf56c(screen, valueColumn, (u8)(row + 16),
-                            func_ov083_020bf5cc(screen->baseF, screen->valueF, screen->limitF), data_ov083_020bf6d8,
+                            func_ov083_020bf5ccNarrow(screen->baseF, screen->valueF, screen->limitF), data_ov083_020bf6d8,
                             value * func_020275c8());
 
         Text_UploadTileBuffer_02001520(&screen->textLayers[0]);

@@ -84,7 +84,14 @@ extern GroupRange data_ov015_0207a310[];
 extern GroupInfo data_ov015_0207a40c[];
 extern u8 data_ov015_0207a548[];
 extern WeightedEntry data_ov015_0207a54c[];
+#if defined(__MWERKS__)
 extern unsigned int func_0202a9d0(u16 range);
+#define func_0202a9d0Narrow func_0202a9d0
+#else
+extern unsigned int func_0202a9d0(unsigned int range);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_0202a9d0Narrow(a0) func_0202a9d0((u16)(a0))
+#endif
 extern int PickWeightedEntry_020788a8(const WeightedEntry *entries, int count);
 extern u16 *CopyWideStringBounded_020663d0(u16 *dst, const u16 *src, int maxLength);
 extern u32 DispatchContextCommand_02066c78(u32 command, u32 value, u32 extra, void *buffer);
@@ -151,11 +158,11 @@ void GeneratePanelRound_0207533c(int isFixed, int progress, u8 *partner) {
             break;
         }
     }
-    data_ov015_020812e0->config = &configs[func_0202a9d0(i)];
+    data_ov015_020812e0->config = &configs[func_0202a9d0Narrow(i)];
     locked = data_ov015_020812e0->config->baseCount;
     extra = data_ov015_020812e0->config->extraCount;
     if (extra > 0) {
-        locked += func_0202a9d0(extra + 1);
+        locked += func_0202a9d0Narrow(extra + 1);
     }
     data_ov015_020812e0->kind = data_ov015_020812e0->config->kind;
     data_ov015_020812e0->slotCount = data_ov015_020812e0->config->slotCount;
@@ -167,17 +174,17 @@ void GeneratePanelRound_0207533c(int isFixed, int progress, u8 *partner) {
             freeGroups++;
         }
     }
-    data_ov015_020812e0->targetGroup = low + func_0202a9d0(freeGroups);
+    data_ov015_020812e0->targetGroup = low + func_0202a9d0Narrow(freeGroups);
     for (i = 0; i < data_ov015_020812e0->slotCount; i++) {
         do {
-            value = low + func_0202a9d0(span);
+            value = low + func_0202a9d0Narrow(span);
         } while (data_ov015_020812e0->targetGroup == value);
         slots[i].group = value;
     }
     if (data_ov015_020812e0->kind == 4) {
         for (i = low; i < high; i++) {
             do {
-                slot = &slots[func_0202a9d0(data_ov015_020812e0->slotCount)];
+                slot = &slots[func_0202a9d0Narrow(data_ov015_020812e0->slotCount)];
             } while (slot->flags & 0x100);
             slot->flags |= 0x100;
             slot->group = i;
@@ -185,7 +192,7 @@ void GeneratePanelRound_0207533c(int isFixed, int progress, u8 *partner) {
     } else {
         for (i = 0; i < locked; i++) {
             do {
-                slot = &slots[func_0202a9d0(data_ov015_020812e0->slotCount)];
+                slot = &slots[func_0202a9d0Narrow(data_ov015_020812e0->slotCount)];
             } while (data_ov015_020812e0->targetGroup == slot->group);
             slot->group = data_ov015_020812e0->targetGroup;
         }
@@ -200,20 +207,20 @@ void GeneratePanelRound_0207533c(int isFixed, int progress, u8 *partner) {
         } else {
             data_ov015_020812e0->resultKind = 6;
             do {
-                data_ov015_020812e0->partnerGroup = low + func_0202a9d0(freeGroups);
+                data_ov015_020812e0->partnerGroup = low + func_0202a9d0Narrow(freeGroups);
             } while (data_ov015_020812e0->targetGroup == data_ov015_020812e0->partnerGroup);
             for (i = 0; i < data_ov015_020812e0->slotCount; i++) {
                 slot = &slots[i];
                 if (data_ov015_020812e0->partnerGroup == slot->group) {
                     do {
-                        value = low + func_0202a9d0(span);
+                        value = low + func_0202a9d0Narrow(span);
                     } while (data_ov015_020812e0->targetGroup == value || data_ov015_020812e0->partnerGroup == value);
                     slot->group = value;
                 }
             }
         }
         if (data_ov015_020812e0->resultKind == 5 || data_ov015_020812e0->resultKind == 6) {
-            pick = func_0202a9d0(data_ov015_020812e0->slotCount - locked);
+            pick = func_0202a9d0Narrow(data_ov015_020812e0->slotCount - locked);
             value = 0;
             for (i = 0; i < data_ov015_020812e0->slotCount; i++) {
                 slot = &slots[i];
@@ -247,7 +254,7 @@ void GeneratePanelRound_0207533c(int isFixed, int progress, u8 *partner) {
         if (data_ov015_020812e0->targetGroup == slot->group || data_ov015_020812e0->partnerGroup == slot->group) {
             continue;
         }
-        if ((int)func_0202a9d0(100) >= locked) {
+        if ((int)func_0202a9d0Narrow(100) >= locked) {
             continue;
         }
         for (j = 0; j < 3; j++) {

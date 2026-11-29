@@ -25,7 +25,7 @@ extern void ReleaseActorEffect_02091ac0(ReleasableActor *actor, u16 groupId, u16
 extern void func_ov021_020b4b60(void *controller);
 extern void ReleaseActorAnimationSet_0209bfdc(void *animationSet, void *model);
 extern void func_ov001_0209bf54(ReleasableActor *actor);
-extern void func_02036874(ReleasableActor *actor, u16 index);
+extern void func_02036874(ReleasableActor *actor, int index);
 extern int ZeroHalfThenFree_0202cd78(void *buffer);
 
 BOOL ReleaseActorResources_02090240(ReleasableActor *actor)
@@ -43,7 +43,7 @@ BOOL ReleaseActorResources_02090240(ReleasableActor *actor)
         }
         func_ov001_0209bf54(actor);
         if (actor->typeId != 0xffff) {
-            func_02036874(actor, actor->typeId);
+            func_02036874(actor, (u16)actor->typeId);
         }
         if (actor->extraBuffer != NULL) {
             ZeroHalfThenFree_0202cd78(actor->extraBuffer);

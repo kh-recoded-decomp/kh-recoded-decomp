@@ -158,7 +158,7 @@ extern BOOL SetPendingSlotFlagWithValue_0207d504(int slot, u32 value);
 extern void CameraPath_Start_020c2f44(int path);
 extern BOOL RestartScriptSound_020a818c(void *sound, int soundId);
 extern void SetActorPaused_020d12f0(Actor *actor, int paused);
-extern int GetLinkedAngleOffset_020ceb7c(Actor *actor);
+extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void VEC_NormalizeUnchecked_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void Camera_ReturnFromPathView_020c2fac(void);

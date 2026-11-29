@@ -43,7 +43,7 @@ extern SaveData *data_0205fe0c;
 
 extern void SetGlobalPackedBit_02027320(int bitIndex);
 extern void func_ov075_020c5d10(OptionMenu *menu, int a, int b, int c);
-extern GaugeOffset func_ov075_020c493c(u8 value);
+extern GaugeOffset func_ov075_020c493c(int value);
 extern void ResetMatrixDescription_020c6288(OptionMenu *menu);
 
 void CommitOptionChoice_020c6358(OptionMenu *menu, BOOL confirmed)
@@ -94,7 +94,7 @@ void CommitOptionChoice_020c6358(OptionMenu *menu, BOOL confirmed)
 
         *target = menu->choice;
         if (menu->page == 3) {
-            GaugeOffset offset = func_ov075_020c493c(*target);
+            GaugeOffset offset = func_ov075_020c493c((u8)(*target));
 
             menu->savedOffset = offset;
             menu->currentOffset = offset;

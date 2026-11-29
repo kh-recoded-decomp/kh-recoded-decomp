@@ -67,7 +67,14 @@ extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void func_0203adcc(CollisionShape *out, SegmentStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
 extern void func_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
+#if defined(__MWERKS__)
 extern void *func_02036240(u16 actorId);
+#define func_02036240Narrow func_02036240
+#else
+extern void *func_02036240(int actorId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_02036240Narrow(a0) func_02036240((u16)(a0))
+#endif
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern s32 func_ov001_02063a38(void);
@@ -112,7 +119,7 @@ void SweepDropToGround_020ae3f0(VecFx32 *out, u32 actorId, const VecFx32 *positi
     segmentAxis = segmentDiff;
     func_0203adcc(&segmentResult, &segment, &start, &end, &segmentAxis, func_01ffaff4(&segmentAxis, &segmentAxis));
     segmentShape = segmentResult;
-    actor = func_02036240(actorId);
+    actor = func_02036240Narrow(actorId);
     CollisionQuery_Init_02034c74(&segmentQuery, 0, actor, 2, 1, 0, &segmentShape, &workspace, NULL);
     sweep = segmentQuery;
     segmentCallback.func = func_ov021_020a9230;
@@ -147,7 +154,7 @@ void SweepDropToGround_020ae3f0(VecFx32 *out, u32 actorId, const VecFx32 *positi
     swept.delta = dropDelta;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
     sweptCopy = swept;
-    actor = func_02036240(actorId);
+    actor = func_02036240Narrow(actorId);
     CollisionQuery_Init_02034c74(&cylinderQuery, 0, actor, 9, 1, 1, &sweptCopy, &workspace, NULL);
     sweep = cylinderQuery;
     filterArg.raw = 0;

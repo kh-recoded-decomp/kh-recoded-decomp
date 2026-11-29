@@ -48,10 +48,10 @@ typedef struct TargetLock {
 
 extern const s16 data_0205356c[];
 
-extern void *func_ov001_0206db78(u8 index);
+extern void *func_ov001_0206db78(u32 index);
 extern BOOL func_ov021_020a7504(void *controller);
 extern int func_ov021_020a7544(void *controller);
-extern LinkedActor *func_0203625c(u8 actorId);
+extern LinkedActor *func_0203625c(int actorId);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern BOOL func_ov001_020681e8(LinkedActor *actor, u32 kind);
 extern u64 OS_GetTick_02003fd4(void);
@@ -82,7 +82,7 @@ BOOL UpdateTriggerWallContact_0206ce78(FieldPlayer *player, TargetLock *lock)
     if (((player->getStatus != NULL) ? player->getStatus(player) : 0) & 4) {
         return FALSE;
     }
-    controller = func_ov001_0206db78(player->controllerIndex);
+    controller = func_ov001_0206db78((u8)player->controllerIndex);
     if (!func_ov021_020a7504(controller)) {
         return FALSE;
     }
@@ -97,7 +97,7 @@ BOOL UpdateTriggerWallContact_0206ce78(FieldPlayer *player, TargetLock *lock)
             continue;
         }
         for (j = 0; j < 4; j++) {
-            actor = func_0203625c(entry->links->actorIds[j]);
+            actor = func_0203625c((u8)entry->links->actorIds[j]);
             if (actor == NULL) {
                 continue;
             }

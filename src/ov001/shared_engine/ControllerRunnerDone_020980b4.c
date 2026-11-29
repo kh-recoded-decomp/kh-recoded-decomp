@@ -23,13 +23,13 @@ typedef struct ControlledActor {
     u16 objectId;
 } ControlledActor;
 
-extern ControlledActor *func_ov001_0209c040(s16 actorId);
+extern ControlledActor *func_ov001_0209c040(int actorId);
 extern void *GetStageObjectRecord_0209c0a0(u32 id);
 extern int func_ov021_020b4bdc(ScriptRunner *runner, int slot);
 
 s32 ControllerRunnerDone_020980b4(ActorController *controller)
 {
-    ControlledActor *actor = func_ov001_0209c040(controller->actorId);
+    ControlledActor *actor = func_ov001_0209c040((s16)controller->actorId);
 
     GetStageObjectRecord_0209c0a0(actor->objectId);
     if ((u16)func_ov021_020b4bdc(&actor->runner, 8) == 4) {

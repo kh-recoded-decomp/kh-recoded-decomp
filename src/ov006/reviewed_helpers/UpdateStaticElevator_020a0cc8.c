@@ -34,7 +34,7 @@ typedef struct {
 
 extern const s8 data_ov006_020a1834[];
 
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern BOOL func_ov001_020645c8(int bitId);
 extern BOOL ActorSlot_IsFlag8SetByIndex_02036164(int index);
 extern void ActorSlot_SetFlag8ByIndex_02036120(int index, BOOL enable);
@@ -42,7 +42,7 @@ extern BOOL AdvanceAnimFrame_02080a38(void *anim, fx32 step, BOOL loop, fx32 len
 extern BOOL func_ov001_02063838(void);
 extern void func_ov006_020a06e8(ElevatorObject *object);
 extern u16 FieldObject_GetSavedValue_0207f9a8(ElevatorObject *object);
-extern void FieldObject_SetSavedValue_0207f9c8(ElevatorObject *object, u16 value);
+extern void FieldObject_SetSavedValue_0207f9c8(ElevatorObject *object, u32 value);
 
 int UpdateStaticElevator_020a0cc8(ElevatorObject *object) {
     ElevatorClassData *data;
@@ -51,7 +51,7 @@ int UpdateStaticElevator_020a0cc8(ElevatorObject *object) {
 
     data = object->classData;
     done = FALSE;
-    actor = func_02036240(object->actorSlot);
+    actor = func_02036240((u16)object->actorSlot);
 
     if (func_ov001_020645c8(0x3717)) {
         return done;
@@ -71,7 +71,7 @@ int UpdateStaticElevator_020a0cc8(ElevatorObject *object) {
             object->load = 6;
             data->riders -= object->load;
             ActorSlot_SetFlag8ByIndex_02036120(object->actorSlot, TRUE);
-            FieldObject_SetSavedValue_0207f9c8(object, FieldObject_GetSavedValue_0207f9a8(object) & ~4);
+            FieldObject_SetSavedValue_0207f9c8(object, (u16)(FieldObject_GetSavedValue_0207f9a8(object) & ~4));
         }
         return 0;
     }

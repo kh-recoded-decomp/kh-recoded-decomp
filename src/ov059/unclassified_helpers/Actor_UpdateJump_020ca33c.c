@@ -55,7 +55,7 @@ extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern BOOL IsPlayerEntryFlagSet_02050014(u8 playerIndex, int flag);
+extern BOOL IsPlayerEntryFlagSet_02050014(int playerIndex, int flag);
 
 void Actor_UpdateJump_020ca33c(Actor *actor, BOOL tilted, int angle)
 {
@@ -120,7 +120,7 @@ void Actor_UpdateJump_020ca33c(Actor *actor, BOOL tilted, int angle)
     jump->velocity = result;
     switch (jump->phase) {
     case 0:
-        launch = IsPlayerEntryFlagSet_02050014(actor->playerIndex, 12) ? 0x96d : 0x726;
+        launch = IsPlayerEntryFlagSet_02050014((u8)actor->playerIndex, 12) ? 0x96d : 0x726;
         jump->phase = 1;
         actor->jump.velocity.y = launch;
         if (actor->onActionEnd != NULL) {

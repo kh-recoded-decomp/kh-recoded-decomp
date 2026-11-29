@@ -33,14 +33,14 @@ typedef struct StageTask {
 } StageTask;
 
 extern StageActor *GetStageActor_0209c040(int id);
-extern void *GetStageObjectHandle_0209c0c4(u16 index);
+extern void *GetStageObjectHandle_0209c0c4(u32 index);
 extern int func_ov021_020b4bdc(ScriptRunner *runner, int slot);
 
 int WaitStageActorScript_020938d4(StageTask *task)
 {
     StageActor *actor = GetStageActor_0209c040(task->actorId);
 
-    GetStageObjectHandle_0209c0c4(task->objectId);
+    GetStageObjectHandle_0209c0c4((u16)task->objectId);
     if (task->kind == 2 && task->pending && (task->cancelOnB || task->cancelOnA)) {
         task->pending = FALSE;
     }

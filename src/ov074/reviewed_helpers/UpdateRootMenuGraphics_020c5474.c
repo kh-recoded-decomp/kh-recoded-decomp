@@ -2,7 +2,7 @@
 
 extern u32 camera_commit_projection_0202a814();
 extern u32 func_01ffb12c();
-extern u32 func_0202ef24();
+extern u16 func_0202ef24();
 extern u32 func_ov021_020a9aa4();
 extern u32 func_ov021_020a9af0();
 extern u32 func_ov074_020c5108();

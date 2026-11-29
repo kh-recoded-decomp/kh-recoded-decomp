@@ -45,7 +45,7 @@ extern s32 FX_Mul(s32 a, s32 b);
 extern int GetMainBrightnessSetting(void);
 extern void SetFieldMenuSuspended(int a, int b);
 extern void AwardSlotLevelProgress(int amount);
-extern void AddRegionProgress(u8 amount);
+extern void AddRegionProgress(int amount);
 
 int UpdateAreaSceneState(void) {
     AreaState *state = gMovieContextState;
@@ -116,7 +116,7 @@ int UpdateAreaSceneState(void) {
             gFieldSessionWork->pendingReward = 0;
         }
         if (gFieldSessionWork->regionProgress > 0) {
-            AddRegionProgress(gFieldSessionWork->regionProgress);
+            AddRegionProgress((u8)gFieldSessionWork->regionProgress);
             gFieldSessionWork->regionProgress = 0;
         }
     }

@@ -22,7 +22,7 @@ extern void *G2S_GetBG1ScrPtr_02006e68(void);
 /* Non-void return keeps the original call scheduling */
 extern void *func_01ff8740(u32 value, void *dest, u32 size);
 extern BOOL IsSoundStreamActive_0204ded4(int handleIndex);
-extern BOOL func_0204dd4c(int handleIndex, u16 streamId);
+extern BOOL func_0204dd4c(int handleIndex, int streamId);
 
 void InitPanelSceneAndClearBg1_0206243c(Panel *panel)
 {
@@ -41,6 +41,6 @@ void InitPanelSceneAndClearBg1_0206243c(Panel *panel)
     func_01ff8740(0, G2_GetBG1ScrPtr_02006e34(), 0x800);
     func_01ff8740(0, G2S_GetBG1ScrPtr_02006e68(), 0x800);
     if (!IsSoundStreamActive_0204ded4(0)) {
-        func_0204dd4c(0, 0);
+        func_0204dd4c(0, (u16)0);
     }
 }

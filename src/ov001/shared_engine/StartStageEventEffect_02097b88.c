@@ -35,8 +35,8 @@ typedef struct StageEvent {
 extern u16 *GetStageObjectHandle_0209c0c4(u32 id);
 extern StageActor *GetStageActor_0209c040(int id);
 extern SmallRecord *GetSmallTableEntry_0209c340(int index);
-extern void func_ov001_02066684(int effectId, VecFx32 *position, u8 arg, int flags);
-extern void func_ov001_02068abc(u16 objectType, u16 recordIndex, VecFx32 *position, u32 param, u8 arg);
+extern void func_ov001_02066684(int effectId, VecFx32 *position, int arg, int flags);
+extern void func_ov001_02068abc(s32 objectType, s32 recordIndex, VecFx32 *position, u32 param, int arg);
 extern void func_ov001_0209ce10(StageEvent *event);
 
 void StartStageEventEffect_02097b88(StageEvent *event)
@@ -66,7 +66,7 @@ void StartStageEventEffect_02097b88(StageEvent *event)
     if (record == NULL) {
         return;
     }
-    func_ov001_02066684(record->effectId, &actor->effectPos, event->effectArg, 0);
-    func_ov001_02068abc(*object, event->recordIndex, &actor->position, event->soundParam, event->soundArg);
+    func_ov001_02066684(record->effectId, &actor->effectPos, (u8)event->effectArg, 0);
+    func_ov001_02068abc((u16)(*object), (u16)event->recordIndex, &actor->position, event->soundParam, (u8)event->soundArg);
     func_ov001_0209ce10(event);
 }

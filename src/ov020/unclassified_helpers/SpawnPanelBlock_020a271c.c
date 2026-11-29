@@ -29,7 +29,7 @@ typedef struct PanelBlock {
 
 extern PanelBlock *func_ov001_02086308(void *owner, int kind);
 extern void BuildCollisionShape_02080834(void *shape, const VecFx32 *position, int kind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle, BOOL allocate, int mode);
-extern void AppendNodeToActiveList_02086fac(u8 listId, int kind, u8 tag);
+extern void AppendNodeToActiveList_02086fac(u32 listId, int kind, u8 tag);
 
 u8 SpawnPanelBlock_020a271c(void *owner, int kind, u8 tag, int unused3, int unused4, const VecFx32 *position, s8 sizeX, s8 sizeY, s8 sizeZ, int param)
 {
@@ -48,6 +48,6 @@ u8 SpawnPanelBlock_020a271c(void *owner, int kind, u8 tag, int unused3, int unus
     entry->update = NULL;
     BuildCollisionShape_02080834(entry->shape, &entry->position, 3, entry->sizeX * BLOCK_UNIT, entry->sizeY * BLOCK_UNIT, entry->sizeZ * BLOCK_UNIT, 0, 1, 4);
     entry->tag = tag;
-    AppendNodeToActiveList_02086fac(parent->listId, kind, entry->tag);
+    AppendNodeToActiveList_02086fac((u8)parent->listId, kind, entry->tag);
     return entry->tag;
 }

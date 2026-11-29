@@ -106,7 +106,7 @@ extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 extern BOOL InitCollisionObject_02033c7c(void *object, u16 groupMask, s32 ownerId);
 extern BOOL QueryFilter_IsKind24_020ca1d4(void);
 extern void func_ov059_020ca1e8(void);
-extern void func_ov021_020a7cc8(void *table, s32 group, u8 playerIndex);
+extern void func_ov021_020a7cc8(void *table, s32 group, u32 playerIndex);
 extern void ZeroBytes0x14_020a8adc(void *obj);
 extern int func_ov021_020a89a8(EntryGroupDesc *desc);
 extern void Actor_LoadJointBlendSets_020c8a84(Actor *actor, void *blendSets);
@@ -168,7 +168,7 @@ void Actor_Init_020cba3c(Actor *actor)
     actor->commandReady = 1;
     actor->commandKinds[0] = 0;
     actor->commandIndex = 0;
-    func_ov021_020a7cc8(actor->cueTable, actor->cueGroup, actor->playerIndex);
+    func_ov021_020a7cc8(actor->cueTable, actor->cueGroup, (u8)actor->playerIndex);
     ZeroBytes0x14_020a8adc(&desc);
     desc.animationId = 1;
     desc.modelId = 0;

@@ -38,7 +38,7 @@ extern int GetEntryAnimationFrame(StageEntry *entry);
 extern void ShowEntryPairPanel(StageEntry *entry, StageEntry *target);
 extern void CheckPairTimedPress(StageEntry *entry, StageEntry *target);
 extern void HandleTimedPressWindow(StageEntry *entry, int animation, fx32 hitFrame);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void ChooseEntryMainTarget(StageEntry *entry);
 extern void FinishEntryAction(StageEntry *entry);
 extern void ClearEntryActionState(StageEntry *entry);
@@ -47,7 +47,7 @@ extern void PlayEntryActionSound(StageEntry *entry, fx32 frame);
 extern void GetEntryPosition(VecFx32 *position, StageEntry *entry);
 extern void GetEntryOverheadPosition(VecFx32 *out, StageEntry *entry);
 extern void GetPositionAboveGround(VecFx32 *position, StageEntry *entry);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern StageResourceItem *SpawnStageItem(StageEntry *owner, int category, u8 index, u8 animation,
                                          const VecFx32 *position, BOOL persistent);
 extern const fx32 gStageTurnEffectHeights[];
@@ -195,7 +195,7 @@ void EntryActionCast(u8 entryIndex)
     case 0:
         gStageEntryRenderCapturePrefix.castsDone = 0;
         gStageEntryRenderCapturePrefix.castCount =
-            action->minRepeats + NextSharedRandom16Scaled((action->maxRepeats - action->minRepeats + 1) * 1000) / 1000 - 1;
+            action->minRepeats + NextSharedRandom16Scaled((u16)((action->maxRepeats - action->minRepeats + 1) * 1000)) / 1000 - 1;
         if (action->minRepeats == action->maxRepeats) {
             gStageEntryRenderCapturePrefix.castCount = action->minRepeats - 1;
         }
@@ -290,7 +290,7 @@ void EntryActionCast(u8 entryIndex)
         }
         GetEntryOverheadPosition(&overhead, &work->entries[entry->mainTarget]);
         aboveMark = overhead;
-        GetStageGridPosition(&grid, work->entries[entry->mainTarget].row, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&grid, (u8)work->entries[entry->mainTarget].row, (u8)work->entries[entry->mainTarget].column);
         aboveMark.x = grid.x;
         entry->effects[0] =
             SpawnStageItem(entry, action->castEffectCategory, action->castEffectIndex, action->castEffectAnimation,
@@ -315,7 +315,7 @@ void EntryActionCast(u8 entryIndex)
         aboveShotStart = entry->effects[0]->model.position;
         GetEntryOverheadPosition(&overhead, &work->entries[entry->mainTarget]);
         aboveShotEnd = overhead;
-        GetStageGridPosition(&grid, work->entries[entry->mainTarget].row, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&grid, (u8)work->entries[entry->mainTarget].row, (u8)work->entries[entry->mainTarget].column);
         aboveShotEnd.x = grid.x;
         StartStageMotion(&entry->effects[1]->model.position, &entry->effects[1]->model.motion, &aboveShotStart,
                          &aboveShotEnd,
@@ -345,7 +345,7 @@ void EntryActionCast(u8 entryIndex)
 
             GetEntryOverheadPosition(&overhead, &work->entries[entry->mainTarget]);
             strikeMark = overhead;
-            GetStageGridPosition(&grid, work->entries[entry->mainTarget].row, work->entries[entry->mainTarget].column);
+            GetStageGridPosition(&grid, (u8)work->entries[entry->mainTarget].row, (u8)work->entries[entry->mainTarget].column);
             strikeMark.x = grid.x;
             entry->effects[0] =
                 SpawnStageItem(entry, action->castEffectCategory, action->castEffectIndex, action->castEffectAnimation,
@@ -369,7 +369,7 @@ void EntryActionCast(u8 entryIndex)
         strikeShotStart = entry->effects[0]->model.position;
         GetEntryOverheadPosition(&overhead, &work->entries[entry->mainTarget]);
         strikeShotEnd = overhead;
-        GetStageGridPosition(&grid, work->entries[entry->mainTarget].row, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&grid, (u8)work->entries[entry->mainTarget].row, (u8)work->entries[entry->mainTarget].column);
         strikeShotEnd.x = grid.x;
         StartStageMotion(&entry->effects[1]->model.position, &entry->effects[1]->model.motion, &strikeShotStart,
                          &strikeShotEnd,
@@ -439,7 +439,7 @@ void EntryActionCast(u8 entryIndex)
                                        FALSE);
                 GetEntryPosition(&casterPosition, entry);
                 volleyStart = casterPosition;
-                GetStageGridPosition(&grid, 2, 1);
+                GetStageGridPosition(&grid, (u8)2, (u8)1);
                 volleyEnd = grid;
                 volleyEnd.y = 16 * FX32_ONE;
                 volleyStart.y += 0x22 << 10;
@@ -514,7 +514,7 @@ void EntryActionCast(u8 entryIndex)
         GetEntryOverheadPosition(&position2, &work->entries[entry->mainTarget]);
         dropEnd = position2;
         dropStart.y += 12 * FX32_ONE;
-        GetStageGridPosition(&grid, work->entries[entry->mainTarget].row, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&grid, (u8)work->entries[entry->mainTarget].row, (u8)work->entries[entry->mainTarget].column);
         dropEnd.x = grid.x;
         StartStageMotion(&entry->effects[0]->model.position, &entry->effects[0]->model.motion, &dropStart, &dropEnd,
                          FRAME_TO_FX32(action->effectLength) - FRAME_TO_FX32(action->returnFrame),

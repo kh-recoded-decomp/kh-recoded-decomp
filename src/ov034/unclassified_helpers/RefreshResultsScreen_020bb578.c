@@ -142,7 +142,7 @@ extern void func_ov027_020b91b0(void *objects, void *dst, void *src);
 extern void func_ov027_020b95e4(void *objects, void *object);
 extern void func_ov027_020b96a0(void *objects, void *object, int mode);
 extern void func_ov034_020bcf30(void *objects, int id, int unk2, int value, int digits, void *counter);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern void func_ov034_020bb234(int slot, int value);
 extern void SetEntryRotation_0204f308(void *table, int entryIndex, int angle);

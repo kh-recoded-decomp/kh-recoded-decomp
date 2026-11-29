@@ -9,7 +9,7 @@ typedef struct ActorNode {
 extern int func_02025de4(void *scriptContext, ScriptOperand *operand);
 extern int func_02025960(void *scriptContext, int actorId);
 extern int func_02023dbc(int fixedValue, int divisorOrScale);
-extern ActorNode *func_02036240(unsigned short actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void func_ov001_0208a2fc(void *object, unsigned short value);
 
 int Script_SetActorParameterFromInteger_0208cbb4(void *scriptContext, ScriptOperand *commandOperands)
@@ -19,7 +19,7 @@ int Script_SetActorParameterFromInteger_0208cbb4(void *scriptContext, ScriptOper
     unsigned int resolvedActorId = (unsigned int)func_02025960(scriptContext, actorId);
     unsigned int scaledScriptValue = (unsigned int)scriptValue << 16;
     unsigned short convertedValue = (unsigned short)func_02023dbc((int)scaledScriptValue, 0x168);
-    ActorNode *actorNode = func_02036240((unsigned short)resolvedActorId);
+    ActorNode *actorNode = func_02036240((unsigned short)((unsigned short)resolvedActorId));
     if ((actorNode->flags_000 & 0x20) == 0) {
         actorNode->halfword_080 = convertedValue;
         actorNode->flags_004 |= 0x20;

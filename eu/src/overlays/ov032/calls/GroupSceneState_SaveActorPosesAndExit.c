@@ -15,7 +15,7 @@ extern unsigned int ResetStageEventContext();
 extern unsigned int SetMenuHighlight();
 extern unsigned int GetManagedActorCount();
 extern unsigned int GetManagedActorPosition();
-extern unsigned int GetBiasAdjustedField();
+extern u16 GetBiasAdjustedField();
 extern unsigned int func_ov001_0206de40();
 extern unsigned int Panel_TryBeginTransition4();
 extern unsigned int ReleaseCounterHudModels();

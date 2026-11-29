@@ -22,7 +22,7 @@ typedef struct PartyMember {
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(ScriptContext *context, ScriptOperand *operand);
 extern PartyMember *GetBoundedEntryField_0206db5c(int index);
 extern fx32 ScaleValueByPercentField_020a7650(PartyMember *member, s32 value);
-extern void func_ov021_020a75ec(PartyMember *member, s16 amount);
+extern void func_ov021_020a75ec(PartyMember *member, int amount);
 extern void func_ov052_020ceb60(PartyMember *member, VecFx32 *position);
 
 BOOL ScriptCmd_DamageLeaderNonLethal_02065ea4(ScriptContext *context, ScriptOperand *operands)
@@ -41,7 +41,7 @@ BOOL ScriptCmd_DamageLeaderNonLethal_02065ea4(ScriptContext *context, ScriptOper
     if (hp <= damage) {
         damage = hp - 1;
     }
-    func_ov021_020a75ec(leader, damage);
+    func_ov021_020a75ec(leader, (s16)damage);
     func_ov052_020ceb60(leader, &position);
     return TRUE;
 }

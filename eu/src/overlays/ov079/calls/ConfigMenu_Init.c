@@ -86,7 +86,7 @@ extern ConfigOption *ConfigMenu_CreateOption_020c4718(void *messages, u16 labelI
 extern void *FindLoadedElementById_020b8390(void *pool, u32 id);
 extern TagLayout *FindActiveRecordById_020b8184(void *pool, u32 id);
 extern void *AddRecordFromTemplate_020b7ecc(void *pool, TagLayout *source, u16 id, int userData);
-extern void func_ov027_020b81e8(void *pool, void *tag, s16 x, s16 y);
+extern void func_ov027_020b81e8(void *pool, void *tag, int x, int y);
 extern void SetTagRecordArmed_020b83e8(void *pool, void *tag, BOOL arm);
 extern int func_ov039_020bc914(void);
 extern void func_ov039_020bc318(int a, int b, int c, int d, int e, u16 f);
@@ -152,7 +152,7 @@ BOOL ConfigMenu_Init_020c4260(ConfigMenu *menu)
         y = layout->y + i * 2;
         x = layout->x;
         tag = AddRecordFromTemplate_020b7ecc(pool, layout, nextId++, layout->userData);
-        func_ov027_020b81e8(pool, tag, x, y);
+        func_ov027_020b81e8(pool, tag, (s16)x, (s16)y);
         menu->rowTags[i] = tag;
     }
     menu->headerTag = FindActiveRecordById_020b8184(pool, 0x16);

@@ -12,7 +12,7 @@ extern fx32 TaggedValueToFixed_020b03b0(TaggedValue *tagged);
 extern BOOL Session_Exists_02063a24(void);
 extern int func_ov001_02063a38(void);
 extern void func_ov001_0209cc6c(u16 kind, u16 variant, VecFx32 *pos);
-extern void AllocateListEntry_020bc6b0(VecFx32 *pos, u8 kind, u8 group, u8 extra);
+extern void AllocateListEntry_020bc6b0(VecFx32 *pos, int kind, int group, int extra);
 
 int ScriptCmd_SpawnAtPosition_020b24ac(void *context, TaggedValue *operands)
 {
@@ -45,9 +45,9 @@ int ScriptCmd_SpawnAtPosition_020b24ac(void *context, TaggedValue *operands)
         break;
     case 7:
         if (kind->value == 1) {
-            AllocateListEntry_020bc6b0(&pos, kind->value, 1, 0xff);
+            AllocateListEntry_020bc6b0(&pos, (u8)kind->value, (u8)1, (u8)0xff);
         } else {
-            AllocateListEntry_020bc6b0(&pos, kind->value, 0xff, 0xff);
+            AllocateListEntry_020bc6b0(&pos, (u8)kind->value, (u8)0xff, (u8)0xff);
         }
         break;
     }

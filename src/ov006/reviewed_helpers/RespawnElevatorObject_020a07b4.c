@@ -58,7 +58,7 @@ typedef struct {
     u16 angle;
 } FieldActor;
 
-extern void func_ov001_0208078c(void *entry, u8 group, u8 index, u8 actorId, ShapeParams *shapeOut, int shapeKind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, u16 angle, BOOL visible, BOOL solid);
+extern void func_ov001_0208078c(void *entry, u8 group, u8 index, u32 actorId, ShapeParams *shapeOut, int shapeKind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle, BOOL visible, BOOL solid);
 extern void func_020358b0(int index, void *a1, void *a2, int mode);
 extern u16 FieldObject_GetSavedValue_0207f9a8(ElevatorObject *object);
 extern u32 ObjectManager_GetSecondEntryParam_0207ee48(int id);
@@ -88,7 +88,7 @@ void RespawnElevatorObject_020a07b4(ElevatorObject *object)
     u16 angle;
 
     if (object->isStatic) {
-        func_ov001_0208078c(object->entry, object->group, object->index, object->actorId, &shape, work->shapeKind, work->sizeX, work->sizeY, work->sizeZ, object->angle, !(object->flags & 8), TRUE);
+        func_ov001_0208078c(object->entry, object->group, object->index, (u8)object->actorId, &shape, work->shapeKind, work->sizeX, work->sizeY, work->sizeZ, (u16)object->angle, !(object->flags & 8), TRUE);
         func_020358b0(object->actorId, work->useCount, work->animData, 3);
         if (!(FieldObject_GetSavedValue_0207f9a8(object) & 1)) {
             object->state = 1;
@@ -98,7 +98,7 @@ void RespawnElevatorObject_020a07b4(ElevatorObject *object)
         void *block;
 
         (*work->useCount)--;
-        func_ov001_0208078c(object->entry, object->group, object->index, object->actorId, &shape, -1, work->sizeX, work->sizeY, work->sizeZ, object->angle, !(object->flags & 8), TRUE);
+        func_ov001_0208078c(object->entry, object->group, object->index, (u8)object->actorId, &shape, -1, work->sizeX, work->sizeY, work->sizeZ, (u16)object->angle, !(object->flags & 8), TRUE);
         block = func_0202c48c(ObjectManager_GetSecondEntryParam_0207ee48(work->modelIds[object->index - 1]), 3);
         object->record = RetainOrInitializeSharedRecord_0202c80c(ObjectManager_GetFirstEntryParam_0207ee14(work->modelIds[object->index - 1]), 3);
         func_020358b0(object->actorId, object->record, block, 3);

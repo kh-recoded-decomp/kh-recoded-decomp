@@ -3,7 +3,7 @@
 #include "nitro/types.h"
 
 extern s64 data_02023ba4(s64 numerator, s64 denom);
-extern void MI_CpuFill8(void *dest, unsigned char data, u32 size);
+extern void MI_CpuFill8(void *dest, u32 data, u32 size);
 
 static inline void ReverseText(char *pText, int nLen)
 {
@@ -55,7 +55,7 @@ void Fx64_FormatText_0202d718(s64 value, int precision, char *pIntText, char *pF
         u32 n;
         int i;
 
-        MI_CpuFill8(pFracText, '0', 13);
+        MI_CpuFill8(pFracText, (unsigned char)('0'), 13);
         n = ((frac & 0xf) * 100000000 >> 12) +
             ((((frac & 0xf00) >> 8) * 100000000 >> 4) + (((frac & 0xf0) >> 4) * 100000000 >> 8)) +
             100000000;

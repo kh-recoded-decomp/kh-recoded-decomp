@@ -19,7 +19,7 @@ typedef struct FieldObjectSpawn {
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(ScriptContext *context, ScriptOperand *operand);
-extern void *func_ov001_02080ce4(u16 slotIndex, FieldObjectSpawn *spawn);
+extern void *func_ov001_02080ce4(int slotIndex, FieldObjectSpawn *spawn);
 extern void func_ov001_0207ee04(int index, void *object);
 
 BOOL ScriptCmd_SpawnFieldObjectInSlot_0207fb54(ScriptContext *context, ScriptOperand *operands)
@@ -35,6 +35,6 @@ BOOL ScriptCmd_SpawnFieldObjectInSlot_0207fb54(ScriptContext *context, ScriptOpe
     spawn.position.x = ScriptVm_ReadOperandFx32_02025df8(context, &operands[6]);
     spawn.position.y = ScriptVm_ReadOperandFx32_02025df8(context, &operands[7]);
     spawn.position.z = ScriptVm_ReadOperandFx32_02025df8(context, &operands[8]);
-    func_ov001_0207ee04(index, func_ov001_02080ce4(slotIndex, &spawn));
+    func_ov001_0207ee04(index, func_ov001_02080ce4((u16)slotIndex, &spawn));
     return TRUE;
 }

@@ -9,8 +9,8 @@ typedef char PanelHeaderTextOffsetCheck[
     (u32)&((PanelHeaderState *)0)->headerText == 0x18 ? 1 : -1];
 
 extern PanelHeaderState *gSubscenePanelWork;
-extern s32 GetLanguageIndex(void);
-extern s32 GetCtxModeByte(void);
+extern short GetLanguageIndex(void);
+extern signed char GetCtxModeByte(void);
 extern s32 GetCurrentSceneEntryIndex(void);
 extern s32 OS_SNPrintf_0202e094(u16 *out, u32 length, const u16 *format, ...);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);

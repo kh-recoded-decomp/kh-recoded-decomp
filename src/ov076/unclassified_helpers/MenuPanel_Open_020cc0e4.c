@@ -106,12 +106,12 @@ extern void MIi_CpuClearFast_01ff8740(u32 data, void *dest, u32 size);
 extern void func_01ff869c(const void *src, void *dest, u32 size);
 extern void func_01ff8ad8(const void *src, void *dest, u32 size);
 extern void MIi_CpuCopy32_01ff8710(const void *src, void *dest, u32 size);
-extern u16 func_ov039_020bc670(void);
+extern u8 func_ov039_020bc670(void);
 extern void SetStateFlagBits_020bc688(u8 clearMask, u8 setBits);
 extern void SetNavigationElementsVisible_020ccd30(void *container, BOOL visible);
 extern void SetContainerElementVisible_020ccce8(void *container, int elementId, BOOL visible);
 extern u16 MenuPanel_ApplyCategoryFilter_020c9c14(MenuPanel *panel, int mode);
-extern void func_ov027_020b96a0(void *container, void *element, u16 mode);
+extern void func_ov027_020b96a0(void *container, void *element, int mode);
 extern void SetupScrollList_020bdf10(ScrollList *list, void *container, BOOL enabled);
 extern void RefreshScrollListLayout_020be138(ScrollList *list, void *container);
 extern void InvokeForChannelOrBoth_0200110c(u32 irqMask, const char *name, void (*callback)(void), int channel);
@@ -170,7 +170,7 @@ void MenuPanel_Open_020cc0e4(MenuPanel *panel, int owner)
         panel->category = 0;
     }
 
-    func_ov027_020b96a0(panel->container, func_ov027_020b90a4(panel->container, 0x1b), panel->category);
+    func_ov027_020b96a0(panel->container, func_ov027_020b90a4(panel->container, 0x1b), (u16)panel->category);
     panel->list.visibleRows = 9;
     panel->list.baseY = -16;
     SetupScrollList_020bdf10(&panel->list, container, TRUE);

@@ -79,7 +79,7 @@ extern const VecFx32 data_02053438;
 extern ShapeBoundsFunc data_020559c0[];
 extern u8 data_ov017_020a5f18[];
 
-extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u8 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
+extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u32 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
 extern int func_ov001_020872b8(FieldObject *obj);
 extern void func_020358b0(int index, u16 *counter, int arg, int count);
 extern Actor *func_02036240(u32 id);
@@ -111,7 +111,7 @@ static inline BOOL IsState1Or2(FieldObject *obj)
 
 static inline void LoadObjectModel(FieldObject *obj, u8 *buffer, int mode, fx32 scale, fx32 height)
 {
-    func_ov001_0208078c(obj->model, obj->objClass->modelKind, obj->paletteId, obj->actorId, buffer, mode, scale, height, scale, 0, 1, 0);
+    func_ov001_0208078c(obj->model, obj->objClass->modelKind, obj->paletteId, (u8)obj->actorId, buffer, mode, scale, height, scale, 0, 1, 0);
 }
 
 void LoadTriggerObjectPhase_020a2bd0(FieldObject *obj, int phase, u16 *counter, int arg)

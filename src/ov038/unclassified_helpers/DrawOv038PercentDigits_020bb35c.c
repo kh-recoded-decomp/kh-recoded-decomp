@@ -10,7 +10,7 @@ typedef struct Ov038Context {
 } Ov038Context;
 
 extern Ov038Context *g_ov038Context_020bd144;
-extern void func_0204f204(void *pool, s32 recordIndex, u16 cell);
+extern void func_0204f204(void *pool, s32 recordIndex, int cell);
 extern void func_0204f378(void *pool, s32 recordIndex, BOOL visible);
 
 void DrawOv038PercentDigits_020bb35c(s32 poolIndex, s32 firstRecord, s32 value)
@@ -32,7 +32,7 @@ void DrawOv038PercentDigits_020bb35c(s32 poolIndex, s32 firstRecord, s32 value)
         }
         value = value % divisor;
         divisor = divisor / 10;
-        func_0204f204(&ctx->pools[poolIndex], firstRecord + index, digit);
+        func_0204f204(&ctx->pools[poolIndex], firstRecord + index, (u16)digit);
         func_0204f378(&ctx->pools[poolIndex], firstRecord + index, visible);
     }
 }

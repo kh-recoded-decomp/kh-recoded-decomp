@@ -111,16 +111,37 @@ extern void GetBgDataFromArchive(BgGraphicsData *out, void *archive, int screenI
 extern void GXS_LoadBGPltt(void *data, u32 offset, u32 size);
 extern void GXS_LoadBG2Char(void *data, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
+#if defined(__MWERKS__)
 extern void *FindActiveRecordById(void *animSet, u16 id);
+#define FindActiveRecordByIdNarrow FindActiveRecordById
+#else
+extern void *FindActiveRecordById(void *animSet, u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define FindActiveRecordByIdNarrow(a0, a1) FindActiveRecordById(a0, (u16)(a1))
+#endif
 extern void TagTracker_InvokeCallback(void *animSet, void *record);
+#if defined(__MWERKS__)
 extern void StampTileRegionPalette(void *animSet, void *record, u8 sequence);
+#define StampTileRegionPaletteNarrow StampTileRegionPalette
+#else
+extern void StampTileRegionPalette(void *animSet, void *record, int sequence);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define StampTileRegionPaletteNarrow(a0, a1, a2) StampTileRegionPalette(a0, a1, (u8)(a2))
+#endif
 extern int NNS_GfdRegisterNewVramTransferTask(int command, int offset, void *data, int size);
 extern void DrawWidgetNumber(void *manager, int widgetId, int layer, int value, int spacing, int *slots, BOOL reset);
 extern void IndexedRecords_SetFlag2(void *manager, int slot, int value);
 extern void *FindWidgetById(void *manager, int widgetId);
 extern void SetEntrySlotsVisible(void *manager, void *widget, int visible);
 extern int CreateDefaultObjectSlot(void *manager, int animation, int resource, int x, int y);
+#if defined(__MWERKS__)
 extern void SetEntryRotation(void *manager, int slot, u16 rotation);
+#define SetEntryRotationNarrow SetEntryRotation
+#else
+extern void SetEntryRotation(void *manager, int slot, int rotation);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define SetEntryRotationNarrow(a0, a1, a2) SetEntryRotation(a0, a1, (u16)(a2))
+#endif
 
 void BuildBoardLayout(BoardCursor *cursor, int loadBackground)
 {
@@ -168,9 +189,9 @@ void BuildBoardLayout(BoardCursor *cursor, int loadBackground)
         NNSi_FndFreeFromDefaultHeap(archive);
     }
     TagTracker_InvokeCallback(gBoardScreenGlobals.state->animSet,
-                                       FindActiveRecordById(gBoardScreenGlobals.state->animSet, 1000));
+                                       FindActiveRecordByIdNarrow(gBoardScreenGlobals.state->animSet, 1000));
     TagTracker_InvokeCallback(gBoardScreenGlobals.state->animSet,
-                                       FindActiveRecordById(gBoardScreenGlobals.state->animSet, 1010));
+                                       FindActiveRecordByIdNarrow(gBoardScreenGlobals.state->animSet, 1010));
 
     for (i = 0; i < 6; i++) {
         if (cursor->slotValues[i] >= 0) {
@@ -184,10 +205,10 @@ void BuildBoardLayout(BoardCursor *cursor, int loadBackground)
             if (cursor->items[i]) {
                 sequence = 0xd;
             }
-            StampTileRegionPalette(gBoardScreenGlobals.state->animSet,
-                                FindActiveRecordById(gBoardScreenGlobals.state->animSet, i + 1001), sequence);
+            StampTileRegionPaletteNarrow(gBoardScreenGlobals.state->animSet,
+                                FindActiveRecordByIdNarrow(gBoardScreenGlobals.state->animSet, i + 1001), sequence);
             TagTracker_InvokeCallback(gBoardScreenGlobals.state->animSet,
-                                               FindActiveRecordById(gBoardScreenGlobals.state->animSet, i + 1001));
+                                               FindActiveRecordByIdNarrow(gBoardScreenGlobals.state->animSet, i + 1001));
         } else {
             gBoardNodeGraphicsBufferStorage[i] = 0;
         }
@@ -219,7 +240,7 @@ void BuildBoardLayout(BoardCursor *cursor, int loadBackground)
                         gBoardScreenGlobals.state->objectSet, 0, cursor->slotValues[i] * 4 + (((cells.cells[i][j] + 4 - cursor->directions[i]) & 3) + 0xb),
                         gBoardScreenGlobals.state->originX + (gBoardNodeScreenX0[i].x + offsets.offsets[cursor->directions[i]].x),
                         gBoardScreenGlobals.state->originY + (gBoardNodeScreenX0[i].y + offsets.offsets[cursor->directions[i]].y));
-                    SetEntryRotation(gBoardScreenGlobals.state->objectSet,
+                    SetEntryRotationNarrow(gBoardScreenGlobals.state->objectSet,
                                               gBoardScreenGlobals.state->cellIds[i][j], -(cursor->directions[i] * 0x4000));
                     IndexedRecords_SetFlag2(gBoardScreenGlobals.state->objectSet, gBoardScreenGlobals.state->cellIds[i][j], 1);
                 }

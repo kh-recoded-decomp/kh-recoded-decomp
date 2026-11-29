@@ -9,7 +9,7 @@ typedef struct ResultsContext {
 } ResultsContext;
 
 extern ResultsContext *gResultsPageContextStorage;
-extern void SetSpriteFrame(ResultsSpritePool *pool, int index, u16 frame);
+extern void SetSpriteFrame(ResultsSpritePool *pool, int index, int frame);
 extern void IndexedRecords_SetFlag2(ResultsSpritePool *pool, int index, BOOL enabled);
 
 #pragma push
@@ -52,7 +52,7 @@ void DrawResultsTimeDigits(int poolIndex, int firstRecord, u32 totalSeconds)
         }
         remaining %= divisor;
         divisor /= 10;
-        SetSpriteFrame(pool, firstRecord + position, glyph);
+        SetSpriteFrame(pool, firstRecord + position, (u16)glyph);
         IndexedRecords_SetFlag2(pool, firstRecord + position, showDigits);
     }
 }

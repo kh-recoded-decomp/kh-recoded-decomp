@@ -10,9 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *vm, ScriptOperand *operand);
 extern void *func_ov001_02087214(int tableIndex);
-extern u8 SpawnLinkedObject_020a3328(void *owner, u16 kind, int tag, u16 linkId, u8 linkSlot,
-                                     const VecFx32 *position, s8 sizeX, s8 sizeY, s16 rotX, s16 rotY, s16 rotZ,
-                                     s8 unused, s8 linkIndex, u32 options);
+extern u8 SpawnLinkedObject_020a3328(void *owner, int kind, int tag, u16 linkId, u8 linkSlot, const VecFx32 *position, s8 sizeX, s8 sizeY, s16 rotX, s16 rotY, s16 rotZ, s8 unused, s8 linkIndex, u32 options);
 
 int ScriptCmd_SpawnLinkedObject_020a1e10(void *vm, ScriptOperand *operands)
 {
@@ -50,7 +48,7 @@ int ScriptCmd_SpawnLinkedObject_020a1e10(void *vm, ScriptOperand *operands)
     linkIndex = ScriptVm_ReadOperandInt_02025de4(vm, operands + 13);
     options = ScriptVm_ReadOperandInt_02025de4(vm, operands + 14);
 
-    SpawnLinkedObject_020a3328(func_ov001_02087214(tableIndex), kind, tag, linkId, linkSlot, &position, sizeX,
+    SpawnLinkedObject_020a3328(func_ov001_02087214(tableIndex), (u16)kind, tag, linkId, linkSlot, &position, sizeX,
                                sizeY, rotX, rotY, rotZ, unused, linkIndex, options);
     return 1;
 }

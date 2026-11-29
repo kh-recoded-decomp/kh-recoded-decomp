@@ -23,7 +23,7 @@ typedef struct {
 
 extern int ScriptVm_ReadOperandInt(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32(void *vm, ScriptOperand *operand);
-extern void *CreateElevatorObjectClass(u16 kind, ObjectGroupParams *params);
+extern void *CreateElevatorObjectClass(int kind, ObjectGroupParams *params);
 extern void SetFieldObjectClassAtIndex(int groupIndex, void *group);
 
 int ScriptCmd_CreateElevatorClass(void *vm, ScriptOperand *operands)
@@ -44,6 +44,6 @@ int ScriptCmd_CreateElevatorClass(void *vm, ScriptOperand *operands)
     params.unk_1c = ScriptVm_ReadOperandInt(vm, operands + 11);
     params.unk_10 = ScriptVm_ReadOperandFx32(vm, operands + 12);
     params.unk_18 = ScriptVm_ReadOperandInt(vm, operands + 13);
-    SetFieldObjectClassAtIndex(groupIndex, CreateElevatorObjectClass(kind, &params));
+    SetFieldObjectClassAtIndex(groupIndex, CreateElevatorObjectClass((u16)kind, &params));
     return 1;
 }

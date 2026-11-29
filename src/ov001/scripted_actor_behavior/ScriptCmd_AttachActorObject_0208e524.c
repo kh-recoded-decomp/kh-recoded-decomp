@@ -31,7 +31,7 @@ extern int ScriptCmd_ReturnValue_02025960(ScriptContext *context, int value);
 extern void AllocateSlotIfNull_02025964(ScriptContext *context, int index);
 extern void *func_ov001_0206e6c0(int partyIndex);
 extern void Actor_AttachSource_02089e94(ActorObject *actor, int mode, void *source);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void func_ov001_02089db0(ActorObject *actor, int mode, void *position, int actorId);
 
 int ScriptCmd_AttachActorObject_0208e524(ScriptContext *context, ScriptOperand *operands)
@@ -44,7 +44,7 @@ int ScriptCmd_AttachActorObject_0208e524(ScriptContext *context, ScriptOperand *
     if (actorId < 3) {
         Actor_AttachSource_02089e94(context->scene->actorObjects[actorId], actorId, func_ov001_0206e6c0(actorId));
     } else {
-        ActorNode *node = func_02036240(actorId);
+        ActorNode *node = func_02036240((u16)actorId);
         func_ov001_02089db0(context->scene->actorObjects[actorId], 0, node->position, actorId);
     }
     context->scene->actorObjects[actorId]->flags |= 0x10000;

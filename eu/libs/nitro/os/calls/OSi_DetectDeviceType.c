@@ -7,7 +7,7 @@ enum {
     OS_CONSOLE_DEV_MEMORY = 0x00008000
 };
 
-extern u32 OS_GetBootType(void);
+extern unsigned short OS_GetBootType(void);
 
 static const u32 OSi_DeviceTypeTable[] = {
     0,

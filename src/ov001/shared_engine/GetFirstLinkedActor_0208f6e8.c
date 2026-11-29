@@ -5,7 +5,7 @@ typedef struct LinkedActor {
     u16 firstLinkId;
 } LinkedActor;
 
-extern void *func_ov001_0209c168(u16 id);
+extern void *func_ov001_0209c168(u32 id);
 
 void *GetFirstLinkedActor_0208f6e8(LinkedActor *actor)
 {

@@ -29,7 +29,7 @@ extern int GetActorVelocity(u16 id, int arg, void *handle);
 extern int CreateKind6EntryPool(u16 id, int arg);
 extern int CreateKind7EntryPool(u16 id, int arg);
 extern int CreateGridEntryPool(u16 id, int arg);
-extern int CreateFieldUnit(u16 id, int arg, void *handle);
+extern int CreateFieldUnit(int id, int arg, void *handle);
 
 int DispatchOverlayLoadByKind(u32 kind, int slot, u32 id, int arg) {
     SlotTable *table = gFieldEntryPoolManager;
@@ -52,7 +52,7 @@ int DispatchOverlayLoadByKind(u32 kind, int slot, u32 id, int arg) {
     case 6: result = CreateKind6EntryPool(id, arg); break;
     case 7: result = CreateKind7EntryPool(id, arg); break;
     case 8: result = CreateGridEntryPool(id, arg); break;
-    case 9: result = CreateFieldUnit(id, arg, handle); break;
+    case 9: result = CreateFieldUnit((u16)id, arg, handle); break;
     }
 
     return result;

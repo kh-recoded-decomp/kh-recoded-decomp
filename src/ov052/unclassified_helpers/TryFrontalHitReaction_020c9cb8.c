@@ -54,7 +54,11 @@ extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern u16 func_ov052_020ceb7c(Actor *actor);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_01ff9f88(VecFx32 *src, VecFx32 *dst);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern void func_01ff8830(void *dst, int value, int size);
 extern int DispatchStageEventArg_020878d4(u32 id, HitEvent *event);
 extern void func_ov021_020a8ab4(MarkerRequest *request);

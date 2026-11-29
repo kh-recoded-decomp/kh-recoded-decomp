@@ -67,7 +67,7 @@ extern BOOL SweepIntervalOnAxis(fx32 extent, fx32 distance, const VecFx32 *axis,
 extern BOOL ResolveSweepContact(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
 extern void ScaleVecFx32InPlace(VecFx32 *vec, fx32 scale);
 extern void GetUnitCross(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern fx32 BlendVectorsBySqrtComplement(VecFx32 *a, const VecFx32 *b, fx32 t, s8 factor, VecFx32 *out);
+extern fx32 BlendVectorsBySqrtComplement(VecFx32 *a, const VecFx32 *b, fx32 t, s32 factor, VecFx32 *out);
 extern VecFx32 AverageVecs(s32 count, ...);
 extern fx32 ComputeOneMinusSquareFraction(fx32 t);
 extern fx32 AbsDotProduct(const VecFx32 *a, const VecFx32 *b);
@@ -221,7 +221,7 @@ BOOL SweepSphereAgainstCylinder(CollShape *sphereShape, CollShape *cylinderShape
         sideDistance = sideDot < 0 ? -sideDot : sideDot;
         weight = Sign(sideDot) *
                  (sideDistance < Sphere_GetRadius(sphere) ? FX_Div(sideDistance, Sphere_GetRadius(sphere)) : 0x1000);
-        BlendVectorsBySqrtComplement(&side, &perp, weight, flip, &normal);
+        BlendVectorsBySqrtComplement(&side, &perp, weight, (s8)flip, &normal);
         if (!SweepIntervalOnAxis(Sphere_GetRadius(sphere), VEC_DotProduct(&normal, &diff), &normal, 1, velocity, &result,
                                  NULL)) {
             return FALSE;

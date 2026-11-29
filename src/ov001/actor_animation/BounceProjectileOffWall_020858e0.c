@@ -69,7 +69,7 @@ extern void NegateVecFx32_0204aa40(VecFx32 *vec);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void SetShapePosition_0203afa0(CollisionShape *shape, const VecFx32 *position);
 extern BOOL SweepWorldCollisionPreserveState_020364bc(CollisionQuery *query);
-extern int FX_Atan2_02006124(fx32 y, fx32 x);
+extern s16 FX_Atan2_02006124(fx32 y, fx32 x);
 extern void SpawnSoundSlot_0204da8c(int soundId, int mode, const VecFx32 *position, int flags);
 extern int FixedPointMultiply12(int left, int right);
 extern void func_ov001_02085138(Projectile *self);

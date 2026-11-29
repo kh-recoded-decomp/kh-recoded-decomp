@@ -62,7 +62,7 @@ extern void ClearTileTableRowAndMarkDirty(void *widgets, int layer);
 extern void MarkTileTableRowDirty(void *widgets, int layer);
 extern void RedrawFieldMenuPageAndSelectionTags(void);
 extern int CountAssignedFieldSlots(void);
-extern void *FindActiveRecordById(void *pool, u16 recordId);
+extern void *FindActiveRecordById(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback(void *pool, void *record);
 extern void BuildSlotLabelWindows(HudContext *context);
 extern void func_020cf02c(void *object, int arg);
@@ -126,7 +126,7 @@ void LoadHudLayersAndRecordText(void)
     RedrawFieldMenuPageAndSelectionTags();
     TagTracker_InvokeCallback(
         tracker,
-        FindActiveRecordById(tracker, CountAssignedFieldSlots() + 0x50));
+        FindActiveRecordById(tracker, (u16)(CountAssignedFieldSlots() + 0x50)));
     BuildSlotLabelWindows(context);
     func_020cf02c(context->unk_2F4, 0);
     AcquireRecordManager();

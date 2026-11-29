@@ -134,7 +134,7 @@ static inline VecFx32 SubtractVecFx32Out_02047d2cValue(const VecFx32 *a, const V
     return out;
 }
 #endif
-extern BOOL func_02047d5c(fx32 extent, const VecFx32 *diff, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
+extern BOOL func_02047d5c(fx32 extent, const VecFx32 *diff, const VecFx32 *axis, s32 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern fx32 func_02047dac(fx32 value);
 #if defined(__MWERKS__)
 extern VecFx32 AddVecFx32Out_02047f98(const VecFx32 *a, const VecFx32 *b);
@@ -311,7 +311,7 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
         } else {
             func_01ff9f88(&cross, &axis);
         }
-        if (!func_02047d5c(cylinder->radius, &delta, &axis, 0, velocity, &result, NULL)) {
+        if (!func_02047d5c(cylinder->radius, &delta, &axis, (u8)0, velocity, &result, NULL)) {
             return FALSE;
         }
         {
@@ -383,7 +383,7 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
                             extent = ComputeDirectionalExtent_0203d718(cylinder, &dirB, halfLengthB * 2, &axis);
                         }
                     }
-                    if (!func_02047d5c(extent + AbsDotProduct_0204a96c(&halfA, &axis), &delta, &axis, 2, velocity, &result, NULL)) {
+                    if (!func_02047d5c(extent + AbsDotProduct_0204a96c(&halfA, &axis), &delta, &axis, (u8)2, velocity, &result, NULL)) {
                         return FALSE;
                     }
                 }
@@ -412,7 +412,7 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
                         if ((a == 0 ? -1 : 1) * VEC_DotProduct_01ff9e6c(&axis, &segment->direction) < 0 &&
                             (j == 0 ? -1 : 1) * VEC_DotProduct_01ff9e6c(&axis, &cylinder->direction) > 0) {
                             func_01ff9f88(&axis, &axis);
-                            if (!func_02047d5c(cylinder->radius, &diff, &axis, 2, velocity, &result, NULL)) {
+                            if (!func_02047d5c(cylinder->radius, &diff, &axis, (u8)2, velocity, &result, NULL)) {
                                 return FALSE;
                             }
                         }
@@ -423,7 +423,7 @@ BOOL SweepSegmentAgainstCylinder_02048468(SegmentShapeRef *segmentRef, CylinderS
 
                 axis = dirB;
                 extent = AbsDotProduct_0204a96c(&halfA, &axis);
-                if (!func_02047d5c(extent + halfLengthB, &delta, &axis, 0, velocity, &result, NULL)) {
+                if (!func_02047d5c(extent + halfLengthB, &delta, &axis, (u8)0, velocity, &result, NULL)) {
                     return FALSE;
                 }
             }

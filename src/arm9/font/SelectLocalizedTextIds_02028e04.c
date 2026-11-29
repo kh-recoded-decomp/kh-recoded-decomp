@@ -9,7 +9,7 @@ typedef struct LocalizedTextIds
 } LocalizedTextIds;
 
 extern LocalizedTextIds data_02055fd4;
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 
 void SelectLocalizedTextIds_02028e04(void)
 {

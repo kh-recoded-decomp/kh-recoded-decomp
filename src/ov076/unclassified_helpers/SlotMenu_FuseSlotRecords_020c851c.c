@@ -41,7 +41,7 @@ typedef struct SaveData {
 extern SaveData *data_0205fe0c;
 extern const FuseRates data_ov076_020cd0c0;
 
-extern RecordEntry *GetActiveRecordEntryOrNull_02029548(u16 index);
+extern RecordEntry *GetActiveRecordEntryOrNull_02029548(int index);
 extern void SlotMenu_UnequipSlotEntry_020c89e0(SlotMenu *menu, int slot, int column);
 extern int func_020293c4(RecordMerge *merge);
 extern void SetGlobalPackedBit_02027320(int bitIndex);
@@ -84,9 +84,9 @@ int SlotMenu_FuseSlotRecords_020c851c(SlotMenu *menu)
     consumedHandle = data_0205fe0c->slotHandles[slot * 2 + 1];
     result = 0;
     targetIndex = data_0205fe0c->slotHandles[slot * 2] - 0x200;
-    target = GetActiveRecordEntryOrNull_02029548(targetIndex);
+    target = GetActiveRecordEntryOrNull_02029548((u16)targetIndex);
     consumedIndex = consumedHandle - 0x200;
-    consumed = GetActiveRecordEntryOrNull_02029548(consumedIndex);
+    consumed = GetActiveRecordEntryOrNull_02029548((u16)consumedIndex);
     levelSum = target->level + consumed->level;
     complete = (target->kind | consumed->kind) == 3 ? TRUE : FALSE;
     SlotMenu_UnequipSlotEntry_020c89e0(menu, slot, 0);
@@ -98,7 +98,7 @@ int SlotMenu_FuseSlotRecords_020c851c(SlotMenu *menu)
     SetGlobalPackedBit_02027320((u8)merge.result.category);
     menu->previewShown = 0;
     func_ov076_020c82d8(menu, slot, 0, fusedIndex);
-    fused = GetActiveRecordEntryOrNull_02029548(fusedIndex);
+    fused = GetActiveRecordEntryOrNull_02029548((u16)fusedIndex);
     maxed = complete && fused->level >= 100;
     rates = data_ov076_020cd0c0;
     same = target->category == consumed->category ? 1 : 0;

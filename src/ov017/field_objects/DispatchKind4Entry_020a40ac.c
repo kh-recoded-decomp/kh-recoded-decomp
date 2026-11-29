@@ -12,7 +12,7 @@ typedef struct FieldObject {
     LinkedEntry *entries;
 } FieldObject;
 
-extern void func_ov017_020a5014(FieldObject *object, u16 value, int arg);
+extern void func_ov017_020a5014(FieldObject *object, int value, int arg);
 
 void DispatchKind4Entry_020a40ac(FieldObject *object, int arg)
 {
@@ -20,7 +20,7 @@ void DispatchKind4Entry_020a40ac(FieldObject *object, int arg)
 
     for (entry = object->entries; entry != NULL; entry = entry->next) {
         if (entry->kind == 4) {
-            func_ov017_020a5014(object, entry->value, arg);
+            func_ov017_020a5014(object, (u16)entry->value, arg);
             return;
         }
     }

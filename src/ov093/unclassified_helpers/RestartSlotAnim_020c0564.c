@@ -13,7 +13,7 @@ typedef struct {
 } SceneWork;
 
 extern void func_0204f2e4(void *animSet, int index);
-extern void func_0204f204(void *animSet, int index, u16 frame);
+extern void func_0204f204(void *animSet, int index, int frame);
 
 void RestartSlotAnim_020c0564(int side, int slotIndex, int frame, SceneWork *work)
 {
@@ -21,5 +21,5 @@ void RestartSlotAnim_020c0564(int side, int slotIndex, int frame, SceneWork *wor
     u8 *animSets = work->animSets[0];
     SlotEntry *entry = side == 0 ? &work->leftSlots[slotIndex] : &work->rightSlots[slotIndex];
     func_0204f2e4(animSets + offset, entry->animIndex);
-    func_0204f204(animSets + offset, entry->animIndex, frame);
+    func_0204f204(animSets + offset, entry->animIndex, (u16)frame);
 }

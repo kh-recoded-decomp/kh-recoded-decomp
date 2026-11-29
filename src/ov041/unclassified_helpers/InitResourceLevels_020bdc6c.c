@@ -18,7 +18,7 @@ extern char data_ov041_020cf948[];
 extern void *Msg_OpenContainerAndReadHeader_0202cc6c(const char *name, u32 mode, BOOL allocFromEnd);
 extern BOOL func_ov041_020bec60(int id);
 extern SelectionRecord *GetOverlaySelectionRecord(int index);
-extern void func_ov041_020bddfc(int index, u8 level);
+extern void func_ov041_020bddfc(int index, int level);
 
 void InitResourceLevels_020bdc6c(void) {
     Work *work;
@@ -160,7 +160,7 @@ void InitResourceLevels_020bdc6c(void) {
             break;
         }
         if (level > 0) {
-            func_ov041_020bddfc(i, level);
+            func_ov041_020bddfc(i, (u8)level);
         }
     }
 }

@@ -214,7 +214,7 @@ extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *o
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern void VEC_Normalize_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
-extern BOOL func_ov001_0209c544(u16 id, u16 value);
+extern BOOL func_ov001_0209c544(u32 id, u32 value);
 extern void PlayAlternatingStageSound_0209279c(EnemyGroup *group, StageActor *actor, StageEntry *owner, BOOL secondary);
 extern void ForwardToGroupActorComponent_0209260c(EnemyGroup *group, int arg);
 extern s32 func_ov001_02097a84(EnemyGroup *group, HitInfo *hit, int index);
@@ -460,7 +460,7 @@ BOOL ApplyHitToEnemyGroup_020958f4(EnemyGroup *group, HitInfo *hit)
         if (group->state == 7) {
             return FALSE;
         }
-        if (func_ov001_0209c544(group->guardId, near ? 1 : 2)) {
+        if (func_ov001_0209c544((u16)group->guardId, (u16)(near ? 1 : 2))) {
             PlayAlternatingStageSound_0209279c(group, actor, owner, hit->secondary);
             return TRUE;
         }

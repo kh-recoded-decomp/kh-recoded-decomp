@@ -12,7 +12,7 @@ typedef struct {
     AnimTrackSet tracks;
 } AnimOwner;
 
-extern fx32 func_0202f4b8(AnimTrackSet *tracks, u16 index);
+extern fx32 func_0202f4b8(AnimTrackSet *tracks, int index);
 extern u16 AdvanceAnimationTracks_0202ef24(AnimTrackSet *tracks, fx32 delta);
 
 s16 AdvanceOwnerAnimation_020ab41c(AnimOwner *owner, fx32 step)
@@ -24,7 +24,7 @@ s16 AdvanceOwnerAnimation_020ab41c(AnimOwner *owner, fx32 step)
 
     for (i = 0; i < 5; i++) {
         if (tracks->anims[i] != NULL && tracks->frames[i] >= 0) {
-            length = func_0202f4b8(tracks, i);
+            length = func_0202f4b8(tracks, (u16)i);
             break;
         }
     }

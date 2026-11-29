@@ -24,7 +24,7 @@ extern const s16 gSinFx12Table[];
 extern u32 GetGlobalScaleValue(void);
 extern fx32 FX_Mul(fx32 a, fx32 b);
 extern void FindNearestStageEntry(VecFx32 *position);
-extern void SyncStageEntryPosition(u16 layer, VecFx32 *out);
+extern void SyncStageEntryPosition(u32 layer, VecFx32 *out);
 extern fx32 FX_Div(fx32 numer, fx32 denom);
 
 void UpdateActorHoverHeight(HoverActor *actor, VecFx32 *position)
@@ -40,7 +40,7 @@ void UpdateActorHoverHeight(HoverActor *actor, VecFx32 *position)
         target = actor->targetPosition;
         maxStep = FX_Mul(actor->climbSpeed, FX_Mul(GetGlobalScaleValue(), actor->speedScale));
         FindNearestStageEntry(&actor->position);
-        SyncStageEntryPosition(actor->floorLayer, &layerOffset);
+        SyncStageEntryPosition((u16)actor->floorLayer, &layerOffset);
         if (actor->bobbing) {
             actor->bobPhase += 0x100;
             bobOffset = FX_Mul(gSinFx12Table[actor->bobPhase >> 4], 0x333);

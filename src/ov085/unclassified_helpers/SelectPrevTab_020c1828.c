@@ -11,7 +11,7 @@ typedef struct TabMenu {
 
 extern s8 data_ov085_020c22c4[];
 extern void PlaySoundEffect_0204d924(int channel, int id);
-extern BOOL func_ov085_020c14c0(TabMenu *menu, int category);
+extern u16 func_ov085_020c14c0(TabMenu *menu, int category);
 extern void func_ov085_020c1164(TabMenu *menu, int tab);
 extern void func_ov085_020c1550(TabMenu *menu);
 

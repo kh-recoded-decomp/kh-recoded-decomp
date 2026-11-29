@@ -29,7 +29,7 @@ typedef struct {
 extern FieldCamera *data_ov001_020a04f4;
 
 extern VecFx32 *func_ov001_0206dc4c(int index);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern u16 FX_Atan2Idx_020062bc(fx32 y, fx32 x);
 extern s32 func_ov001_0208bfdc(s32 yaw, s32 target, int arg);
 extern BOOL func_ov001_020645c8(int bitId);
@@ -55,7 +55,7 @@ void FrameCameraOnActor_0208c13c(int actorId) {
 
     camera = data_ov001_020a04f4;
     target = func_ov001_0206dc4c(0);
-    actorPos = func_02036240(actorId)->position;
+    actorPos = func_02036240((u16)actorId)->position;
     deltaX = target->x - actorPos.x;
     deltaZ = target->z - actorPos.z;
     camera->yaw &= 0xffff;

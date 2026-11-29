@@ -146,7 +146,7 @@ extern SceneState *gOv031SceneWorkStorage;
 
 extern void FreeSceneRecords(void);
 extern void ResetCameraDefault(void);
-extern int GetCtxModeByte(void);
+extern s8 GetCtxModeByte(void);
 extern u8 *GetSessionResourceArchive(void);
 extern int findSharedResourceByName(void *table, const char *name);
 extern void *LoadFileAllocFromHeapTail(u32 fileId, u32 flags);

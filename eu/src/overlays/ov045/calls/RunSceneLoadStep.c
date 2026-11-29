@@ -99,7 +99,7 @@ extern void *RequestFileLoadFromHeapHead(u32 fileId, u32 param2);
 extern RecordPool *GetSceneTagTracker(void);
 extern void LoadBg3Graphics(void *archive, int characterIndex, int paletteIndex, BOOL loadPalette,
                                      void *characterFile, u32 characterOffset);
-extern Record *FindActiveRecordById(void *pool, u16 recordId);
+extern Record *FindActiveRecordById(void *pool, u32 recordId);
 extern void InitBackgroundContainer(void *pool, PoolConfig *config);
 extern void LoadTagTrackerResourceFile(void *pool, u32 fileId);
 extern void *GetFieldFont3(void);
@@ -255,10 +255,10 @@ SceneStep RunSceneLoadStep(u32 plttSize)
 
                 LoadBg3Graphics(work->file0, -(isMode2 != FALSE), 1, isMode2, work->file1, 0);
                 for (i = 0; i < 10; i++) {
-                    work->records.labels.first[i] = FindActiveRecordById(work->tracker, 500 + i);
-                    work->records.labels.second[i] = FindActiveRecordById(work->tracker, 510 + i);
-                    work->records.labels.third[i] = FindActiveRecordById(work->tracker, 520 + i);
-                    work->records.labels.fourth[i] = FindActiveRecordById(work->tracker, 530 + i);
+                    work->records.labels.first[i] = FindActiveRecordById(work->tracker, (u16)(500 + i));
+                    work->records.labels.second[i] = FindActiveRecordById(work->tracker, (u16)(510 + i));
+                    work->records.labels.third[i] = FindActiveRecordById(work->tracker, (u16)(520 + i));
+                    work->records.labels.fourth[i] = FindActiveRecordById(work->tracker, (u16)(530 + i));
                 }
                 work->done = TRUE;
                 return RunIntroSequenceStep;
@@ -285,7 +285,7 @@ SceneStep RunSceneLoadStep(u32 plttSize)
         LoadBg3Graphics(work->file0, -1, 0, TRUE, work->file1, 0);
         InitBackgroundContainer(work->records.pool, &config);
         LoadTagTrackerResourceFile(work->records.pool, FILE_ID(work->header0, 1));
-        work->iconValue = FindActiveRecordById(work->records.pool, 0x173)->value;
+        work->iconValue = FindActiveRecordById(work->records.pool, (u16)0x173)->value;
         work->step = 3;
         break;
     }
@@ -295,7 +295,7 @@ SceneStep RunSceneLoadStep(u32 plttSize)
 
         InitTextLayerAt(work->textLayer, 2, NULL, GetFieldFont3(), &frame);
         for (i = 0; i < 12; i++) {
-            work->icons[i] = FindActiveRecordById(work->records.pool, 300 + i);
+            work->icons[i] = FindActiveRecordById(work->records.pool, (u16)(300 + i));
         }
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0xf00;
         REG_DISPCNT &= ~0xe000;

@@ -10,7 +10,7 @@ typedef struct SlotGroups {
     u8 flags_b2 : 6;
 } SlotGroups;
 
-extern void func_0204f178(void *manager, int recordIndex, u8 alpha);
+extern void func_0204f178(void *manager, int recordIndex, int alpha);
 extern void Slot_SetMode2Bit_0204f480(void *manager, int recordIndex, int mode);
 
 void ApplyGroupSlotsAlpha_02068310(void *manager, SlotGroups *groups, int group, BOOL dimmed)
@@ -21,14 +21,14 @@ void ApplyGroupSlotsAlpha_02068310(void *manager, SlotGroups *groups, int group,
         int alpha = groups->alpha - groups->alphaOffsets[group][i];
         int slot = groups->recordSlots[group][i];
         if (!dimmed) {
-            func_0204f178(manager, slot, alpha);
+            func_0204f178(manager, slot, (u8)alpha);
             Slot_SetMode2Bit_0204f480(manager, slot, groups->mode);
         } else {
             alpha -= 100;
             if (alpha < 0) {
                 alpha = 0;
             }
-            func_0204f178(manager, slot, alpha);
+            func_0204f178(manager, slot, (u8)alpha);
             Slot_SetMode2Bit_0204f480(manager, slot, 0);
         }
     }

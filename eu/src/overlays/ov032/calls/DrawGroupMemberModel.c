@@ -68,7 +68,7 @@ extern void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void ScaleVecFx32InPlace(VecFx32 *vec, fx32 scale);
 extern void SceneNode_Draw(SceneNode *node);
-extern int FX_Atan2Idx(fx32 y, fx32 x);
+extern u16 FX_Atan2Idx(fx32 y, fx32 x);
 extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *target);
 extern void MI_Copy36B(const MtxFx33 *src, MtxFx43 *dst);
 extern void NNS_G3dGlbSetBaseScale(const VecFx32 *scale);

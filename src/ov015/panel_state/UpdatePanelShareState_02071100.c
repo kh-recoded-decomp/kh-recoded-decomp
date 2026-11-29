@@ -49,7 +49,7 @@ extern void func_ov015_0206f688(int slot, WidgetPoint *position);
 extern u16 *func_ov002_02062000(void);
 extern BOOL IsGlobalBit0Set_020632ac(void);
 extern BOOL IsButtonBPressed_020632c8(void);
-extern void UpdateWidgetRootOnly_020b8ca8(void *manager, u16 entry);
+extern void UpdateWidgetRootOnly_020b8ca8(void *manager, int entry);
 extern u16 GetMenuTouchHeld_02066b2c(int arg);
 extern void func_ov015_020716f8(void);
 extern int TestContextFlagBit_0206f460(int slot);
@@ -98,9 +98,9 @@ void UpdatePanelShareState_02071100(void)
         data_ov015_0207e960->slotsDirty = 0;
     }
     if (data_ov015_0207e960->state == 10) {
-        UpdateWidgetRootOnly_020b8ca8(data_ov015_0207e960->manager, *func_ov002_02062000());
+        UpdateWidgetRootOnly_020b8ca8(data_ov015_0207e960->manager, (u16)(*func_ov002_02062000()));
     } else if (!IsGlobalBit0Set_020632ac() && !IsButtonBPressed_020632c8() && data_ov015_0207e960->state < 100) {
-        UpdateWidgetRootOnly_020b8ca8(data_ov015_0207e960->manager, 0);
+        UpdateWidgetRootOnly_020b8ca8(data_ov015_0207e960->manager, (u16)0);
     }
     switch (data_ov015_0207e960->state) {
     case 0:

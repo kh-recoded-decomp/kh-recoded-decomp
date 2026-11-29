@@ -119,7 +119,11 @@ extern int GetPlayerEntryCount_02050050(int player, u32 id);
 extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
 extern void ExtendIfGreater_020cc1ec(Actor *actor, fx32 value);
 extern void ApplyTimeScaledSpeed_020c7d28(Actor *actor, fx32 speed);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);

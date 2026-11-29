@@ -82,7 +82,7 @@ extern void func_020cf048(void *effect);
 extern u32 func_ov001_0207b3cc(void);
 extern int CountAssignedFieldSlots_0207169c(void);
 extern void *func_ov001_020736b4(int layer);
-extern void FillBackgroundLayerRect_02001a60(TextWindow *window, void *dst, int x, u16 y, u8 palette);
+extern void FillBackgroundLayerRect_02001a60(TextWindow *window, void *dst, int x, int y, u8 palette);
 extern void Text_UploadTileBuffer_02001520(TextWindow *window);
 
 int UpdateFieldHud_02070e98(void)
@@ -169,7 +169,7 @@ int UpdateFieldHud_02070e98(void)
         lineCount = slotCount + 1;
         line = 0;
         if (lineCount > 0) do {
-            FillBackgroundLayerRect_02001a60(&manager->u.slotWindows[line], charBase, 0x12, 0x16 - slotCount * 2 + line * 2, 0xf);
+            FillBackgroundLayerRect_02001a60(&manager->u.slotWindows[line], charBase, 0x12, (u16)(0x16 - slotCount * 2 + line * 2), 0xf);
             Text_UploadTileBuffer_02001520(&manager->u.slotWindows[line]);
             if (manager->slotRecords[line] != NULL) {
                 func_ov027_020b81e0(manager->records, manager->slotRecords[line], 0x16 - slotCount * 2 + line * 2);

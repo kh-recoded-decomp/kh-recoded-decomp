@@ -29,7 +29,7 @@ typedef struct {
 typedef struct SlotTable SlotTable;
 
 extern void *GetStageActor_0209c040(int index);
-extern SlotTable *GetStageMotionRecord_0209c18c(u16 id);
+extern SlotTable *GetStageMotionRecord_0209c18c(u32 id);
 extern StageLink *FindStageLink_02099584(u32 id);
 extern void SlotTable_Init_020a120c(SlotTable *table, int which, u32 *data);
 
@@ -77,7 +77,7 @@ void BindLinkSlotTable_020a132c(SlotBinder *binder, u32 which)
     u32 *slotData;
 
     GetStageActor_0209c040(binder->actorIndex);
-    table = GetStageMotionRecord_0209c18c(binder->recordId);
+    table = GetStageMotionRecord_0209c18c((u16)binder->recordId);
     link = FindStageLink_02099584(binder->linkId);
     if (link == NULL) {
         return;

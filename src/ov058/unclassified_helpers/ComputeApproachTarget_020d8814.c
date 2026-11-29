@@ -10,7 +10,7 @@ extern const VecFx32 data_ov058_020d899c;
 extern CameraTrackState data_ov058_020d8a24;
 extern VecFx32 data_ov058_020d8a2c;
 
-extern int func_ov058_020d88e4(int mode);
+extern u16 func_ov058_020d88e4(int mode);
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern VecFx32 *func_ov001_0206dc4c(int index);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);

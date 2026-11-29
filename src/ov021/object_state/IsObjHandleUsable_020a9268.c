@@ -45,7 +45,7 @@ typedef struct {
     s32 state;
 } ObjHandle;
 
-extern LinkedEntry *func_ov001_02087224(u8 groupId, u8 slotId);
+extern LinkedEntry *func_ov001_02087224(u32 groupId, u32 slotId);
 extern int Object_GetKindValue_0208744c(LinkedEntry *entry);
 
 #pragma opt_propagation off
@@ -73,7 +73,7 @@ BOOL IsObjHandleUsable_020a9268(ObjHandle *handle, int unused, UseFlags *flags)
                 result = FALSE;
             }
         } else if (slot->kind == 4) {
-            entry = func_ov001_02087224(slot->groupId, slot->slotId);
+            entry = func_ov001_02087224((u8)slot->groupId, (u8)slot->slotId);
             switch (entry->def->category) {
             case 1:
             case 7:

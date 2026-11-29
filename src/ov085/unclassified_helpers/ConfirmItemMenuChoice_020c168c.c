@@ -49,7 +49,7 @@ extern void func_ov085_020c0b90(ItemMenu *menu, u8 state);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern u16 GetSecondaryRecordCount_020291c0(void);
 extern u16 GetByteCounterOrDefault_020291cc(int index);
-extern u32 func_020291b4(void);
+extern u16 func_020291b4(void);
 extern u8 *data_0205fe0c;
 
 static inline BOOL IsSlotMaxed(ItemSlot *slot)

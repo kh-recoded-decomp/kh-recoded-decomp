@@ -139,7 +139,7 @@ extern void RunResetCallbackAndIdle_02004cf0(void);
 extern int ShutdownWireless_02010ee0(void);
 extern void Ov105_ClearSharedRequestBit_02011378(void);
 extern void SNDi_LockMutex_02011404(void);
-extern void MI_CpuFill8_01ff8830(void *dst, u8 data, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dst, u32 data, u32 size);
 extern void MI_CpuCopy8_01ff89a8(const void *src, void *dst, u32 size);
 extern void MIi_CpuCopy16_01ff869c(const void *src, void *dst, u32 size);
 extern void MIi_CpuClear16_01ff8684(u16 data, void *dst, u32 size);
@@ -262,7 +262,7 @@ void WmReceiveFifo_020110d8(int tag, u32 fifoBufAddress, BOOL err)
                 }
                 w9b->myAid = myAid;
 
-                MI_CpuFill8_01ff8830(&data_0205985c, 0, sizeof(WMPortRecvCallback));
+                MI_CpuFill8_01ff8830(&data_0205985c, (u8)0, sizeof(WMPortRecvCallback));
                 data_0205985c.apiid = WM_APIID_PORT_RECV;
                 data_0205985c.errcode = WM_ERRCODE_SUCCESS;
                 data_0205985c.state = state;

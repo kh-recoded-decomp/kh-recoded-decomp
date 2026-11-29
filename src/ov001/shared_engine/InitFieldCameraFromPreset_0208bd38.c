@@ -45,7 +45,11 @@ extern char data_ov001_0209f318[];
 extern BOOL func_ov001_02088960(void);
 extern void func_ov021_020af634(CameraPreset *preset);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
+#if defined(__MWERKS__)
 extern int Math_AsinIdx_0202aaa8(fx32 value);
+#else
+extern u16 Math_AsinIdx_0202aaa8(fx32 value);
+#endif
 extern void ResetFieldCamera_0208ae68(void);
 extern void *Msg_OpenContainerAndReadHeader_0202cc6c(const char *name, u32 mode, BOOL allocFromEnd);
 extern u32 func_0202a5ac(void *loader, void *callback);

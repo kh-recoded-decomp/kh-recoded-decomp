@@ -96,7 +96,7 @@ extern VecFx32 *GetWaitTargetPosition(WaitTarget *target);
 extern BOOL HasReachedMoveTarget(Enemy *enemy, VecFx32 *point);
 extern BOOL IsEnemyTargetOutsideRaisedBand(Enemy *enemy, VecFx32 *point);
 extern BOOL IsObjHandleOverLimit(ObjHandle *handle);
-extern BOOL GetStageEventTargetInfo(u16 eventId, StageEventTargetInfo *info);
+extern BOOL GetStageEventTargetInfo(u32 eventId, StageEventTargetInfo *info);
 
 #define CLAMP(x, lo, hi) ((x) > (hi) ? (hi) : ((x) < (lo) ? (lo) : (x)))
 
@@ -269,7 +269,7 @@ u16 UpdateEnemyCombatAi(Enemy *enemy, EnemyCommand *command)
                     BOOL near = FALSE;
 
                     ai->flags &= ~0x1000;
-                    if (GetStageEventTargetInfo(wait->eventId, &info) && info.count > 0 &&
+                    if (GetStageEventTargetInfo((u16)wait->eventId, &info) && info.count > 0 &&
                         VEC_Distance(playerPos, &info.position) < 0xf000) {
                         near = TRUE;
                     }

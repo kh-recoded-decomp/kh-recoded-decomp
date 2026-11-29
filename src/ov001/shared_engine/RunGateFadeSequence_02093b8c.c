@@ -36,7 +36,7 @@ typedef struct {
 } StageManager;
 
 extern StageActor *GetStageActor_0209c040(int id);
-extern void *GetStageObjectHandle_0209c0c4(u16 id);
+extern void *GetStageObjectHandle_0209c0c4(u32 id);
 extern StageManager *func_ov001_0209c3c0(void);
 extern u32 PlayStageSoundAt_0209d080(s32 seqArcId, s32 soundId, VecFx32 *position, u32 flags);
 extern void func_ov001_02093330(GateRecord *record);
@@ -50,7 +50,7 @@ int RunGateFadeSequence_02093b8c(GateRecord *record)
     StageManager *manager;
     int mode;
 
-    GetStageObjectHandle_0209c0c4(record->objectId);
+    GetStageObjectHandle_0209c0c4((u16)record->objectId);
     manager = func_ov001_0209c3c0();
     if (record->armed && record->kind == 4) {
         switch (record->step) {

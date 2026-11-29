@@ -45,7 +45,7 @@ extern int GetModelAnimationDurationFx32(void *anim, int channel);
 extern FieldSystem *GetActorRegistry(void);
 extern void QuadTree_RemoveObject(int *root, void *node);
 extern void InvokeHandlerOnIndexedRecord(s32 group, s32 index, u32 value);
-extern u32 GetGroupSlotValue(s32 group, s32 index);
+extern u16 GetGroupSlotValue(s32 group, s32 index);
 extern void SetSlotEntryValue(s32 group, s32 index, u32 flags);
 extern void StopSeqArcOrDefault(int seqArcNo, int player, int fadeFrames);
 

@@ -37,7 +37,7 @@ extern CollisionEntry *FindWorldCollisionEntry_02036548(void *name);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern ChannelBuffer *ActorChannel_SelectBuffer_0208bd04(void);
 extern void ActorChannel_SetStateFields_0208b870(u32 state, u32 value);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void func_ov001_0208babc(int actorId, int mode, fx32 speed, int roll, VecFx32 *position, VecFx32 *rotation);
 
 int ScriptCmd_StartChannelTransform_0208d274(ScriptContext *context, ScriptOperand *args)
@@ -76,7 +76,7 @@ int ScriptCmd_StartChannelTransform_0208d274(ScriptContext *context, ScriptOpera
     }
 
     if (ActorChannel_SelectBuffer_0208bd04()->state == 8) {
-        rotation.x = func_02036240(actorId)->heading;
+        rotation.x = func_02036240((u16)actorId)->heading;
         ActorChannel_SetStateFields_0208b870(3, 0);
     } else {
         operand = ScriptVm_ResolveOperand_02025d08(context, &args[6]);

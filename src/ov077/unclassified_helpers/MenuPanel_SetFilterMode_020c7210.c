@@ -16,7 +16,7 @@ typedef struct MenuPanel {
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern u16 MenuPanel_ApplyCategoryFilter_020c6c48(MenuPanel *panel, int mode);
 extern void *func_ov027_020b90a4(void *container, int elementId);
-extern void func_ov027_020b96a0(void *container, void *element, u16 mode);
+extern void func_ov027_020b96a0(void *container, void *element, int mode);
 extern void func_ov077_020c6dcc(MenuPanel *panel);
 
 BOOL MenuPanel_SetFilterMode_020c7210(MenuPanel *panel, int mode)
@@ -34,7 +34,7 @@ BOOL MenuPanel_SetFilterMode_020c7210(MenuPanel *panel, int mode)
         panel->topIndex = panel->firstIndex;
         panel->cursorIndex = 0;
         panel->lastCursorIndex = panel->cursorIndex;
-        func_ov027_020b96a0(panel->container, func_ov027_020b90a4(panel->container, 0x1b), mode);
+        func_ov027_020b96a0(panel->container, func_ov027_020b90a4(panel->container, 0x1b), (u16)mode);
         func_ov077_020c6dcc(panel);
     } else {
         PlaySoundEffect_0204d924(1, 4);

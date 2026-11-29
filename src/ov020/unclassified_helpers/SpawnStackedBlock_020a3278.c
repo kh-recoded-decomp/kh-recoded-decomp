@@ -35,7 +35,7 @@ typedef struct StackedBlock {
 
 extern StackedBlock *func_ov001_02086308(void *owner, int kind);
 extern void BuildCollisionShape_02080834(void *shape, const VecFx32 *position, int kind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, s32 angle, BOOL allocate, int mode);
-extern void AppendNodeToActiveList_02086fac(u8 listId, int kind, u8 tag);
+extern void AppendNodeToActiveList_02086fac(u32 listId, int kind, u8 tag);
 extern void UpdateStackedBlock_020a2f98(void);
 
 u8 SpawnStackedBlock_020a3278(void *owner, int kind, u8 tag, int unused3, int unused4, const VecFx32 *position,
@@ -73,6 +73,6 @@ u8 SpawnStackedBlock_020a3278(void *owner, int kind, u8 tag, int unused3, int un
         entry->flags |= 0x200;
     }
     entry->tag = tag;
-    AppendNodeToActiveList_02086fac(parent->listId, kind, entry->tag);
+    AppendNodeToActiveList_02086fac((u8)parent->listId, kind, entry->tag);
     return entry->tag;
 }

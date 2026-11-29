@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern s32 func_ov001_02091aa8(s32 index);
+extern u8 func_ov001_02091aa8(s32 index);
 extern s32 func_ov001_02097974(s32 groupId);
 
 s32 func_ov001_02088064(s32 index)

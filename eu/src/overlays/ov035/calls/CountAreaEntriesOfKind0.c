@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern unsigned int gMovieContextState;
-extern unsigned int GetMovieEntryKind();
+extern u8 GetMovieEntryKind();
 
 int CountAreaEntriesOfKind0(void) {
   int state;

@@ -24,7 +24,7 @@ typedef struct ScriptContext {
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
 extern u32 ScriptCmd_ReturnValue_02025960(ScriptContext *context, int value);
-extern void SetRecordSlotFlagBit3_02036120(u16 index, int flag);
+extern void SetRecordSlotFlagBit3_02036120(int index, int flag);
 extern void ActorObject_SetFlagBit3IfBit14Set_0208a48c(Actor *actor, int enable);
 
 int ScriptCmd_ShowActor_0208c9ec(ScriptContext *context, ScriptOperand *operands)
@@ -33,7 +33,7 @@ int ScriptCmd_ShowActor_0208c9ec(ScriptContext *context, ScriptOperand *operands
     Actor *actor;
 
     actorId = ScriptCmd_ReturnValue_02025960(context, ScriptVm_ReadOperandInt_02025de4(context, operands));
-    SetRecordSlotFlagBit3_02036120(actorId, 1);
+    SetRecordSlotFlagBit3_02036120((u16)actorId, 1);
     actor = context->scene->actorObjects[actorId];
     if (actor != NULL && (actor->unk_D18 != 0 || (actor->flags & 0x4000) != 0)) {
         ActorObject_SetFlagBit3IfBit14Set_0208a48c(actor, 1);

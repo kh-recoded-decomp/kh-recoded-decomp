@@ -57,7 +57,7 @@ extern BOOL SweepIntervalOnAxis(fx32 extent, fx32 distance, const VecFx32 *axis,
                                 SweepResult *result, s64 *outTime);
 extern BOOL ResolveSweepContact(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
 extern void ScaleVecFx32InPlace(VecFx32 *vec, fx32 scale);
-extern fx32 BlendVectorsBySqrtComplement(VecFx32 *a, const VecFx32 *b, fx32 t, s8 factor, VecFx32 *out);
+extern fx32 BlendVectorsBySqrtComplement(VecFx32 *a, const VecFx32 *b, fx32 t, s32 factor, VecFx32 *out);
 extern fx32 ComputeOneMinusSquareFraction(fx32 t);
 extern fx32 NormalizeOrVerticalAxis(const VecFx32 *src, VecFx32 *dst, BOOL vertical);
 extern VecFx32 GetNormalizedCross(const VecFx32 *vec, const VecFx32 *axis, BOOL verticalOnly);
@@ -273,7 +273,7 @@ BOOL SweepSphereAgainstObb(CollShape *sphereShape, CollShape *boxShape, void *co
                                              Sign(along) * (distance < Sphere_GetRadius(sphere)
                                                                 ? FX_Div(distance, Sphere_GetRadius(sphere))
                                                                 : 0x1000),
-                                             -1, &axis);
+                                             (s8)-1, &axis);
                 VEC_Normalize(&axis, &axis);
                 extent = GetObbProjectedRadius(box, &axis);
                 extent += Sphere_GetRadius(sphere);

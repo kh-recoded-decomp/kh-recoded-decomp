@@ -25,7 +25,7 @@ typedef struct {
     s16 actorId;
 } StageEventRecord;
 
-extern int GetStageRowIndex_0209c228(WanderEntry *entry);
+extern u16 GetStageRowIndex_0209c228(WanderEntry *entry);
 extern void ApplyActorScaleFactors_02091818(WanderActor *actor);
 extern int FindNearestCommandEntry_02096a04(WanderEntry *target, int mode);
 extern u32 random_next_scaled_0202aa04(u32 range);

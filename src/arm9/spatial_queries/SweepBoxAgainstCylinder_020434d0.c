@@ -52,7 +52,7 @@ extern void VEC_Normalize_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
 extern void InitSweepResult_0203ac24(SweepResult *result);
 extern fx32 ProjectBoxExtent_0203d4d0(const CollisionBox *box, const VecFx32 *axis);
-extern fx32 ProjectBoxExtentSkipAxis_0203d568(const CollisionBox *box, const VecFx32 *axis, u8 axisIndex);
+extern fx32 ProjectBoxExtentSkipAxis_0203d568(const CollisionBox *box, const VecFx32 *axis, int axisIndex);
 extern fx32 ComputeDirectionalExtent_0203d718(const CollisionCylinder *cylinder, const VecFx32 *dirA, s32 majorExtent, const VecFx32 *dirB);
 extern void ComputeWeightedBasisSum_0203ed10(const CollisionBox *box, fx32 weightX, fx32 weightY, fx32 weightZ, VecFx32 *out);
 extern void func_0203ed8c(const CollisionBox *box, s32 axisA, s32 axisB, s32 edge, VecFx32 *out);
@@ -461,7 +461,7 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
                 fx32 radius;
                 VEC_Normalize_01ff9f88(&normal, &normal);
                 radius = cylinder->radius;
-                if (!SweepIntervalOnAxis_0204774c(radius + ProjectBoxExtentSkipAxis_0203d568(box, &normal, j), VEC_DotProduct_01ff9e6c(&normal, &diff), &normal, 0, velocity, &result, NULL)) {
+                if (!SweepIntervalOnAxis_0204774c(radius + ProjectBoxExtentSkipAxis_0203d568(box, &normal, (u8)j), VEC_DotProduct_01ff9e6c(&normal, &diff), &normal, 0, velocity, &result, NULL)) {
                     return FALSE;
                 }
             }

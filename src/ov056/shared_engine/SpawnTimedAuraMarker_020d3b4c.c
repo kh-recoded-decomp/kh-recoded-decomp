@@ -41,7 +41,7 @@ typedef struct {
     s8 handle;
 } AuraMarker;
 
-extern s32 GetLinkedAngleOffset_020ceb7c(AuraActor *actor);
+extern u16 GetLinkedAngleOffset_020ceb7c(AuraActor *actor);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
 extern s8 func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 

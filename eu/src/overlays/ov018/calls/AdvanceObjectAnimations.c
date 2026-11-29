@@ -11,7 +11,7 @@ typedef struct {
 } Obj;
 
 extern u8 *ActorRegistry_GetEntityByIndex(u32 id);
-extern BOOL AdvanceAnimationTracks(void *tracks, int step);
+extern u16 AdvanceAnimationTracks(void *tracks, int step);
 extern void ActorSlot_UnlinkByIndex(int index);
 
 int AdvanceObjectAnimations(Obj *obj)

@@ -37,8 +37,19 @@ extern void func_01ffb12c(ModelInstance *instance);
 extern void func_ov059_020c9048(Actor *actor, void *attachState);
 extern void func_ov021_020a9af0(ActorEffect *effect);
 extern void func_ov021_020aafd4(void *object);
+#if defined(__MWERKS__)
 extern s16 func_ov059_020cd0e4(Actor *actor);
+#else
+extern u16 func_ov059_020cd0e4(Actor *actor);
+#endif
+#if defined(__MWERKS__)
 extern void func_ov021_020a8b44(u8 playerIndex);
+#define func_ov021_020a8b44Narrow func_ov021_020a8b44
+#else
+extern void func_ov021_020a8b44(int playerIndex);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov021_020a8b44Narrow(a0) func_ov021_020a8b44((u8)(a0))
+#endif
 extern void func_ov059_020c7ee4(Actor *actor);
 
 void Actor_Draw_020cbde0(Actor *actor)
@@ -60,7 +71,7 @@ void Actor_Draw_020cbde0(Actor *actor)
     if (actor->setHeading != NULL) {
         actor->setHeading(actor, 0);
     }
-    func_ov021_020a8b44(actor->playerIndex);
+    func_ov021_020a8b44Narrow(actor->playerIndex);
     if (actor->setHeading != NULL) {
         actor->setHeading(actor, heading);
     }

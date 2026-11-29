@@ -31,7 +31,7 @@ extern void *GetSceneTagTracker_020711b0(void);
 extern void *NNSi_FndGetCurrentRootHeap_0202a764(void);
 extern void func_01ff8830(void *dst, int value, u32 size);
 extern void func_ov001_020743c0(int arg);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void func_ov001_02074d14();
 
 void *CreateTimedSceneState_02074c08(int arg)
@@ -61,7 +61,7 @@ void *CreateTimedSceneState_02074c08(int arg)
     }
     state->unk_44 = 0;
     for (i = 0; i < 5; i++) {
-        state->records[i] = FindActiveRecordById_020b8184(pool, list.ids[i]);
+        state->records[i] = FindActiveRecordById_020b8184(pool, (u16)list.ids[i]);
     }
     return func_ov001_02074d14;
 }

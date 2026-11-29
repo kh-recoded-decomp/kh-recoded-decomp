@@ -78,7 +78,7 @@ typedef struct ListView {
     u8 pad_138[0x140 - 0x138];
 } ListView;
 
-extern void func_01ff8830(void *dst, u8 value, u32 size);
+extern void func_01ff8830(void *dst, u32 value, u32 size);
 extern void *NNSi_FndAllocFromDefaultHeapEx_0202a19c(u32 size, int align);
 extern void MIi_CpuClear16_01ff8684(u16 value, void *dest, u32 size);
 extern SelectionState *func_020505a8(void);
@@ -99,7 +99,7 @@ void InitListView_020c3ae0(ListView *list, ListInitParams *params)
     int scroll;
     ListEntry *entry;
 
-    func_01ff8830(list, 0, sizeof(ListView));
+    func_01ff8830(list, (u8)0, sizeof(ListView));
     data = params->data;
     list->data = data;
     list->unk_08 = params->unk_0c;
@@ -113,8 +113,8 @@ void InitListView_020c3ae0(ListView *list, ListInitParams *params)
     list->cancelled = FALSE;
     list->entryUsage = NNSi_FndAllocFromDefaultHeapEx_0202a19c(data->table->count, -4);
     list->recordStates = NNSi_FndAllocFromDefaultHeapEx_0202a19c(list->data->links->count, -4);
-    func_01ff8830(list->entryUsage, 0, list->data->table->count);
-    func_01ff8830(list->recordStates, 0, list->data->links->count);
+    func_01ff8830(list->entryUsage, (u8)0, list->data->table->count);
+    func_01ff8830(list->recordStates, (u8)0, list->data->links->count);
     MIi_CpuClear16_01ff8684(0x2d6b, list->palette, sizeof(list->palette));
     selection = func_020505a8();
     if (params->data->id != selection->value) {

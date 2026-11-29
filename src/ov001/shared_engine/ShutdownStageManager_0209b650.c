@@ -80,7 +80,7 @@ extern void func_ov001_02099a84(void);
 extern void ReleaseSlotActor_02098360(StageSlot *slot);
 extern void func_ov001_02093e54(StageEvent *event);
 extern void ReleaseActorResources_02090240(StageActor *actor);
-extern StageObjectRecord *GetStageObjectRecord_0209c0a0(u16 id);
+extern StageObjectRecord *GetStageObjectRecord_0209c0a0(u32 id);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *block);
 extern void ReleaseResourceAndDetach_0202eee8(void *resource);
 extern void ZeroHalfThenFree_0202cd78(void *model);
@@ -133,7 +133,7 @@ void ShutdownStageManager_0209b650(void)
         }
     }
     for (i = 0; i < 64; i++) {
-        record = GetStageObjectRecord_0209c0a0(i + 1);
+        record = GetStageObjectRecord_0209c0a0((u16)(i + 1));
         if (record != NULL) {
             if (record->buffer != NULL) {
                 NNSi_FndFreeFromDefaultHeap_0202a1c4(record->buffer);

@@ -96,7 +96,7 @@ typedef struct CollHitRecord {
 
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
-extern void MI_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 extern VecFx32 data_02053438;
 extern CollHitRecord g_collHitRecord_027e0134;
 
@@ -149,6 +149,6 @@ void InitMoverFromParams_02033428(Mover *mover, const MoverParams *params)
     }
     func_01ffaff4(&mover->direction, &unit);
     mover->unitDirection = unit;
-    MI_CpuFill8_01ff8830(mover->planeContact, 0xff, sizeof(mover->planeContact));
-    MI_CpuFill8_01ff8830(mover->contactPlane, 0xff, params->contacts->count);
+    MI_CpuFill8_01ff8830(mover->planeContact, (u8)0xff, sizeof(mover->planeContact));
+    MI_CpuFill8_01ff8830(mover->contactPlane, (u8)0xff, params->contacts->count);
 }

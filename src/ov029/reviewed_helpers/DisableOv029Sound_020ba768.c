@@ -3,7 +3,7 @@
 extern u32 g_ov029SoundCtx_020baba0;
 extern void func_ov001_0206de40();
 extern u32 func_ov001_0206dc4c();
-extern u32 func_ov001_0206dc80();
+extern u16 func_ov001_0206dc80();
 extern void func_ov001_02063524();
 extern u32 func_ov001_0206dc38();
 extern void func_ov001_020685d4();

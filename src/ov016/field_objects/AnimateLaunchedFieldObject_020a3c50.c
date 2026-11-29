@@ -25,7 +25,7 @@ typedef struct {
 
 extern const VecFx32 data_ov016_020a6df8;
 extern FieldActor *func_02036240(u32 actorId);
-extern void InitializeFieldEffect_020a3be4(FieldObject *obj, u8 effectId);
+extern void InitializeFieldEffect_020a3be4(FieldObject *obj, unsigned int effectId);
 
 void AnimateLaunchedFieldObject_020a3c50(FieldObject *obj)
 {
@@ -38,7 +38,7 @@ void AnimateLaunchedFieldObject_020a3c50(FieldObject *obj)
     if (obj->timer > 0) {
         obj->timer -= 0x89;
         if (obj->timer < 0) {
-            InitializeFieldEffect_020a3be4(obj, obj->effectId);
+            InitializeFieldEffect_020a3be4(obj, (u8)obj->effectId);
         }
     }
     if (obj->flags & 0x40000) {

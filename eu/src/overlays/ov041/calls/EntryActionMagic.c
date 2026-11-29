@@ -35,7 +35,7 @@ extern StageEntryAction *GetEntryAction(StageEntry *entry);
 extern int GetEntryAnimationFrame(StageEntry *entry);
 extern void PlayEntryActionSound(StageEntry *entry, fx32 frame);
 extern void HandleTimedPressWindow(StageEntry *entry, int animation, fx32 hitFrame);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void ChooseEntryMainTarget(StageEntry *entry);
 extern void FinishEntryAction(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
@@ -105,7 +105,7 @@ void EntryActionMagic(u8 entryIndex)
     case 0:
         gStageEntryRenderCapturePrefix.castsDone = 0;
         gStageEntryRenderCapturePrefix.castCount =
-            NextSharedRandom16Scaled((action->maxRepeats + 1 - action->minRepeats) * 1000) / 1000 + action->minRepeats;
+            NextSharedRandom16Scaled((u16)((action->maxRepeats + 1 - action->minRepeats) * 1000)) / 1000 + action->minRepeats;
         entry->stateStep++;
     case 1:
         ChooseEntryMainTarget(entry);

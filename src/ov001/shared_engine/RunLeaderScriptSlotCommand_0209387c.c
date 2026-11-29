@@ -22,13 +22,13 @@ typedef struct GroupMember {
     u16 unk_28A_10 : 6;
 } GroupMember;
 
-extern GroupMember *func_ov001_0209c040(s16 groupId);
+extern GroupMember *func_ov001_0209c040(int groupId);
 extern void *GetStageObjectHandle_0209c0c4(u32 id);
 extern int func_ov021_020b4bdc(ScriptRunner *runner, int slot);
 
 int RunLeaderScriptSlotCommand_0209387c(ScriptCommand *command)
 {
-    GroupMember *leader = func_ov001_0209c040(command->groupId);
+    GroupMember *leader = func_ov001_0209c040((s16)command->groupId);
 
     GetStageObjectHandle_0209c0c4(command->targetId);
     leader->scriptRunning = 1;

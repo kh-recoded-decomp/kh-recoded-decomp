@@ -34,7 +34,7 @@ extern int ScriptCmd_ReturnValue_02025960(ScriptContext *context, int value);
 extern void Script_ResolveMotionNameAndId_0208cc38(ScriptContext *context, ScriptOperand *operands, int actorId,
                                                    int *outMotionId, char *outMotionName);
 extern void func_ov001_0208a54c(Actor *actor, char *motionName, int motionId, int layer, int frameCount);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void BlendToAnimationTrack_0202f374(void *state, u16 trackIndex, void *table, s16 blendIndex, int frameCount);
 
 int ScriptCmd_PlayActorMotionOrBlend_0208ccbc(ScriptContext *context, ScriptOperand *operands)
@@ -58,7 +58,7 @@ int ScriptCmd_PlayActorMotionOrBlend_0208ccbc(ScriptContext *context, ScriptOper
         Script_ResolveMotionNameAndId_0208cc38(context, operands, actorId, &motionId, motionName);
         func_ov001_0208a54c(context->scene->actorObjects[actorId], motionName, motionId, layer, frameCount);
     } else {
-        node = func_02036240(actorId);
+        node = func_02036240((u16)actorId);
         motionId = ScriptVm_ReadOperandInt_02025de4(context, operands + 3);
         BlendToAnimationTrack_0202f374(node->fadeState, layer, node->blendTable, motionId, frameCount);
     }

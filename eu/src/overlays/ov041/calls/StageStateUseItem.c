@@ -14,7 +14,7 @@ extern void SetStageEntryState(u8 entryIndex, int state);
 extern void ShowHudCaption(int commandId);
 extern void UpdateSelectionCount(int slot);
 extern int GetConsumableSlotUses(int slot);
-extern void SetFieldEntryEnabled(int slot, u16 uses);
+extern void SetFieldEntryEnabled(int slot, s32 uses);
 extern void TickFieldMenuEntry(int arg, int slot);
 extern BOOL HasEntryWithClearState(BOOL wantClear);
 extern BOOL IsPrimaryEntryOutOfReach(void);
@@ -106,7 +106,7 @@ void StageStateUseItem(void)
         case 0xb8:
             UpdateSelectionCount(work->itemActions[0].itemSlot);
             uses = GetConsumableSlotUses(work->itemActions[0].itemSlot);
-            SetFieldEntryEnabled(work->itemActions[0].itemSlot, uses);
+            SetFieldEntryEnabled(work->itemActions[0].itemSlot, (u16)uses);
             break;
         default:
             TickFieldMenuEntry(0, work->itemActions[0].itemSlot);

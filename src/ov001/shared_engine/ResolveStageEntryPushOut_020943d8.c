@@ -48,9 +48,30 @@ extern const VecFx32 data_02053438;
 
 extern PushContext *func_ov001_0209c3c0(void);
 extern PushActor *GetStageActor_0209c040(int id);
+#if defined(__MWERKS__)
 extern PushEntry *CacheStageEntryValue_02099248(u16 id);
+#define CacheStageEntryValue_02099248Narrow CacheStageEntryValue_02099248
+#else
+extern PushEntry *CacheStageEntryValue_02099248(u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define CacheStageEntryValue_02099248Narrow(a0) CacheStageEntryValue_02099248((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern fx32 GetStageEntryParam_02099218(u16 id);
+#define GetStageEntryParam_02099218Narrow GetStageEntryParam_02099218
+#else
+extern fx32 GetStageEntryParam_02099218(u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define GetStageEntryParam_02099218Narrow(a0) GetStageEntryParam_02099218((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern LinkedActor *GetStageLinkedActor_0209c168(u16 id);
+#define GetStageLinkedActor_0209c168Narrow GetStageLinkedActor_0209c168
+#else
+extern LinkedActor *GetStageLinkedActor_0209c168(u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define GetStageLinkedActor_0209c168Narrow(a0) GetStageLinkedActor_0209c168((u16)(a0))
+#endif
 extern BOOL ComputeActorPushOut_02094160(PushEvent *event, PushActor *actor, LinkedActor *other, VecFx32 *position,
                                          const VecFx32 *target, fx32 margin, VecFx32 *outSelf, VecFx32 *outOther);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
@@ -82,7 +103,7 @@ void ResolveStageEntryPushOut_020943d8(PushEvent *event)
         int id = i + 1;
         VecFx32 position;
 
-        entry = CacheStageEntryValue_02099248(id);
+        entry = CacheStageEntryValue_02099248Narrow(id);
         position = actor->basePosition;
 
         position.y += FX_MUL(actor->height, actor->scale);
@@ -96,13 +117,13 @@ void ResolveStageEntryPushOut_020943d8(PushEvent *event)
         if (!(actor->flags & 0x800)) {
             VecFx32 selfPush = zero;
             VecFx32 otherPush = zero;
-            fx32 margin = GetStageEntryParam_02099218(id);
+            fx32 margin = GetStageEntryParam_02099218Narrow(id);
 
             actor->pushed = ComputeActorPushOut_02094160(event, actor, NULL, &position, target, margin, &selfPush, &otherPush) != 0;
             VEC_Add_01ff9e0c(&selfPush, &actor->pushOffset, &actor->pushOffset);
             VEC_Add_01ff9e0c(&otherPush, &total, &total);
             if (actor->linkId != 0) {
-                LinkedActor *first = GetStageLinkedActor_0209c168(actor->linkId);
+                LinkedActor *first = GetStageLinkedActor_0209c168Narrow(actor->linkId);
 
                 linked = first;
 
@@ -118,7 +139,7 @@ void ResolveStageEntryPushOut_020943d8(PushEvent *event)
                         if (linked->nextId == 0) {
                             linked = NULL;
                         } else {
-                            linked = GetStageLinkedActor_0209c168(linked->nextId);
+                            linked = GetStageLinkedActor_0209c168Narrow(linked->nextId);
                         }
                     } while (linked != NULL);
                 }

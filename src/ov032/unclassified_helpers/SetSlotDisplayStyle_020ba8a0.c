@@ -21,8 +21,8 @@ extern Ov032Globals data_ov032_020c0060;
 extern u32 func_ov001_02063620(void);
 extern void PushVramState_020365a4(void);
 extern int func_ov001_02067ed4(void);
-extern u32 func_ov001_020680cc(u32 index, u32 value);
-extern u32 func_ov001_020680e4(u32 index, u32 value);
+extern u8 func_ov001_020680cc(u32 index, u32 value);
+extern u8 func_ov001_020680e4(u32 index, u32 value);
 
 s32 SetSlotDisplayStyle_020ba8a0(void) {
     SceneContext *context;

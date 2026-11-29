@@ -25,7 +25,7 @@ typedef struct {
 
 extern int FindNameIndexInTable_02025674(s32 *archive, const char *name);
 extern s32 *func_0202d3e0(s32 *archive, int recordIndex, int entryIndex);
-extern void MI_CpuFill8_01ff8830(void *dest, u8 value, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dest, u32 value, u32 size);
 
 void ScriptVm_PushFrame_0202633c(ScriptVm *vm, s32 *script, s32 size, const char *entryName)
 {
@@ -55,6 +55,6 @@ void ScriptVm_PushFrame_0202633c(ScriptVm *vm, s32 *script, s32 size, const char
     }
     frame->unk_18 = 0;
     frame->current = NULL;
-    MI_CpuFill8_01ff8830(frame->callbacks, 0, sizeof(frame->callbacks));
+    MI_CpuFill8_01ff8830(frame->callbacks, (u8)0, sizeof(frame->callbacks));
     vm->currentIndex++;
 }

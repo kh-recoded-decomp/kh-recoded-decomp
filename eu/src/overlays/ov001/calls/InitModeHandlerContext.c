@@ -7,7 +7,7 @@
 extern u32 RunActiveModeHandler(void);
 
 extern u32 GetRunningTaskWork(void);
-extern void MI_CpuFill8(void *dst, u8 val, u32 size);
+extern void MI_CpuFill8(void *dst, u32 val, u32 size);
 extern u32 MakePrimaryVramKey_02071248(u32 size);
 extern u32 Archive_LoadFile(u32 block, u32 align);
 extern void InitTween(void *obj);
@@ -21,7 +21,7 @@ u32 InitModeHandlerContext(void)
 
     context = GetRunningTaskWork();
     gMessageWindowWork = context;
-    MI_CpuFill8((void *)context, 0, 0xfc);
+    MI_CpuFill8((void *)context, (u8)0, 0xfc);
     *(u32 *)(context + 4) = 0;
     block = MakePrimaryVramKey_02071248(0x2d);
     block = Archive_LoadFile(block, 0xe);

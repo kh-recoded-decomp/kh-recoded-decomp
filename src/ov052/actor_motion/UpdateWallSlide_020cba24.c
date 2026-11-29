@@ -96,7 +96,7 @@ extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_ov052_020ceb60(Actor *actor, VecFx32 *position);
 extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void InitBoxShape_0203ad54(CollisionShape *shape, BoxStorage *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -226,7 +226,7 @@ void UpdateWallSlide_020cba24(Actor *actor)
     center.y = 0xa66;
     center.x = 0;
     center.z = 0;
-    RotateOffsetAroundY_020a9160(&center, &dash->position, angle, &center);
+    RotateOffsetAroundY_020a9160(&center, &dash->position, (u16)angle, &center);
     halfExtents.x = 0x5cd;
     halfExtents.y = 0xfbd;
     halfExtents.z = 0x333;

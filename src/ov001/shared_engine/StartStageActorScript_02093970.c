@@ -33,7 +33,7 @@ typedef struct StageTask {
 } StageTask;
 
 extern StageActor *GetStageActor_0209c040(int id);
-extern void *GetStageObjectHandle_0209c0c4(u16 index);
+extern void *GetStageObjectHandle_0209c0c4(u32 index);
 extern u32 func_ov001_0209c584(u32 mask);
 extern int func_ov021_020b4bdc(ScriptRunner *runner, int slot);
 extern void func_ov001_02093e54(StageTask *task);
@@ -43,7 +43,7 @@ BOOL StartStageActorScript_02093970(StageTask *task)
     StageActor *actor = GetStageActor_0209c040(task->actorId);
     BOOL runScript;
 
-    GetStageObjectHandle_0209c0c4(task->objectId);
+    GetStageObjectHandle_0209c0c4((u16)task->objectId);
     runScript = TRUE;
     if (!task->keepMotion) {
         actor->velocityX = 0;

@@ -24,8 +24,8 @@ typedef struct {
 extern OverlayState *g_activeState_020bc800;
 extern void func_ov001_0206890c(u32 handle);
 extern void func_ov001_020688d4(u32 handle, int enable, int arg2);
-extern void CallIfSessionActive_02087e98(u32 handle, u16 channel);
-extern void CallIfSessionActive_02087eb4(u32 handle, u16 group, int arg2);
+extern void CallIfSessionActive_02087e98(u32 handle, int channel);
+extern void CallIfSessionActive_02087eb4(u32 handle, int group, int arg2);
 
 void RestoreActiveRecordItems_020bbc84(void)
 {
@@ -36,7 +36,7 @@ void RestoreActiveRecordItems_020bbc84(void)
     for (; i < record->itemCount; i++) {
         func_ov001_0206890c(record->items[i].handle);
         func_ov001_020688d4(record->items[i].handle, 1, 0);
-        CallIfSessionActive_02087e98(record->items[i].handle, record->items[i].channel);
-        CallIfSessionActive_02087eb4(record->items[i].handle, record->items[i].group, -1);
+        CallIfSessionActive_02087e98(record->items[i].handle, (u16)record->items[i].channel);
+        CallIfSessionActive_02087eb4(record->items[i].handle, (u16)record->items[i].group, -1);
     }
 }

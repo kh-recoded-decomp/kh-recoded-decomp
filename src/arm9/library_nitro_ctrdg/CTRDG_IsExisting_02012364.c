@@ -9,7 +9,7 @@ extern struct {
 
 extern BOOL CTRDGi_HasValidModuleInfo_02012320(void);
 extern void CTRDGi_LockByProcessor_02012464(u16 lockID, CTRDGLockByProc *info);
-extern void CTRDGi_UnlockByProcessor_020124a0(u16 lockID, CTRDGLockByProc *info);
+extern void CTRDGi_UnlockByProcessor_020124a0(int lockID, CTRDGLockByProc *info);
 extern void CTRDGi_ChangeLatestAccessCycle_02012408(CTRDGRomCycle *r);
 extern void CTRDGi_RestoreAccessCycle_0201243c(CTRDGRomCycle *r);
 
@@ -47,6 +47,6 @@ BOOL CTRDG_IsExisting_02012364(void)
         CTRDGi_RestoreAccessCycle_0201243c(&rc);
     }
 
-    CTRDGi_UnlockByProcessor_020124a0(data_0205a2a0.work.lockID, &lockInfo);
+    CTRDGi_UnlockByProcessor_020124a0((u16)data_0205a2a0.work.lockID, &lockInfo);
     return retval;
 }

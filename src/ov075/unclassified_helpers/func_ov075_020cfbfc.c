@@ -89,7 +89,14 @@ extern void func_ov027_020b9078(void *container, u32 fileId);
 extern void func_ov027_020b8f98(void *container, u32 fileId, int count);
 extern void *func_ov027_020b90a4(void *container, int elementId);
 extern void func_ov027_020b95e4(void *container, void *element);
+#if defined(__MWERKS__)
 extern void func_ov027_020b96a0(void *container, void *element, u16 mode);
+#define func_ov027_020b96a0Narrow func_ov027_020b96a0
+#else
+extern void func_ov027_020b96a0(void *container, void *element, int mode);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov027_020b96a0Narrow(a0, a1, a2) func_ov027_020b96a0(a0, a1, (u16)(a2))
+#endif
 extern void func_ov027_020b91c8(void *container, void *element, ElementPos *pos, int flag);
 extern void func_ov034_020bde84(void *cursor, void *container, int elementId, int arg3, int arg4, int arg5, int arg6,
                                 int arg7, int arg8);
@@ -146,7 +153,7 @@ void func_ov075_020cfbfc(MenuPanel *panel, int recordIndex, int param)
     func_ov027_020b8f98(container, ARCHIVE_FILE_ID(panel->buffer10, 1), 0x3b);
     element = func_ov027_020b90a4(container, 2);
     func_ov027_020b95e4(container, element);
-    func_ov027_020b96a0(container, element, recordIndex);
+    func_ov027_020b96a0Narrow(container, element, recordIndex);
     func_ov027_020b95e4(container, func_ov027_020b90a4(container, 0x1b));
     panel->elements[0] = func_ov027_020b90a4(container, 5);
     panel->elements[1] = func_ov027_020b90a4(container, 0);

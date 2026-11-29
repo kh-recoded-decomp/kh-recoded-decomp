@@ -13,8 +13,8 @@ typedef struct TargetActor {
     ActorController *controller;
 } TargetActor;
 
-extern TargetActor *func_ov001_0209c040(s16 actorId);
-extern void func_ov001_02091600(TargetActor *actor, u16 pointId, VecFx32 *out);
+extern TargetActor *func_ov001_0209c040(int actorId);
+extern void func_ov001_02091600(TargetActor *actor, u32 pointId, VecFx32 *out);
 
 void GetTargetActorPointPosition_0208fbd4(TargetActor *actor, u16 targetId, u16 pointId, VecFx32 *out)
 {
@@ -25,9 +25,9 @@ void GetTargetActorPointPosition_0208fbd4(TargetActor *actor, u16 targetId, u16 
             actor->controller->getPosition(actor, 0, out);
         }
     } else if (targetId != 0) {
-        target = func_ov001_0209c040((s16)targetId);
+        target = func_ov001_0209c040((s16)((s16)targetId));
         if (target != NULL) {
-            func_ov001_02091600(target, pointId, out);
+            func_ov001_02091600(target, (u16)pointId, out);
         }
     }
 }

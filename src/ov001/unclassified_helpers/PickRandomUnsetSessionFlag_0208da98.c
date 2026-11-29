@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern BOOL func_ov001_020645c8(u32 flagIndex);
-extern u32 func_0202a9d0(u16 range);
+extern u32 func_0202a9d0(unsigned int range);
 extern void WriteSessionPackedBits_0206459c(int bitOffset, u32 bitCount, u32 value);
 
 BOOL PickRandomUnsetSessionFlag_0208da98(void)
@@ -17,7 +17,7 @@ BOOL PickRandomUnsetSessionFlag_0208da98(void)
             count++;
         }
     }
-    value = candidates[func_0202a9d0(count)];
+    value = candidates[func_0202a9d0((u16)count)];
     WriteSessionPackedBits_0206459c(0x352f, 4, value);
     return TRUE;
 }

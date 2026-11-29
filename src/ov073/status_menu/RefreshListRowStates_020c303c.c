@@ -51,7 +51,7 @@ typedef struct ListPanel {
 } ListPanel;
 
 extern void func_ov073_020c2e48(ListPanel *panel, int arg1, int arg2);
-extern void func_ov073_020c2f90(ListPanel *panel, u16 value, int screen, u16 y, u16 width, u16 tile, u16 palette);
+extern void func_ov073_020c2f90(ListPanel *panel, int value, int screen, int y, int width, u16 tile, int palette);
 extern void RefreshListRowColors_020c2dc4(ListPanel *panel);
 
 void RefreshListRowStates_020c303c(ListPanel *panel, int arg1, int arg2)
@@ -137,13 +137,13 @@ void RefreshListRowStates_020c303c(ListPanel *panel, int arg1, int arg2)
             palette = 0xb;
             break;
         }
-        func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, tile, palette);
+        func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, tile, (u16)palette);
     }
     for (i = 0; i < selDepth; i++) {
         int row = panel->path[i]->parentRow;
         entry = &rows->entries[row];
-        func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width,
-                            panel->list->baseTile + row * 0x18, panel->locked != 0 ? 9 : 10);
+        func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width,
+                            panel->list->baseTile + row * 0x18, (u16)(panel->locked != 0 ? 9 : 10));
     }
     RefreshListRowColors_020c2dc4(panel);
 }

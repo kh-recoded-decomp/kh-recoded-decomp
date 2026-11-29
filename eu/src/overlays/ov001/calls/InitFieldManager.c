@@ -117,7 +117,7 @@ extern void SetParamHalf18(int value);
 extern void SetParamWord20(int value);
 extern SaveSlots *GetSelectionPackedValueBlock(void);
 extern u32 GetParamWord20(void);
-extern void AddGaugePoints(u16 slot, int arg1);
+extern void AddGaugePoints(int slot, int arg1);
 extern BOOL GetScriptHandlerSlot7Index(void);
 extern void SplitFieldHudIconTilesAndUploadBg3(FieldManager *manager, void *file);
 extern void StartSceneMinigameTask(void);
@@ -222,7 +222,7 @@ void *InitFieldManager(FieldParams *params)
         slots = GetSelectionPackedValueBlock();
         manager->unk_474 = -1;
         manager->paramActive = GetParamWord20() != 0;
-        AddGaugePoints(slots->currentSlot, 1);
+        AddGaugePoints((u16)slots->currentSlot, 1);
         if (!GetScriptHandlerSlot7Index() && IsSessionFlagSet(0x3708)) {
             file = Archive_LoadFile((((manager->messages6C + 0x8000) & 0xFFFFFC) << 7) | 0x80000005, 0xE);
             SplitFieldHudIconTilesAndUploadBg3(manager, file);

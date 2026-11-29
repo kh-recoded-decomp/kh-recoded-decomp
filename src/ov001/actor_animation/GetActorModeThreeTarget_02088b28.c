@@ -17,11 +17,11 @@ typedef struct Actor {
     ActorState state;
 } Actor;
 
-extern Actor *func_02036240(u16 id);
+extern Actor *func_02036240(int id);
 
 void *GetActorModeThreeTarget_02088b28(int id)
 {
-    ActorState *state = &func_02036240(id)->state;
+    ActorState *state = &func_02036240((u16)id)->state;
     void *target = NULL;
 
     if (state->mode == 3) {

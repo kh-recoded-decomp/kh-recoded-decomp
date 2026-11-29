@@ -13,7 +13,7 @@ extern fx32 FX_Div(fx32 numer, fx32 denom);
 extern void GetEntryPosition(VecFx32 *position, StageEntry *entry);
 extern void GetPositionAboveGround(VecFx32 *position, StageEntry *entry);
 extern void GetEntryOverheadPosition(VecFx32 *out, StageEntry *entry);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 
 static inline VecFx32 PositionOf(StageEntry *entry)
 {
@@ -43,7 +43,7 @@ static inline VecFx32 GridOf(u8 row, u8 column)
 {
     VecFx32 position;
 
-    GetStageGridPosition(&position, row, column);
+    GetStageGridPosition(&position, (u8)row, (u8)column);
     return position;
 }
 

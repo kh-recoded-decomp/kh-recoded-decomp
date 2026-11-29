@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern u32 GetLargeRecordIndex();
+extern u16 GetLargeRecordIndex();
 extern u32 AttachActorToStageNode();
 extern u32 ResolveStageActorRef();
 extern u32 ResolveTaggedValueRef();

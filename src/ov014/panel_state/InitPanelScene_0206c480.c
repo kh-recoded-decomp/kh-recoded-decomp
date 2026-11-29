@@ -170,7 +170,7 @@ extern void SetAllElementObjectModes_020b97fc(void *container, int mode);
 extern void *func_ov027_020b90a4(void *container, int elementId);
 extern void func_ov027_020b9580(void *container, void *element, BOOL visible);
 extern void func_ov027_020b95e4(void *container, void *element);
-extern void func_ov027_020b96a0(void *container, void *element, u16 frame);
+extern void func_ov027_020b96a0(void *container, void *element, int frame);
 extern void func_ov027_020b97b8(void *container, void *element, int mode);
 extern void TallyFlagGroups_0206abc0(u16 *out);
 extern void InitTileTableFrom_020b9a0c(void *table, TileTableDesc *source);
@@ -281,7 +281,7 @@ void InitPanelScene_0206c480(void)
     SetAllElementObjectModes_020b97fc(mainState->objMain, 1);
     element = func_ov027_020b90a4(mainState->objMain, 3);
     func_ov027_020b95e4(mainState->objMain, element);
-    func_ov027_020b96a0(mainState->objMain, element, 0);
+    func_ov027_020b96a0(mainState->objMain, element, (u16)0);
     TallyFlagGroups_0206abc0(tally);
     tally[3] += data_ov014_0206f9a0->bonusCount;
     for (id = 10; id <= 0x19; id++) {
@@ -313,7 +313,7 @@ void InitPanelScene_0206c480(void)
             }
             break;
         }
-        func_ov027_020b96a0(mainState->objMain, digit, value);
+        func_ov027_020b96a0(mainState->objMain, digit, (u16)value);
     }
     NNSi_FndFreeFromDefaultHeap_0202a1c4(archive);
 

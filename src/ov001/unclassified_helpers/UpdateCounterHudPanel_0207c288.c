@@ -53,7 +53,14 @@ extern void SampleTweenValue_0205258c(Tween *tween, s32 *output);
 extern void func_02052514(Tween *tween, int mode, int from, int to, int duration);
 extern void func_0205255c(Tween *tween);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
+#if defined(__MWERKS__)
 extern void func_ov001_0207ca04(DigitSprite *sprite, fx32 scale, DigitGlyph *glyph, u16 color);
+#define func_ov001_0207ca04Narrow func_ov001_0207ca04
+#else
+extern void func_ov001_0207ca04(DigitSprite *sprite, fx32 scale, DigitGlyph *glyph, u32 color);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov001_0207ca04Narrow(a0, a1, a2, a3) func_ov001_0207ca04(a0, a1, a2, (u16)(a3))
+#endif
 
 void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
 {
@@ -105,20 +112,20 @@ void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
         break;
     }
 
-    func_ov001_0207ca04(&display->frame, 0x1000, &display->frameGlyph, 0x7fff);
+    func_ov001_0207ca04Narrow(&display->frame, 0x1000, &display->frameGlyph, 0x7fff);
     shown = panel->shownValue;
     color = shown == maximum ? 0x3ff : 0x7fff;
     for (i = 0; i < 3; i++) {
-        func_ov001_0207ca04(&panel->digits[2 - i], 0x1000, &display->digits[shown % 10], color);
+        func_ov001_0207ca04Narrow(&panel->digits[2 - i], 0x1000, &display->digits[shown % 10], color);
         shown /= 10;
         if (shown == 0) {
             break;
         }
     }
-    func_ov001_0207ca04(&panel->icon, 0x1000, &display->iconGlyph, color);
+    func_ov001_0207ca04Narrow(&panel->icon, 0x1000, &display->iconGlyph, color);
     position.x = panel->icon.x + 0xd000;
     position.y = panel->icon.y;
-    func_ov001_0207ca04(&position, 0x1000, &display->slashGlyph, 0x7fff);
+    func_ov001_0207ca04Narrow(&position, 0x1000, &display->slashGlyph, 0x7fff);
 
     if (maximum == 100) {
         offset = 0x41000;
@@ -128,7 +135,7 @@ void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
     for (i = 0; i < 3; i++) {
         position.x = panel->digits[2 - i].x + offset;
         position.y = panel->digits[2 - i].y;
-        func_ov001_0207ca04(&position, 0x1000, &display->digits[maximum % 10], 0x3ff);
+        func_ov001_0207ca04Narrow(&position, 0x1000, &display->digits[maximum % 10], 0x3ff);
         maximum /= 10;
         if (maximum == 0) {
             break;
@@ -136,7 +143,7 @@ void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
     }
     position.x = panel->icon.x + offset;
     position.y = panel->icon.y;
-    func_ov001_0207ca04(&position, 0x1000, &display->iconGlyph, 0x3ff);
+    func_ov001_0207ca04Narrow(&position, 0x1000, &display->iconGlyph, 0x3ff);
 
     if (panel->state != 0) {
         s16 magnitude = delta < 0 ? -delta : delta;
@@ -145,7 +152,7 @@ void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
         deltaPosition.x = panel->digits[2].x;
         deltaPosition.y = panel->digits[0].y + 0xd000 - FixedPointMultiply12(0xd000, 0x1000 - progress);
         for (i = 0; i < 3; i++) {
-            func_ov001_0207ca04(&deltaPosition, progress, &display->digits[magnitude % 10], 0x7fff);
+            func_ov001_0207ca04Narrow(&deltaPosition, progress, &display->digits[magnitude % 10], 0x7fff);
             magnitude /= 10;
             if (magnitude == 0) {
                 break;
@@ -153,6 +160,6 @@ void UpdateCounterHudPanel_0207c288(CounterDisplay *display)
             deltaPosition.x -= step;
         }
         deltaPosition.x -= step - FixedPointMultiply12(0x1000, progress);
-        func_ov001_0207ca04(&deltaPosition, progress, &display->signGlyphs[delta > 0], 0x7fff);
+        func_ov001_0207ca04Narrow(&deltaPosition, progress, &display->signGlyphs[delta > 0], 0x7fff);
     }
 }

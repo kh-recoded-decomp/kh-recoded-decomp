@@ -39,7 +39,7 @@ typedef struct {
 
 extern Actor *GetBoundedEntryField_0206db5c(int index);
 extern void func_ov052_020d1170(Actor *actor, int mode);
-extern int GetLinkedAngleOffset_020ceb7c(Actor *actor);
+extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
 extern int func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 extern void CameraPath_Start_020c2f44(void *path);

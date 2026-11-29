@@ -14,7 +14,7 @@ extern void CommitPendingAnimationSwap_0202f5c8(void *anim);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *block);
 extern void func_0202eaf4(void *resource);
 extern int func_02036810(int index);
-extern int func_02036588(int index);
+extern u16 func_02036588(int index);
 extern void func_020367d0(int index, int value);
 extern void Obj_ConditionalShutdown_020368c8(void *object, int index);
 extern void ReleaseResourceAndDetach_0202eee8(void *object);

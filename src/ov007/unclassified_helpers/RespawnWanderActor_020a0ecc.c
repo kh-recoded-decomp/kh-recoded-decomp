@@ -55,7 +55,7 @@ extern FieldActor *func_02036240(u32 actorId);
 extern void Obj_SetPosition_0203569c(FieldActor *entity, const VecFx32 *position);
 extern void RebindAnimTracks_020809d0(void *anim, int blendIndex, int frame);
 extern void func_0202f4e8(void *anim);
-extern int thumbStep_0206888c(u16 id);
+extern int thumbStep_0206888c(unsigned int id);
 extern BOOL IsObjectFlagClear_0207f7a4(WanderObject *object);
 extern void ActorSlot_SetFlag8ByIndex_02036120(int index, BOOL enable);
 extern void func_020359f8(int index, int a1, int a2);
@@ -82,7 +82,7 @@ void RespawnWanderActor_020a0ecc(WanderObject *object)
     }
     RebindAnimTracks_020809d0(&actor->animFlags, object->blendIndex, 0);
     func_0202f4e8(&actor->animFlags);
-    if (object->mode == 2 && !thumbStep_0206888c(object->waitId)) {
+    if (object->mode == 2 && !thumbStep_0206888c((u16)object->waitId)) {
         object->mode = 4;
     }
     visible = IsObjectFlagClear_0207f7a4(object);

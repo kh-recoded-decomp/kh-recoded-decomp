@@ -46,7 +46,7 @@ extern void MI_CpuFill8(void *dst, int value, int size);
 extern int LoadUtf16FontResource(void *font, char *name);
 extern void GX_LoadBGPltt(void *src, u32 offset, u32 size);
 extern void GXS_LoadBGPltt(const void *src, u32 offset, u32 size);
-extern int GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern int Msg_OpenContainerAndReadHeader(char *path, int heapId, int flags);
 extern void *Archive_LoadFile(u32 fileId, u32 heapId);
 extern void ZeroHalfThenFree(int handle);

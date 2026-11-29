@@ -123,7 +123,7 @@ extern void func_ov027_020b8ca8(void *list, u32 buttons);
 extern void *func_ov027_020b90a4(void *list, int index);
 extern void func_ov027_020b91c8(void *list, void *element, s32 *value, int flag);
 extern void func_ov027_020b9620(void *list, void *element);
-extern void func_ov027_020b96a0(void *list, void *element, u16 value);
+extern void func_ov027_020b96a0(void *list, void *element, int value);
 
 void UpdatePanelEditInput_0206d2e8(void)
 {
@@ -325,7 +325,7 @@ void UpdatePanelEditInput_0206d2e8(void)
             element = func_ov027_020b90a4(state->objectList, 2);
             offset[0] = 0x30000 * next;
             func_ov027_020b91c8(state->objectList, element, offset, 4);
-            func_ov027_020b96a0(state->objectList, func_ov027_020b90a4(state->objectList, 3), next);
+            func_ov027_020b96a0(state->objectList, func_ov027_020b90a4(state->objectList, 3), (u16)next);
             PlaySoundEffect_0204d924(2, 3);
             break;
         }

@@ -10,7 +10,7 @@ extern fx32 VEC_Distance(const VecFx32 *a, const VecFx32 *b);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *result);
 extern void VEC_Normalize(const VecFx32 *source, VecFx32 *result);
 extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern s32 GetBiasAdjustedField(s32 index);
+extern u16 GetBiasAdjustedField(s32 index);
 extern const s16 gSinFx12Table[];
 
 static inline fx32 Absolute(fx32 value)

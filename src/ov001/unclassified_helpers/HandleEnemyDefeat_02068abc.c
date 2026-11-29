@@ -20,7 +20,7 @@ typedef struct EnemyTableHolder {
 extern EnemyTableHolder *data_ov001_020a0470;
 extern void SpawnDropsPerTenUnits_0206671c(s32 amount, u32 position, u32 kind);
 extern int func_ov001_020644b0(void);
-extern u32 GetGroupIndexedValue_020bb86c(u8 kind);
+extern u32 GetGroupIndexedValue_020bb86c(u32 kind);
 extern int func_ov001_02063a38(void);
 extern BOOL func_ov035_020bae74(void);
 extern BOOL func_ov001_020645c8(u32 flagId);
@@ -28,7 +28,7 @@ extern void AddSessionCounter_02063a80(int index, int amount);
 extern u8 LookupMappedByteValue_02068530(u32 id);
 extern void RollEnemyDrop_0206844c(int level, int recordId, u32 owner, BOOL reduced);
 extern void func_0202737c(int messageId, int category, int amount, int limit);
-extern void func_ov001_0206e074(u8 enabled);
+extern void func_ov001_0206e074(int enabled);
 extern void SetGlobalPackedBit_02027320(u32 bit);
 
 void HandleEnemyDefeat_02068abc(s32 group, s32 index, u32 position, BOOL notify, int level)
@@ -47,7 +47,7 @@ void HandleEnemyDefeat_02068abc(s32 group, s32 index, u32 position, BOOL notify,
     record = &holder->table->records[index];
     kind = record->kind;
     if (func_ov001_020644b0() == 900) {
-        kind = GetGroupIndexedValue_020bb86c(record->kind);
+        kind = GetGroupIndexedValue_020bb86c((u8)record->kind);
     }
     if (func_ov001_02063a38() == 6) {
         dropItem = FALSE;
@@ -84,7 +84,7 @@ void HandleEnemyDefeat_02068abc(s32 group, s32 index, u32 position, BOOL notify,
     }
     if (countKill) {
         func_0202737c(dropId * 0x11 + 0x680, 0x11, 1, 99999);
-        func_ov001_0206e074(notify != 0);
+        func_ov001_0206e074((u8)(notify != 0));
     }
     switch (kind) {
     case 0x1a:

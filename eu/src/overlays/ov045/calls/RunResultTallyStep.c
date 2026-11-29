@@ -104,13 +104,27 @@ extern const u16 gResultNoRewardPlaceholderText[];
 extern void ScrollTileRowPairLeft(u16 *tilemap, int row, int shift);
 extern void CopyTileRowPair(u16 *tilemap, const u16 *src, int row, int column);
 extern void InvokeCallbackForRecordId(void *pool, u32 recordId);
+#if defined(__MWERKS__)
 extern void OffsetRecordYById(void *pool, s16 recordId, s16 offsetY);
+#define OffsetRecordYByIdNarrow OffsetRecordYById
+#else
+extern void OffsetRecordYById(void *pool, int recordId, int offsetY);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define OffsetRecordYByIdNarrow(a0, a1, a2) OffsetRecordYById(a0, (s16)(a1), (s16)(a2))
+#endif
 extern u16 DrawTimeRecords(void *pool, Record **digits, u32 value, int offsetY);
 extern u16 DrawDigitRecords(void *pool, Record **digits, u32 value, int offsetY);
 extern void StartUnitTween(Tween *tween, int duration);
 extern void ArmTagAtPosition(void *tracker, int id, int position);
 extern void ArmTagById(void *tracker, int id);
+#if defined(__MWERKS__)
 extern void DisarmTagById(void *tracker, s16 id);
+#define DisarmTagByIdNarrow DisarmTagById
+#else
+extern void DisarmTagById(void *tracker, int id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define DisarmTagByIdNarrow(a0, a1) DisarmTagById(a0, (s16)(a1))
+#endif
 extern void DrawShadowedText(void *layer, int x, int y, const u16 *text, u8 color);
 extern int GetRemainingScoreTens(ResultWork *work);
 extern void CollectRecordPickup(ResultWork *work, int id);
@@ -136,7 +150,14 @@ extern void FillBackgroundLayerRect(void *layer, u16 *dst, int x, int y, u8 pale
 extern void Text_UploadTileBuffer(void *layer);
 extern void CallVirtualHandlerSlot1(void *context, int arg);
 extern BOOL PlaySoundEffect(int seqArcNo, int index);
+#if defined(__MWERKS__)
 extern Record *FindActiveRecordById(void *pool, u16 recordId);
+#define FindActiveRecordByIdNarrow FindActiveRecordById
+#else
+extern Record *FindActiveRecordById(void *pool, u32 recordId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define FindActiveRecordByIdNarrow(a0, a1) FindActiveRecordById(a0, (u16)(a1))
+#endif
 extern void InvokeCallback40(void *pool, Record *record);
 extern void *GetFieldSceneManager(void);
 extern void ClearTileTableRowAndMarkDirty(void *table, int row);
@@ -243,18 +264,18 @@ int RunResultTallyStep(void)
             } else {
                 DrawDigitRecords(work->records, work->digits, work->score, offset);
                 offset -= 2;
-                OffsetRecordYById(work->records, 0x169, offset);
+                OffsetRecordYByIdNarrow(work->records, 0x169, offset);
                 score = work->score;
                 if (work->mode == 0) {
                     if (ReadPackedRecord(work->course, difficulty) < score) {
                         WritePackedRecord(work->course, difficulty, score);
-                        OffsetRecordYById(work->records, 0x16a, offset);
+                        OffsetRecordYByIdNarrow(work->records, 0x16a, offset);
                     }
                 } else {
                     difficulty = 0x14;
                     if (ReadGlobalPackedBits(0xe2a, 0x14) < score) {
                         WriteGlobalPackedBits(0xe2a, difficulty, score);
-                        OffsetRecordYById(work->records, 0x16a, offset);
+                        OffsetRecordYByIdNarrow(work->records, 0x16a, offset);
 
                     }
                 }
@@ -274,13 +295,13 @@ int RunResultTallyStep(void)
 
             DrawDigitRecords(work->records, work->digits, work->score, offset);
             shift = offset - 2;
-            OffsetRecordYById(work->records, 0x169, shift);
+            OffsetRecordYByIdNarrow(work->records, 0x169, shift);
             if (work->mode == 2) {
                 u32 score = work->score;
 
                 if (ReadGlobalPackedBits(0xe3e, 0x14) < score) {
                     WriteGlobalPackedBits(0xe3e, 0x14, score);
-                    OffsetRecordYById(work->records, 0x16a, shift);
+                    OffsetRecordYByIdNarrow(work->records, 0x16a, shift);
                 }
             }
             work->started = TRUE;
@@ -312,8 +333,8 @@ int RunResultTallyStep(void)
                 } else {
                     column = 3 - gSaveIoStateDataTail->difficulty;
                 }
-                OffsetRecordYById(work->records, 0x16b, isNew);
-                OffsetRecordYById(work->records, rank + 0x16c, isNew);
+                OffsetRecordYByIdNarrow(work->records, 0x16b, isNew);
+                OffsetRecordYByIdNarrow(work->records, rank + 0x16c, isNew);
                 for (; rank < 3; rank++) {
                     ItemInfo info;
                     ItemInfo *infoPtr;
@@ -359,7 +380,7 @@ int RunResultTallyStep(void)
             break;
         }
         {
-            Record *record = FindActiveRecordById(work->records, 0x173);
+            Record *record = FindActiveRecordByIdNarrow(work->records, 0x173);
             TileResource *resource = record->ref->resource;
             u16 width = resource->header >> 3;
             const u16 *tiles = resource->tiles + record->srcX + record->srcY * width;
@@ -406,11 +427,11 @@ int RunResultTallyStep(void)
             if (!work->isNewRecord) {
                 tag = 5;
             }
-            DisarmTagById(work->records, tag);
+            DisarmTagByIdNarrow(work->records, tag);
             if (work->rewardCount > 0) {
                 work->step = 8;
                 InvokeCallback40(work->records,
-                    FindActiveRecordById(work->records, work->isNewRecord ? 0x23c : 0x174));
+                    FindActiveRecordByIdNarrow(work->records, work->isNewRecord ? 0x23c : 0x174));
                 work->started = FALSE;
                 work->counter = 0;
             } else {
@@ -424,7 +445,7 @@ int RunResultTallyStep(void)
     case 8:
         work->step = 9;
         if (work->isNewRecord) {
-            Record *record = FindActiveRecordById(work->records, 0x23c);
+            Record *record = FindActiveRecordByIdNarrow(work->records, 0x23c);
 
             MIi_CpuClear16(0, &work->subScreen[record->x + record->y * 32], 4);
             MIi_CpuClear16(0, &work->subScreen[record->x + (record->y + 1) * 32], 4);

@@ -20,7 +20,7 @@ struct Entity {
 
 extern void *data_ov010_020a1dc0;
 
-extern void *func_ov001_0206db78(u8 slot);
+extern void *func_ov001_0206db78(u32 slot);
 extern u16 GetId10_020a755c(void *self);
 extern BOOL func_ov001_020645c8(u32 value);
 extern void func_ov010_020a0cd8(void *actor);
@@ -28,7 +28,7 @@ extern BOOL DispatchSlotAction_020ced20(Entity *entity);
 
 BOOL Entity_HandleSpecialAction_020a1838(Entity *entity)
 {
-    void *self = func_ov001_0206db78(entity->slot);
+    void *self = func_ov001_0206db78((u8)entity->slot);
     EntityTimer *timer = &entity->timer;
     BOOL result = FALSE;
     void *actor = data_ov010_020a1dc0;

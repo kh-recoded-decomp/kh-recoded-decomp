@@ -46,7 +46,7 @@ extern void FillTextWindowBackground(GridLayout *grid, u16 *dst, u16 *other,
 extern TagRecord *FindLoadedElementById(void *tracker, int id);
 extern void SetTagRecordArmed(void *tracker, TagRecord *record, int value);
 extern void TagTracker_InvokeCallback(void *tracker, void *callback);
-extern void PositionListRecords(void *tracker, TagRecord *record, s16 y);
+extern void PositionListRecords(void *tracker, TagRecord *record, unsigned int y);
 extern void apply_all_pending_entry_edits(void *tracker, TagRecord *record, s16 x, s16 y);
 
 void DrawGridMenuCells(GridMenu *menu, BOOL hideCursor)
@@ -140,7 +140,7 @@ void DrawGridMenuCells(GridMenu *menu, BOOL hideCursor)
                 TagTracker_InvokeCallback(tracker, up->callbacks[up->index]);
             }
         } else if (grid->scroll != 0) {
-            PositionListRecords(tracker, up, minY - 3);
+            PositionListRecords(tracker, up, (s16)(minY - 3));
             SetTagRecordArmed(tracker, up, 1);
         }
         if (down->visible == 1) {
@@ -150,7 +150,7 @@ void DrawGridMenuCells(GridMenu *menu, BOOL hideCursor)
                 TagTracker_InvokeCallback(tracker, down->callbacks[down->index]);
             }
         } else if (grid->scroll + grid->rows < grid->totalRows) {
-            PositionListRecords(tracker, down, maxY + 2);
+            PositionListRecords(tracker, down, (s16)(maxY + 2));
             SetTagRecordArmed(tracker, down, 1);
         }
     }

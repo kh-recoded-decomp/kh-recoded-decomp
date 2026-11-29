@@ -44,7 +44,7 @@ extern fx32 ProjectObbExtentExcludingAxis_0203d568(OrientedBox *box, const VecFx
 extern fx32 GetProjectedInterval_0203d774(CollisionPolygon *shape, const VecFx32 *axis, fx32 *center);
 extern void func_02047cec(SweepResult *out);
 extern void SubtractVecFx32Out_02047d2c(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
+extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, s32 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern void NegateVecFx32Out_02047fc8(VecFx32 *out, const VecFx32 *v);
 extern BOOL SweepIntervalOnAxis_0204774c(fx32 extent, fx32 distance, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern BOOL ResolveSweepContact_0204792c(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
@@ -84,7 +84,7 @@ BOOL SweepObbAgainstPolygon_02048020(OrientedBox **boxRef, CollisionPolygon **po
     offset = VecSub(&box->center, &polygon->edges[0].vertex);
     extent = GetObbProjectedRadius_0203d4d0(box, &polygon->normal);
     axis = polygon->normal;
-    if (!func_02047d5c(extent, &offset, &axis, 0, velocity, &result, NULL)) {
+    if (!func_02047d5c(extent, &offset, &axis, (u8)0, velocity, &result, NULL)) {
         return FALSE;
     }
     edgeCount = polygon->edgeCount;

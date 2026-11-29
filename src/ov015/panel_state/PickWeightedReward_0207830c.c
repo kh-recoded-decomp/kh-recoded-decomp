@@ -26,7 +26,7 @@ extern const RewardTableSet data_ov015_0207e868;
 extern PanelProgress *data_ov015_020812e0;
 extern u32 ReadGlobalPackedBits_02027348(u32 bitOffset, u32 bitCount);
 extern int GetPanelPageCount_020779dc(void);
-extern unsigned int func_0202a9d0(u16 range);
+extern unsigned int func_0202a9d0(unsigned int range);
 extern BOOL GrantRewardEntry_02078438(Reward *dst, const Reward *src);
 
 void PickWeightedReward_0207830c(Reward *out, int listIndex)
@@ -58,7 +58,7 @@ void PickWeightedReward_0207830c(Reward *out, int listIndex)
             weight += row->entries[slot].weight;
         }
     }
-    weight = func_0202a9d0(weight);
+    weight = func_0202a9d0((u16)weight);
     for (tier = 0; tier <= maxTier; tier++) {
         row = &tiers[tier];
         for (slot = 0; slot < 5; slot++) {

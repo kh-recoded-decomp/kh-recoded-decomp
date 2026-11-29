@@ -22,7 +22,7 @@ extern void func_0204f178(void *records, int index, int value);
 extern void func_0204f2e4(void *records, int index);
 extern void Slot_SetMode2Bit_0204f480(void *records, int index, int mode);
 extern void func_0204f378(void *records, int index, int value);
-extern void func_0204f204(void *records, int index, u16 palette);
+extern void func_0204f204(void *records, int index, int palette);
 extern void func_ov077_020c54e4(ScreenSprite *sprite, void *records, int param);
 
 void SyncScreenSpriteSlots_020c5510(ItemScreen *screen, int param)
@@ -64,7 +64,7 @@ void SyncScreenSpriteSlots_020c5510(ItemScreen *screen, int param)
                 func_0204f378(records, sprite->spriteIndex, 1);
             }
             if (i <= 6 && sprite->palette >= 0) {
-                func_0204f204(records, sprite->spriteIndex, sprite->palette);
+                func_0204f204(records, sprite->spriteIndex, (u16)sprite->palette);
             }
             func_ov077_020c54e4(sprite, records, param);
         }

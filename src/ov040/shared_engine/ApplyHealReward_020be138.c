@@ -10,7 +10,7 @@ typedef struct RewardActor {
     HealthStats *health;
 } RewardActor;
 
-extern BOOL AddClampedHealth_020a75ec(RewardActor *actor, s16 delta);
+extern BOOL AddClampedHealth_020a75ec(RewardActor *actor, int delta);
 extern int func_ov035_020baf88(void);
 extern int func_ov035_020baf94(void);
 extern void func_ov040_020bda6c(int entry, int amount);
@@ -33,7 +33,7 @@ void ApplyHealReward_020be138(RewardActor *actor, int kind, int tier)
             break;
         }
         if (actor->health->current != 0 && amount > 0) {
-            AddClampedHealth_020a75ec(actor, amount);
+            AddClampedHealth_020a75ec(actor, (s16)amount);
         }
         if (func_ov035_020baf88() > 0 && amount > 0) {
             func_ov040_020bda6c(1, amount);

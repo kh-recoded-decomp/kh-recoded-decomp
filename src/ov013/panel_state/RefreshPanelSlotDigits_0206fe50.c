@@ -30,7 +30,7 @@ typedef struct ContextInfo {
 extern PanelState *data_ov013_02074ce0;
 extern PanelObject *FindWidgetById_020b90a4(void *panel, int id);
 extern void SetEntrySlotsVisible_020b9580(void *panel, PanelObject *object, int visible);
-extern void func_ov027_020b96a0(void *panel, PanelObject *object, u16 frame);
+extern void func_ov027_020b96a0(void *panel, PanelObject *object, int frame);
 extern void SlotTable_SetEntryPriority_0204f468(void *panel, s32 slotId, int priority);
 extern u32 DispatchContextCommand_02066c78(u32 command, u32 value, u32 extra, void *buffer);
 extern void func_ov013_02070ce8(void);
@@ -79,7 +79,7 @@ void RefreshPanelSlotDigits_0206fe50(void)
             digit = 0;
             value = data_ov013_02074ce0->firstIndex + slot;
             do {
-                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[slot * 3 + digit], value % 10);
+                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[slot * 3 + digit], (u16)(value % 10));
                 SetEntrySlotsVisible_020b9580(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[slot * 3 + digit], 1);
                 digit++;
                 value /= 10;
@@ -111,7 +111,7 @@ void RefreshPanelSlotDigits_0206fe50(void)
                     SlotTable_SetEntryPriority_0204f468(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[start * 3 + 1]->slotId, 1);
                     SlotTable_SetEntryPriority_0204f468(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[start * 3 + 2]->slotId, 1);
                 }
-                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->iconObjects[start], 4);
+                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->iconObjects[start], (u16)4);
                 value = DispatchContextCommand_02066c78(10, entry + 1, 0, 0);
                 state = data_ov013_02074ce0;
                 panel = state->panel;
@@ -132,7 +132,7 @@ void RefreshPanelSlotDigits_0206fe50(void)
                     SlotTable_SetEntryPriority_0204f468(data_ov013_02074ce0->panel, data_ov013_02074ce0->digitObjects[start * 3 + 2]->slotId, 1);
                 }
                 DispatchContextCommand_02066c78(0, entry - (entry + 1) / 10, 0, &info);
-                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->iconObjects[start], info.iconFrame);
+                func_ov027_020b96a0(data_ov013_02074ce0->panel, data_ov013_02074ce0->iconObjects[start], (u16)info.iconFrame);
                 state = data_ov013_02074ce0;
                 panel = state->panel;
                 object = FindWidgetById_020b90a4(panel, start + 100);

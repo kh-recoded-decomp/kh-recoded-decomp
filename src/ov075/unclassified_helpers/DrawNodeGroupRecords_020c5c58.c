@@ -18,7 +18,7 @@ typedef struct MatrixMenu {
 } MatrixMenu;
 
 extern void *GetRecordSlotPair0Entry_02051ec8(s32 index);
-extern void func_ov075_020c5bb0(void *target, void *record, u8 kind);
+extern void func_ov075_020c5bb0(void *target, void *record, int kind);
 
 void DrawNodeGroupRecords_020c5c58(MatrixMenu *menu, void *target, int defaultIndex)
 {
@@ -34,7 +34,7 @@ void DrawNodeGroupRecords_020c5c58(MatrixMenu *menu, void *target, int defaultIn
         } else {
             index = (*node)->recordIndex;
         }
-        func_ov075_020c5bb0(target, GetRecordSlotPair0Entry_02051ec8(index), kind);
+        func_ov075_020c5bb0(target, GetRecordSlotPair0Entry_02051ec8(index), (u8)kind);
         node++;
     } while (*node != NULL);
 }

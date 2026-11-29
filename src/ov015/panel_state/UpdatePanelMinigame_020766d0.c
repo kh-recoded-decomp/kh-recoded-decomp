@@ -96,7 +96,7 @@ extern ContainerItem *func_ov027_020b90a4(void *container, int itemId);
 extern void func_ov027_020b94b4(void *container, ContainerItem *item, int a, int b);
 extern void func_ov027_020b94d8(void *container, ContainerItem *item, int a, int b);
 extern void func_ov027_020b9580(void *container, ContainerItem *item, int enabled);
-extern void func_ov027_020b96a0(void *container, ContainerItem *item, u16 frame);
+extern void func_ov027_020b96a0(void *container, ContainerItem *item, int frame);
 extern void func_ov027_020b96e4(void *container, ContainerItem *item);
 extern void func_ov027_020b984c(void *container, int enabled);
 extern void func_ov027_020b9874(void *container, int enabled);
@@ -629,8 +629,8 @@ BOOL UpdatePanelMinigame_020766d0(void) {
     if (item != NULL) {
         SlotTable_SetEntryPair_0204f35c(data_ov015_020812e0->records, item->recordIndex, data_ov015_020812e0->scaleX, data_ov015_020812e0->scaleY);
     }
-    func_ov027_020b96a0(data_ov015_020812e0->container, func_ov027_020b90a4(data_ov015_020812e0->container, 2), data_ov015_020812e0->filledCount);
+    func_ov027_020b96a0(data_ov015_020812e0->container, func_ov027_020b90a4(data_ov015_020812e0->container, 2), (u16)data_ov015_020812e0->filledCount);
     func_ov027_020b96a0(data_ov015_020812e0->container, func_ov027_020b90a4(data_ov015_020812e0->container, 4),
-                        data_ov015_020812e0->filledCount - data_ov015_020812e0->openedCount);
+                        (u16)(data_ov015_020812e0->filledCount - data_ov015_020812e0->openedCount));
     return result;
 }

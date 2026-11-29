@@ -46,7 +46,7 @@ extern void GX_SetBankForBGExtPltt(int bank);
 extern void GX_SetGraphicsMode(int dispMode, int bgMode, int bg0as3d);
 extern void *G2_GetBG3ScrPtr(void);
 extern void *MIi_CpuClearFast(u32 value, void *dest, u32 size);
-extern int GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern int LoadUtf16FontResource(FontResource *font, const char *path);
 extern void GX_LoadBGPltt(const void *palette, u32 paletteOffset, u32 size);
 extern BOOL InitTextLayerDefault(TextLayer *layer, int bgLayer, FontResource *font, TextFrame *frame);

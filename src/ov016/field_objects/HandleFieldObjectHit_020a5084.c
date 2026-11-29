@@ -21,7 +21,7 @@ typedef struct {
 
 extern BOOL func_ov001_0208764c(FieldObject *obj, HitParams *params);
 extern BOOL func_ov016_020a3258(FieldObject *obj, HitParams *params);
-extern void InitializeFieldEffect_020a3be4(FieldObject *obj, u8 effectId);
+extern void InitializeFieldEffect_020a3be4(FieldObject *obj, unsigned int effectId);
 extern void func_ov032_020bfba4(FieldObject *obj, int arg);
 extern void func_ov016_020a6d40(FieldObject *obj, BOOL hasEffect);
 
@@ -40,7 +40,7 @@ int HandleFieldObjectHit_020a5084(FieldObject *obj, HitParams *params)
         if (func_ov016_020a3258(obj, params)) {
             result = 0;
         } else if (obj->mode == 11) {
-            InitializeFieldEffect_020a3be4(obj, params->effectId);
+            InitializeFieldEffect_020a3be4(obj, (u8)params->effectId);
             return 0;
         }
         if (obj->weight == 0) {

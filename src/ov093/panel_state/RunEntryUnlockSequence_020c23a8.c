@@ -43,7 +43,7 @@ extern void ClearEntryFlag_020c22f8(int flagSet, int entryIndex);
 extern void SetGlobalPackedBit_02027320(int bitIndex);
 extern void func_ov093_020c231c(int state, SceneWork *work);
 extern void *func_ov027_020ba2a8(PackedFileView *view, int index);
-extern u32 func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void *OS_SNPrintf_0202e080(char *dst, unsigned int len, const char *fmt, ...);
 extern void func_ov093_020c3c18(int x, int y, char *text, int charBase);
 extern BOOL func_ov093_020c3c24(void);

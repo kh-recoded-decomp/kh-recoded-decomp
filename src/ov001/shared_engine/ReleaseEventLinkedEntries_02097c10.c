@@ -15,10 +15,10 @@ extern StageManager *func_ov001_0209c3c0(void);
 extern void *func_ov001_0208f27c(void *list);
 extern StageEntry *func_ov001_0208f268(void *list, void *node);
 extern void *func_ov001_0208f28c(void *node);
-extern void *func_ov001_0209c040(s16 groupId);
+extern void *func_ov001_0209c040(int groupId);
 extern u8 *GetStageEventRecord_0209c0ec(u32 id);
 extern u16 func_ov001_0209c248(StageEntry *entry);
-extern void func_ov001_0209c024(int listIndex, u16 entryId);
+extern void func_ov001_0209c024(int listIndex, int entryId);
 
 void ReleaseEventLinkedEntries_02097c10(u8 *eventRecord)
 {
@@ -30,10 +30,10 @@ void ReleaseEventLinkedEntries_02097c10(u8 *eventRecord)
         u8 *record;
 
         node = func_ov001_0208f28c(node);
-        if (entry->groupId != 0 && func_ov001_0209c040((s16)entry->groupId) != NULL && entry->eventId != 0) {
+        if (entry->groupId != 0 && func_ov001_0209c040((s16)((s16)entry->groupId)) != NULL && entry->eventId != 0) {
             record = GetStageEventRecord_0209c0ec(entry->eventId);
             if (record != NULL && record == eventRecord) {
-                func_ov001_0209c024(4, func_ov001_0209c248(entry));
+                func_ov001_0209c024(4, (u16)(func_ov001_0209c248(entry)));
             }
         }
     }

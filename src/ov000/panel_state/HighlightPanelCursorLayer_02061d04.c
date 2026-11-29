@@ -20,7 +20,7 @@ extern const LayerRange data_ov000_0206379c;
 
 extern void func_0204f13c(void *manager, int layerId, LayerRange *range);
 extern void func_0204f378(void *manager, int layerId, int flag);
-extern void func_0204f204(void *manager, int layerId, u16 visible);
+extern void func_0204f204(void *manager, int layerId, int visible);
 
 void HighlightPanelCursorLayer_02061d04(Panel *panel)
 {
@@ -32,6 +32,6 @@ void HighlightPanelCursorLayer_02061d04(Panel *panel)
     func_0204f378(panel->layerManager, panel->backLayerId, 1);
 
     for (i = 0; i < 4; i++) {
-        func_0204f204(panel->layerManager, panel->layerIds[i], i == panel->cursorIndex);
+        func_0204f204(panel->layerManager, panel->layerIds[i], (u16)(i == panel->cursorIndex));
     }
 }

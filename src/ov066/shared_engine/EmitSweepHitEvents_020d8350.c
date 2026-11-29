@@ -66,9 +66,20 @@ struct Actor {
 
 extern s16 data_0205356c[];
 extern const VecFx32 data_02053438;
+#if defined(__MWERKS__)
 extern int GetLinkedAngleOffset_020ceb7c(Actor *actor);
+#else
+extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
+#endif
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
+#if defined(__MWERKS__)
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+#define RotateOffsetAroundY_020a9160Narrow RotateOffsetAroundY_020a9160
+#else
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define RotateOffsetAroundY_020a9160Narrow(a0, a1, a2, a3) RotateOffsetAroundY_020a9160(a0, a1, (u16)(a2), a3)
+#endif
 extern void func_0203ad14(ShapeQuery *query, Sphere *shape, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void func_ov001_02087884(void);
@@ -113,7 +124,7 @@ void EmitSweepHitEvents_020d8350(Actor *actor)
     } else {
         origin = &actor->position;
     }
-    RotateOffsetAroundY_020a9160(&offset, origin, angle, &offset);
+    RotateOffsetAroundY_020a9160Narrow(&offset, origin, angle, &offset);
     func_0203ad14(&temp, &sphere, &offset, 0x1800);
     temp.delta = data_02053438;
     OffsetBoxByDelta_0203ac70(&temp.bounds, &temp.swept, &temp.delta);

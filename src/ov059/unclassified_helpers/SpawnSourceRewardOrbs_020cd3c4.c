@@ -23,8 +23,8 @@ typedef struct RewardSource {
 } RewardSource;
 
 extern int GetKindDuration_020a37c4(u32 kind);
-extern int StageRecord_GetLinkedEntryValue_02087cf0(u16 id);
-extern void GetStageEventTargetInfo_02087960(u16 id, EventTargetInfo *info);
+extern int StageRecord_GetLinkedEntryValue_02087cf0(u32 id);
+extern void GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *info);
 extern void AddSessionCounter_02063a80(int counter, int value);
 extern void SpawnRewardOrbs_02066514(u16 *amounts, VecFx32 *pos, u32 arg);
 extern void func_ov059_020cf0a4(VecFx32 *out, RewardSource *src);
@@ -38,8 +38,8 @@ void SpawnSourceRewardOrbs_020cd3c4(RewardSource *src, int multiplier, int count
         amount = GetKindDuration_020a37c4(src->id.kind);
         break;
     case 2:
-        amount = StageRecord_GetLinkedEntryValue_02087cf0(src->id.eventId);
-        GetStageEventTargetInfo_02087960(src->id.eventId, &info);
+        amount = StageRecord_GetLinkedEntryValue_02087cf0((u16)src->id.eventId);
+        GetStageEventTargetInfo_02087960((u16)src->id.eventId, &info);
         if (info.isPartner) {
             AddSessionCounter_02063a80(counter, amount);
             return;

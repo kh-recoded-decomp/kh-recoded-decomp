@@ -57,7 +57,7 @@ typedef struct {
 extern CameraTriggerCtx *data_ov030_020bd000;
 extern u32 func_ov042_020bd6ec(void);
 extern void func_ov001_0207b49c(u32 a, u32 b, u32 c);
-extern u32 func_ov030_020bb368(void);
+extern u8 func_ov030_020bb368(void);
 extern VecFx32 *func_ov001_0206dc4c(int index);
 typedef struct {
     u8 pad_00[0x14];

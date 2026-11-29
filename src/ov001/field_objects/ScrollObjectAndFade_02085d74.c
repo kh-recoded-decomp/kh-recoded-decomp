@@ -20,7 +20,7 @@ typedef struct ScrollingObject {
 } ScrollingObject;
 
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void SetShapePosition_0203afa0(void *shape, const VecFx32 *position);
 extern void SetCollisionObjectPosition_02033f48(void *object, const VecFx32 *position);
 extern void FieldObject_SetPhaseMode_02082714(ScrollingObject *object, int mode);
@@ -46,7 +46,7 @@ static inline VecFx32 AddVec(const VecFx32 *a, const VecFx32 *b)
 
 int ScrollObjectAndFade_02085d74(ScrollingObject *object, VecFx32 *delta)
 {
-    ActorNode *actor = func_02036240(object->actorId);
+    ActorNode *actor = func_02036240((u16)object->actorId);
     VecFx32 center;
     VecFx32 offset;
     int depth;

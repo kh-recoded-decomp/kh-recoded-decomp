@@ -120,7 +120,7 @@ extern int func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 extern void StopAndClearSoundEmitter_020a8e14(int emitter, int handle);
 extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 VEC_Normalize_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_NormalizeUnchecked_01ff9f88(const VecFx32 *src, VecFx32 *dst);
@@ -202,7 +202,7 @@ void UpdateOv064BossSequence_020d8234(SceneOwner *owner, SceneObject *obj, fx32 
         request.id = actor->player;
         request.layer = 0;
         request.hidden = 0;
-        RotateOffsetAroundY_020a9160(&rotated, func_ov052_020ceb54(actor), GetLinkedAngleOffset_020ceb7c(actor) + 0x8000, &chargeOffset);
+        RotateOffsetAroundY_020a9160(&rotated, func_ov052_020ceb54(actor), (u16)(GetLinkedAngleOffset_020ceb7c(actor) + 0x8000), &chargeOffset);
         request.position = rotated;
         request.soundId = obj->sound;
         request.delay = 1;
@@ -214,7 +214,7 @@ void UpdateOv064BossSequence_020d8234(SceneOwner *owner, SceneObject *obj, fx32 
         if (obj->elapsed > 0x6000) {
             StopAndClearSoundEmitter_020a8e14(obj->chargeEmitter, 0);
             burstOffset = data_ov064_020d8824;
-            RotateOffsetAroundY_020a9160(&burstPos, func_ov052_020ceb54(actor), GetLinkedAngleOffset_020ceb7c(actor) + 0x8000, &burstOffset);
+            RotateOffsetAroundY_020a9160(&burstPos, func_ov052_020ceb54(actor), (u16)(GetLinkedAngleOffset_020ceb7c(actor) + 0x8000), &burstOffset);
             obj->origin = burstPos;
             func_ov021_020a8ab4(&request);
             request.id = actor->player;

@@ -30,7 +30,7 @@ extern s32 __DSProt_DetectDummy(void *task, void *callback, int arg);
 extern s32 __DSProt_DetectNotFlashcart(void *task, void *callback, int arg);
 extern u32 InvokeProtectionCallbackAndInvertAddress(void (*callback)(void));
 extern void LoadActorOverlay(void);
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
+extern void MI_CpuFill8(void *dst, u32 value, u32 size);
 extern void SetupResumeDisplay(void);
 extern u32 RunResumeModeStateMachine(void);
 
@@ -46,7 +46,7 @@ void *InitResumeModeContext(ResumeModeParams *params)
     if (failed) {
         failed = __DSProt_DetectDummy(InvokeProtectionCallbackAndInvertAddress, setter, 0) == ~(u32)setter;
         if (failed) {
-            MI_CpuFill8(&gResumeModeWorkStorage->state, 0xff, 4);
+            MI_CpuFill8(&gResumeModeWorkStorage->state, (u8)0xff, 4);
         } else {
             setter = LoadActorOverlay;
             failed = __DSProt_DetectNotFlashcart(InvokeProtectionCallbackAndInvertAddress, setter, 0) == ~(u32)setter;

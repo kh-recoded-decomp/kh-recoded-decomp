@@ -52,7 +52,7 @@ extern int AcquireRecordSlot(int slot, int param);
 extern BOOL ReleaseRecordSlot(s32 slot);
 extern void ReleaseRecordManager(void);
 extern void *GetRunningTaskWork(void);
-extern void MI_CpuFill8(void *dst, u8 val, u32 size);
+extern void MI_CpuFill8(void *dst, u32 val, u32 size);
 extern u8 GetPrimarySelectionByte1E(void);
 extern void BuildEntryNameList(PanelScene *panel);
 extern void LoadModeNameAndMessages(PanelScene *panel);
@@ -76,7 +76,7 @@ PanelStep InitFieldPanelScene(void)
     panel = GetRunningTaskWork();
     gSubscenePanelWork = panel;
     i = 0;
-    MI_CpuFill8(panel, 0, sizeof(PanelScene));
+    MI_CpuFill8(panel, (u8)0, sizeof(PanelScene));
     panel->formationType = 2;
     panel->selection = -1;
     panel->language = GetPrimarySelectionByte1E();

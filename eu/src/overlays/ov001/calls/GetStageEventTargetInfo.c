@@ -85,13 +85,13 @@ extern s32 g_stageEventsState;
 extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern StageEventRecord *GetStageEventRecord(u32 id);
 extern PartySlot *FindPartySlotById(u32 id);
-extern StageActor *GetStageActor(s16 id);
+extern StageActor *GetStageActor(int id);
 extern u16 RemapExtendedSlotId(u16 id);
 extern BOOL HasSessionContext(void);
 extern int GetFieldSessionState(void);
-extern StageEntry *GetStageEntry(s16 id);
-extern u16 *GetStageObjectHandle(u16 id);
-extern LargeTableEntry *GetLargeTableEntry(u16 id);
+extern StageEntry *GetStageEntry(int id);
+extern u16 *GetStageObjectHandle(u32 id);
+extern LargeTableEntry *GetLargeTableEntry(u32 id);
 extern fx32 FX_Div(fx32 numer, fx32 denom);
 
 static inline int GetSessionMode(void)
@@ -169,7 +169,7 @@ BOOL GetStageEventTargetInfo(u32 id, EventTargetInfo *out)
         if (record->actorId == 0) {
             return FALSE;
         }
-        actor = GetStageActor(record->actorId);
+        actor = GetStageActor((s16)record->actorId);
         if (actor == NULL) {
             return FALSE;
         }
@@ -193,7 +193,7 @@ BOOL GetStageEventTargetInfo(u32 id, EventTargetInfo *out)
             out->height = 1;
         }
         if (GetSessionMode() == 7 && record->entryId != 0) {
-            StageEntry *entry = GetStageEntry(record->entryId);
+            StageEntry *entry = GetStageEntry((s16)record->entryId);
             if (entry != NULL) {
                 TargetItem *item = GetTarget(entry, 0);
                 if (item != NULL) {
@@ -202,9 +202,9 @@ BOOL GetStageEventTargetInfo(u32 id, EventTargetInfo *out)
             }
         }
         if (GetSessionMode() == 6 && record->handleId != 0) {
-            u16 *handle = GetStageObjectHandle(record->handleId);
+            u16 *handle = GetStageObjectHandle((u16)record->handleId);
             if (handle != NULL) {
-                out->isPartner = GetLargeTableEntry(*handle)->owner == 1;
+                out->isPartner = GetLargeTableEntry((u16)(*handle))->owner == 1;
             }
         }
         if (out->isLocked || record->locked) {

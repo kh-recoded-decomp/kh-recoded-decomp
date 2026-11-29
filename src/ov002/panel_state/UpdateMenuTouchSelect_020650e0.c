@@ -23,7 +23,7 @@ extern BOOL func_ov002_02066c58(void);
 extern void ChangeMenuState(int nextState);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern u16 *func_ov002_02062000(void);
-extern void func_ov027_020b8ca8(void *panel, u16 value);
+extern void func_ov027_020b8ca8(void *panel, int value);
 
 void UpdateMenuTouchSelect_020650e0(void)
 {
@@ -45,7 +45,7 @@ void UpdateMenuTouchSelect_020650e0(void)
             ChangeMenuState(4);
             return;
         }
-        func_ov027_020b8ca8(g_context_0206c464->panel, *func_ov002_02062000());
+        func_ov027_020b8ca8(g_context_0206c464->panel, (u16)(*func_ov002_02062000()));
         break;
     }
 }

@@ -43,7 +43,7 @@ extern RecordEntry *GetActiveRecordEntryOrNull_02029548(int index);
 extern ItemSlot *func_ov075_020d0f34(ItemPicker *picker, RecordEntry *record);
 extern SlotPair1Entry *GetRecordSlotPair1Entry_02051ef4(s32 index);
 extern u32 func_ov039_020bc618(void);
-extern void SetStatusHeaderMessage_020c1dbc(const u16 *shortText, const u16 *longText, int kind, s16 value);
+extern void SetStatusHeaderMessage_020c1dbc(const u16 *shortText, const u16 *longText, int kind, int value);
 
 void UpdateItemDescription_020cd384(ItemPicker *picker)
 {
@@ -85,5 +85,5 @@ void UpdateItemDescription_020cd384(ItemPicker *picker)
         picker->currentScreen = screen;
         picker->onScreenChange(func_ov039_020bc618(), screen);
     }
-    SetStatusHeaderMessage_020c1dbc(title, description, stock > 0, stock);
+    SetStatusHeaderMessage_020c1dbc(title, description, stock > 0, (s16)stock);
 }

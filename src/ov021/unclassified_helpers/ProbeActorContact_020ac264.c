@@ -46,7 +46,7 @@ typedef struct {
     ContactHit hit;
 } ContactResult;
 
-extern void *func_02036240(u16 id);
+extern void *func_02036240(int id);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, s32 unk44);
 extern ContactHit *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern VecFx32 GetShapeCenter_0203b43c(const void *shape);
@@ -65,7 +65,7 @@ BOOL ProbeActorContact_020ac264(int actorId, void *shape, ContactResult *result)
         result->kind = found;
         result->found = found;
     }
-    CollisionQuery_Init_02034c74(&query, 0, func_02036240(actorId), 0xf, 0, 1, shape, &workspace, 0);
+    CollisionQuery_Init_02034c74(&query, 0, func_02036240((u16)actorId), 0xf, 0, 1, shape, &workspace, 0);
     sweep = query;
     filter.func = func_ov021_020a9230;
     filter.arg = NULL;

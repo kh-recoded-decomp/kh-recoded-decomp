@@ -15,7 +15,7 @@ typedef struct ActorAlphaCommand {
 
 extern int ScriptVm_ReadOperandInt_02025de4(void *context, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *context, ScriptOperand *operand);
-extern void *func_02036240(u16 actorId);
+extern void *func_02036240(int actorId);
 extern fx32 EvaluateInterpolationCurve_02025718(int curveType, u32 duration, int framesRemaining);
 extern fx32 ScaleAroundPivot_020257b0(fx32 progress, fx32 target, fx32 start);
 extern void func_ov001_0208e320(int actorId, int alpha, BOOL translucent);
@@ -33,7 +33,7 @@ int ScriptCmd_UpdateActorAlphaFade_0208e408(void *context, ActorAlphaCommand *co
     duration = ScriptVm_ReadOperandInt_02025de4(context, &command->operands[3]);
     startAlpha = ScriptVm_ReadOperandFx32_02025df8(context, &command->operands[1]);
     targetAlpha = ScriptVm_ReadOperandFx32_02025df8(context, &command->operands[2]);
-    func_02036240(actorId);
+    func_02036240((u16)actorId);
     if (--command->framesRemaining == 0) {
         func_ov001_0208e320(actorId, targetAlpha >> 12, FALSE);
         return 1;

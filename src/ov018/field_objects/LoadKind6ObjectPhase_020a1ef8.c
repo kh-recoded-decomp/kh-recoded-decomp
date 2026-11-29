@@ -85,7 +85,7 @@ extern s16 func_ov021_020a89a8(EntryGroupDesc *desc);
 extern void func_0202ed9c(void *object, u16 *counter, int arg, int count);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
 extern BOOL IsNodeFlagBitClear_020872b8(FieldObject *obj);
-extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u8 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
+extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u32 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
 extern void func_020358b0(int index, u16 *counter, int arg, int count);
 extern Actor *func_02036240(u32 id);
 extern void RebindAnimTracks_020809d0(void *anim, int blendIndex, int frame);
@@ -163,12 +163,12 @@ void LoadKind6ObjectPhase_020a1ef8(FieldObject *obj, int phase, u16 *counter, in
     }
     if (phase == kind) {
         if (obj->flags & 1) {
-            func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, obj->actorId, buffer, 3, 0x1000, 0x1000, 0x1000, 0, 1, 0);
+            func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, (u8)obj->actorId, buffer, 3, 0x1000, 0x1000, 0x1000, 0, 1, 0);
         } else {
             if (obj->state != 0 || !IsNodeFlagBitClear_020872b8(obj)) {
                 return;
             }
-            func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, obj->actorId, buffer, -1, 0, 0, 0, 0, 1, 0);
+            func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, (u8)obj->actorId, buffer, -1, 0, 0, 0, 0, 1, 0);
         }
         func_020358b0(obj->actorId, counter, arg, 4);
         (*counter)++;

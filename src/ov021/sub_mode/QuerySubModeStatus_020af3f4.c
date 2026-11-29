@@ -6,9 +6,9 @@ typedef struct SubModeState {
 
 extern SubModeState *data_ov021_020b56a0;
 
-extern int func_ov046_020c14fc(void);
-extern int func_ov042_020bd4ac(void);
-extern int func_ov043_020bcacc(void);
+extern u16 func_ov046_020c14fc(void);
+extern u16 func_ov042_020bd4ac(void);
+extern u16 func_ov043_020bcacc(void);
 
 int QuerySubModeStatus_020af3f4(void)
 {

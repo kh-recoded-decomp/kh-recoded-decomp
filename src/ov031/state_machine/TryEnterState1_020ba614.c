@@ -7,7 +7,7 @@ typedef struct {
 
 extern OverlayState *g_activeState_020bc800;
 extern u32 func_ov001_02063620(void);
-extern u32 func_020365a4(void);
+extern u8 func_020365a4(void);
 
 u32 TryEnterState1_020ba614(void)
 {

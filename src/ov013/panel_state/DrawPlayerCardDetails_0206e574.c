@@ -44,7 +44,7 @@ extern int DispatchContextCommand_02066c78(int command, int value, int extra, vo
 extern s32 func_ov013_02070cb4(void);
 extern char *func_ov002_020621c4(int index, int extra);
 extern void *OS_SNPrintf_0202e080(u16 *dst, unsigned int len, const char *fmt, ...);
-extern u32 func_0202b788(void);
+extern s16 func_0202b788(void);
 extern u16 *CopyWideStringCapitalized_02066430(u16 *dst, const u16 *src, int size);
 extern u16 *CopyWideStringWithNewline_02066484(u16 *dst, int size, const u16 *src, int breakIndex);
 extern void func_ov002_02061b74(int param1, int p2, int p3, int p4, int p5, int p6, int p7, u16 *text);

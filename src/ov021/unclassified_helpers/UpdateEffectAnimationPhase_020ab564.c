@@ -17,9 +17,9 @@ typedef struct {
 
 extern const VecFx32 data_02053438;
 
-extern int func_0202f4b8(void *animation, u16 index);
+extern int func_0202f4b8(void *animation, int index);
 extern HitResult func_ov021_020ab0c8(void *context, EffectObj *obj, VecFx32 *position, const VecFx32 *velocity);
-extern BOOL func_ov021_020ab41c(EffectObj *obj, int delta);
+extern s16 func_ov021_020ab41c(EffectObj *obj, int delta);
 
 BOOL UpdateEffectAnimationPhase_020ab564(void *context, EffectObj *obj, int delta)
 {
@@ -29,7 +29,7 @@ BOOL UpdateEffectAnimationPhase_020ab564(void *context, EffectObj *obj, int delt
     int duration;
 
     for (i = 0; i < 5; i++) {
-        duration = func_0202f4b8(obj->animation, i);
+        duration = func_0202f4b8(obj->animation, (u16)i);
         if (duration > 0) {
             break;
         }

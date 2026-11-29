@@ -8,12 +8,12 @@ typedef struct StageGroup {
 } StageGroup;
 
 extern s32 g_stageEventsState;
-extern StageGroup *GetStageObjectHandle(u16 groupId);
+extern StageGroup *GetStageObjectHandle(u32 groupId);
 
 BOOL GetStageSlotLock1IfActive(s16 groupIndex)
 {
     if (g_stageEventsState != -1) {
-        return GetStageObjectHandle(groupIndex + 1)->state & 1;
+        return GetStageObjectHandle((u16)(groupIndex + 1))->state & 1;
     }
     return FALSE;
 }

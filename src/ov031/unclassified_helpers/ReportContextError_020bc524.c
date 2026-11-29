@@ -6,7 +6,7 @@ typedef struct {
 } OverlayState;
 
 extern OverlayState *g_activeState_020bc800;
-extern u32 GetCtxModeByte_02068084(void);
+extern s8 GetCtxModeByte_02068084(void);
 extern void func_ov001_0206459c(u32 messageId, u32 severity, u32 code);
 
 void ReportContextError_020bc524(u32 code)

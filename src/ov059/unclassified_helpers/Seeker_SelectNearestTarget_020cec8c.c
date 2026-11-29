@@ -52,7 +52,7 @@ extern ActorNode *func_02036240(u32 actorId);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern u16 func_ov001_02087928(void);
-extern u16 func_ov001_02087944(u16 startIndex);
+extern u16 func_ov001_02087944(s32 startIndex);
 extern int QueryStageEventPlacement_02087bec(u32 id, int arg, VecFx32 *position, u16 *next);
 
 void Seeker_SelectNearestTarget_020cec8c(Seeker *seeker) {
@@ -94,7 +94,7 @@ void Seeker_SelectNearestTarget_020cec8c(Seeker *seeker) {
             }
         }
     }
-    for (event = func_ov001_02087928(); event != 0; event = func_ov001_02087944(event)) {
+    for (event = func_ov001_02087928(); event != 0; event = func_ov001_02087944((u16)event)) {
         BOOL found;
         sub = 0;
         found = QueryStageEventPlacement_02087bec(event, 0, &eventPos, &next);

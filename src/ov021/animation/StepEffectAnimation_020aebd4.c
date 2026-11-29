@@ -8,7 +8,7 @@ typedef struct AnimatedEffect {
     u8 tracks[1];
 } AnimatedEffect;
 
-extern BOOL AdvanceAnimationTracks_0202ef24(void *tracks, fx32 step);
+extern u16 AdvanceAnimationTracks_0202ef24(void *tracks, fx32 step);
 
 BOOL StepEffectAnimation_020aebd4(AnimatedEffect *effect, fx32 step)
 {

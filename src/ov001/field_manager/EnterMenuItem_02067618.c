@@ -33,7 +33,7 @@ typedef struct MenuScene {
 extern MenuScene *data_ov001_020a046c;
 extern u8 *data_0205fe0c;
 
-extern void MI_CpuFill8_01ff8830(void *dst, u8 val, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dst, u32 val, u32 size);
 extern void MIi_CpuClearFast_01ff8740(u32 data, void *dst, u32 size);
 extern void func_ov001_020645dc(u32 flag);
 extern void InitLayerSlotsFromData_02066e8c(void);
@@ -52,7 +52,7 @@ void EnterMenuItem_02067618(int index) {
     scene->selected = selected;
     scene->cursor = 0;
     scene->scroll = 0;
-    MI_CpuFill8_01ff8830(scene->history, 0, sizeof(scene->history));
+    MI_CpuFill8_01ff8830(scene->history, (u8)0, sizeof(scene->history));
     scene->needsRedraw = 1;
     scene->timer = 0;
     if (item->flagIndex >= 0) {

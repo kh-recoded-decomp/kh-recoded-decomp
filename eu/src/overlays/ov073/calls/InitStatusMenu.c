@@ -150,7 +150,7 @@ extern void ComputePlayerStats(SaveData *save, PlayerStats *out, BOOL recompute,
 extern void RefreshStatusMenuData(SaveData *save, void *preview);
 extern int GetFieldCad0(void);
 extern int GetMenuStackDepth(void);
-extern void LoadSlotSubBgImage(int a, int b, int c, u16 d);
+extern void LoadSlotSubBgImage(int a, int b, int c, int d);
 extern void ResetStatusPageState(StatusMenu *menu);
 extern void SetEntrySlotsVisible(void *widgets, void *widget, int visible);
 extern void RuntimeState_SetCondition(BOOL flag);
@@ -376,7 +376,7 @@ int InitStatusMenu(StatusMenu *menu)
         value = FALSE;
     }
     menu->eventsLocked = value;
-    LoadSlotSubBgImage(0, 3, 0, value);
+    LoadSlotSubBgImage(0, 3, 0, (u16)value);
 
     handlers = &menu->handlers[menu->page];
     ResetStatusPageState(menu);

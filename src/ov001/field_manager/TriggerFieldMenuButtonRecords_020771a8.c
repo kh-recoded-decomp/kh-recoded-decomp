@@ -27,7 +27,7 @@ extern const ButtonRecordTable data_ov001_0209dee4;
 extern SaveData *g_saveData_0205fe0c;
 
 extern void *GetSceneTagTracker_020711b0(void);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *pool, void *record);
 
 void TriggerFieldMenuButtonRecords_020771a8(FieldMenu *menu)
@@ -40,10 +40,10 @@ void TriggerFieldMenuButtonRecords_020771a8(FieldMenu *menu)
         return;
     }
     recordIds = table.recordIds[g_saveData_0205fe0c->controls.altControls][g_saveData_0205fe0c->controls.swapActions];
-    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, recordIds[2]));
+    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, (u16)recordIds[2]));
     if (menu->entryCount < 2) {
         return;
     }
-    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, recordIds[0]));
-    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, recordIds[1]));
+    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, (u16)recordIds[0]));
+    TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, (u16)recordIds[1]));
 }

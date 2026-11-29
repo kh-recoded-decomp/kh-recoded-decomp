@@ -26,10 +26,10 @@ typedef struct Registry
 
 extern s32 ContainsMatchingEntry(Record *self, u32 kind);
 extern s32 Record_GetKindPayloadAddress(Record *rec);
-extern u8 *GetWorldMeshNamedEntry(u8 id);
+extern u8 *GetWorldMeshNamedEntry(int id);
 extern BOOL WorldNamedEntryHasKind(u8 *entry, u32 kind);
 extern int GetCurrentSceneEntryIndex(void);
-extern int GetSceneEntryPatrolSurfaceFilterByte(int group, s8 slot);
+extern int GetSceneEntryPatrolSurfaceFilterByte(int group, int slot);
 extern Registry *GetActorRegistry(void);
 extern int GetSignedByteAt2(u8 *entry);
 
@@ -46,10 +46,10 @@ BOOL FilterPatrolMoveSurface(Record *record, Unit *unit)
 
         for (i = 0; i < 4; i++)
         {
-            if (WorldNamedEntryHasKind(GetWorldMeshNamedEntry(ids[i]), 1))
+            if (WorldNamedEntryHasKind(GetWorldMeshNamedEntry((u8)ids[i]), 1))
                 break;
         }
-        expected = GetSceneEntryPatrolSurfaceFilterByte(GetCurrentSceneEntryIndex(), -1 - unit->slotIndex);
+        expected = GetSceneEntryPatrolSurfaceFilterByte(GetCurrentSceneEntryIndex(), (s8)(-1 - unit->slotIndex));
         id = ids[i];
         table = *GetActorRegistry()->tables;
         entry = (id == 0xFF) ? NULL : table->entries + id * 0x14;

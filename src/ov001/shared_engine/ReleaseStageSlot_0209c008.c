@@ -6,7 +6,7 @@ typedef struct StageSlots {
 } StageSlots;
 
 extern StageSlots *data_ov001_020a0508;
-extern int func_ov001_0208f0bc(void *slot);
+extern u16 func_ov001_0208f0bc(void *slot);
 
 int ReleaseStageSlot_0209c008(int index)
 {

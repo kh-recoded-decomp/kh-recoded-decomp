@@ -33,7 +33,7 @@ extern void func_ov086_020c1470(void *container, int layer, CellPosition *positi
 extern int func_0204f0b4(void *manager, u32 source, int enable);
 extern void func_0204f13c(void *manager, int cell, CellPosition *position);
 extern void func_0204f2e4(void *manager, int cell);
-extern void func_0204f204(void *widget, int cell, u16 frame);
+extern void func_0204f204(void *widget, int cell, int frame);
 extern void func_0204f378(void *widget, int cell, BOOL visible);
 extern void ResolveEntryStoreWord_020b9088(void *container, int elementId, void (*callback)(void));
 extern void OnSliderTouched_020c2040(void);
@@ -75,8 +75,8 @@ void InitRecordPanelDigits_020c1ba8(RecordPanel *panel)
         func_0204f2e4(container, panel->digitCells[i]);
         x -= gapTable.gaps[i];
     }
-    func_0204f204(container, panel->digitCells[2], 10);
-    func_0204f204(container, panel->digitCells[5], 10);
+    func_0204f204(container, panel->digitCells[2], (u16)10);
+    func_0204f204(container, panel->digitCells[5], (u16)10);
     func_0204f378(container, panel->digitCells[7], FALSE);
     func_0204f378(container, panel->digitCells[8], FALSE);
     ResolveEntryStoreWord_020b9088(container, 0x15, OnSliderTouched_020c2040);

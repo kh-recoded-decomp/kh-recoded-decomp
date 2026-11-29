@@ -52,7 +52,7 @@ static inline VecFx32 SubtractVecFx32Out_02047d2cValue(const VecFx32 *a, const V
 }
 #endif
 extern fx32 func_0203d4d0(const OrientedBox *box, const VecFx32 *axis);
-extern BOOL func_02047d5c(fx32 extent, const VecFx32 *diff, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
+extern BOOL func_02047d5c(fx32 extent, const VecFx32 *diff, const VecFx32 *axis, s32 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern BOOL func_0204a9e4(const VecFx32 *a, const VecFx32 *b, VecFx32 *cross);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
@@ -78,7 +78,7 @@ BOOL SweepObbAgainstObb_02047b40(OrientedBox **boxARef, OrientedBox **boxBRef, v
             fx32 extent;
             axis = boxes[i]->axes[j];
             extent = boxes[i]->halfExtents[j];
-            if (!func_02047d5c(extent + func_0203d4d0(boxes[(s8)(i ^ 1)], &axis), &diff, &axis, 0, velocity, &result, NULL)) {
+            if (!func_02047d5c(extent + func_0203d4d0(boxes[(s8)(i ^ 1)], &axis), &diff, &axis, (u8)0, velocity, &result, NULL)) {
                 return FALSE;
             }
         }
@@ -102,7 +102,7 @@ BOOL SweepObbAgainstObb_02047b40(OrientedBox **boxARef, OrientedBox **boxBRef, v
                         extent += func_02047dac(FixedPointMultiply12(dot, boxes[k]->halfExtents[l]));
                     }
                 }
-                if (!func_02047d5c(extent, &diff, &axis, 0, velocity, &result, NULL)) {
+                if (!func_02047d5c(extent, &diff, &axis, (u8)0, velocity, &result, NULL)) {
                     return FALSE;
                 }
             }

@@ -13,7 +13,7 @@ extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 extern void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
-extern void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
+extern void CTRDGi_UnlockByProcessor(int lockID, CTRDGLockByProc *info);
 extern void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *r);
 extern void CTRDGi_RestoreAccessCycle_0201243c(CTRDGRomCycle *r);
 extern void CTRDGi_SendtoPxi(u32 data);

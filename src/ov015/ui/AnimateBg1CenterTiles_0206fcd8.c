@@ -22,7 +22,7 @@ typedef struct {
     u8 screenBank[1];
 } SceneContext;
 
-extern ScreenEntry *func_ov027_020b8558(void *owner, u16 entryId);
+extern ScreenEntry *func_ov027_020b8558(void *owner, int entryId);
 extern void GX_LoadBG1Scr_02007630(const void *src, u32 offset, u32 size);
 extern const FrameTable data_ov015_0207a07c[];
 extern SceneContext *data_ov015_0207e960;
@@ -36,11 +36,11 @@ void AnimateBg1CenterTiles_0206fcd8(void) {
 
     if (data_ov015_0207e960->animTimer == 0) {
         data_ov015_0207e960->animFrame = nextFrames.values[data_ov015_0207e960->animFrame];
-        entry = func_ov027_020b8558(data_ov015_0207e960->screenBank, mainScreenIds.values[data_ov015_0207e960->animFrame]);
+        entry = func_ov027_020b8558(data_ov015_0207e960->screenBank, (u16)mainScreenIds.values[data_ov015_0207e960->animFrame]);
         for (row = 0; row < 10; row++) {
             GX_LoadBG1Scr_02007630(&entry->screen->tiles[row * 12], (row + 6) * 0x40, 0x18);
         }
-        entry = func_ov027_020b8558(data_ov015_0207e960->screenBank, subScreenIds.values[data_ov015_0207e960->animFrame]);
+        entry = func_ov027_020b8558(data_ov015_0207e960->screenBank, (u16)subScreenIds.values[data_ov015_0207e960->animFrame]);
         for (row = 0; row < 2; row++) {
             GX_LoadBG1Scr_02007630(&entry->screen->tiles[row * 7], row * 0x40 + 0x1a, 0xe);
         }

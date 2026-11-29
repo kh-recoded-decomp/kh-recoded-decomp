@@ -101,7 +101,7 @@ extern SaveData *gSaveIoStateDataTail;
 extern const RefreshArgs gMatrixEventRefreshRequestTemplate;
 extern const GroupPair sMatrixNavigationGraph[];
 
-extern BOOL AdvanceAnimationTracks(SceneNode *node, fx32 delta);
+extern u16 AdvanceAnimationTracks(SceneNode *node, fx32 delta);
 extern void SceneNode_Draw(SceneNode *node);
 extern void SetModelAnimationFrameWithSingleWrap(void *effect, int kind, int arg);
 extern BOOL PlaySoundEffect(int seqArcNo, int index);

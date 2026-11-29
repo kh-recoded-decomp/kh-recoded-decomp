@@ -23,7 +23,7 @@ extern ReactionEntry *GetBoundedEntryField_0206db5c(int id);
 extern int func_ov052_020d1238(ReactionEntry *entry, int *out);
 extern void func_ov052_020d1170(ReactionEntry *entry, int reaction);
 extern u32 random_next_scaled_0202aa04(u32 range);
-extern BOOL IsPlayerEntryFlagSet_02050014(u8 index, int flag);
+extern BOOL IsPlayerEntryFlagSet_02050014(int index, int flag);
 
 int RollEntryReaction_020ad4a4(ReactionSource *source, ReactionParams *params, int *out)
 {
@@ -39,7 +39,7 @@ int RollEntryReaction_020ad4a4(ReactionSource *source, ReactionParams *params, i
         reaction = 0;
         if (random_next_scaled_0202aa04(0x64000) < 0x4b000) {
             reaction++;
-            if (IsPlayerEntryFlagSet_02050014(entry->playerIndex, 0x33)) {
+            if (IsPlayerEntryFlagSet_02050014((u8)entry->playerIndex, 0x33)) {
                 reaction++;
             }
         }

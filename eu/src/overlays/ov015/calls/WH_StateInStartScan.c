@@ -39,7 +39,7 @@ extern u8 gWirelessScanBuffer[];
 extern u16 WM_GetAllowedChannel(void);
 extern u16 GetDispersionScanPeriod(void);
 extern void WH_SetError(int code);
-extern void MI_CpuFill8(void *destination, u8 value, u32 size);
+extern void MI_CpuFill8(void *destination, u32 value, u32 size);
 extern int WM_StartScanEx(void (*callback)(void *arg), const WMScanExParam *param);
 extern void WH_StateOutStartScanEx(void *arg);
 
@@ -77,7 +77,7 @@ BOOL WH_StateInStartScan(void)
     gWhScanExParam.scanBufSize = 0x400;
     gWhScanExParam.scanType = 1;
     gWhScanExParam.ssidLength = 0;
-    MI_CpuFill8(gWhScanExParam.ssid, 0xff, sizeof(gWhScanExParam.ssid));
+    MI_CpuFill8(gWhScanExParam.ssid, (u8)0xff, sizeof(gWhScanExParam.ssid));
 
     result = WM_StartScanEx(WH_StateOutStartScanEx, &gWhScanExParam);
     if (result == 2) {

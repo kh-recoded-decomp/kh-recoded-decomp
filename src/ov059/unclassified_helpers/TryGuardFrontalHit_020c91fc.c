@@ -32,7 +32,11 @@ typedef struct HitInfo {
 extern VecFx32 *Actor_GetModelPosition_020cd0d8(Actor *actor);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(int vertical, int horizontal);
+#else
+extern u16 FixedPointAtan2_020062bc(int vertical, int horizontal);
+#endif
 extern u16 func_ov059_020cd0e4(Actor *actor);
 
 BOOL TryGuardFrontalHit_020c91fc(Actor *actor, HitInfo *hit)

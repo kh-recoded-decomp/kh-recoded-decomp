@@ -25,7 +25,7 @@ struct Actor {
     ActorStateFunc setState;
 };
 
-extern void *func_ov001_0206db78(u8 index);
+extern void *func_ov001_0206db78(u32 index);
 extern void func_ov059_020c997c(Actor *actor);
 extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
 extern BOOL HasFlagsAt0xc_020a751c(void *holder, u16 mask);
@@ -44,7 +44,7 @@ void Actor_UpdateChargeState_020cb5a8(Actor *actor) {
     u32 heavy;
     fx32 charge;
 
-    input = func_ov001_0206db78(actor->playerIndex);
+    input = func_ov001_0206db78((u8)actor->playerIndex);
     heavy = actor->flags & 4;
     charge = actor->chargeTime;
 

@@ -117,7 +117,7 @@ extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *o
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
-extern void *func_02036240(u16 actorId);
+extern void *func_02036240(int actorId);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void func_ov021_020a9268(void);
@@ -212,7 +212,7 @@ void UpdateGroundSlamAction_020d8298(Actor *actor)
         swept.delta = dropDelta;
         OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
         sweptCopy = swept;
-        target = func_02036240(actor->player);
+        target = func_02036240((u16)actor->player);
         CollisionQuery_Init_02034c74(&cylinderQuery, 0, target, 9, 1, 1, &sweptCopy, &workspace, NULL);
         sweep = cylinderQuery;
         filterArg.raw = 0;

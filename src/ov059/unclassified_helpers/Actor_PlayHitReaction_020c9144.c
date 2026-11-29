@@ -15,7 +15,11 @@ struct Actor {
 
 extern u16 GetLinkedAngleOffset_020cd0e4(Actor *actor);
 extern void VEC_Normalize_01ff9f88(const VecFx32 *src, VecFx32 *dst);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern u32 func_0202a9d0(int range);
 
 void Actor_PlayHitReaction_020c9144(Actor *actor) {

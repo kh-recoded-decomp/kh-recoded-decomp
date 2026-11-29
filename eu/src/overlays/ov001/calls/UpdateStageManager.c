@@ -149,7 +149,7 @@ extern StageActor *GetStageActor(int id);
 extern BOOL IsCommandType4(StageCommand *command);
 extern BOOL HasSessionContext(void);
 extern int GetFieldSessionState(void);
-extern u32 GetSmallRecordIndex(StageCommand *command);
+extern u16 GetSmallRecordIndex(StageCommand *command);
 extern void ReleaseStageSlotEntry(int kind, u32 index);
 extern u16 IsSlotEntryUsed(void *list, int slot);
 

@@ -66,7 +66,7 @@ extern void ClearRecord68_020aa1dc(void *handle);
 extern void InitSlotTable_020a98e8(SlotTable *table, u8 player);
 extern void InitSlotMarker_020ab6dc(void *marker, u32 player);
 extern void InitMemberGroup_020ad5c8(void *members);
-extern void func_ov021_020a7cc8(void *stats, int kind, u8 player);
+extern void func_ov021_020a7cc8(void *stats, int kind, u32 player);
 extern void func_ov052_020ca20c(Actor *actor, void *linkState);
 
 void ResetActorCombatState_020ccae8(Actor *actor)
@@ -108,7 +108,7 @@ void ResetActorCombatState_020ccae8(Actor *actor)
     }
     InitSlotMarker_020ab6dc(actor->marker, actor->player);
     InitMemberGroup_020ad5c8(actor->members);
-    func_ov021_020a7cc8(actor->stats, actor->kind, actor->player);
+    func_ov021_020a7cc8(actor->stats, actor->kind, (u8)actor->player);
     actor->markerIndex = -1;
     func_ov052_020ca20c(actor, actor->linkState);
     if (actor->onInit != NULL) {

@@ -18,7 +18,7 @@ typedef struct FieldObjectList {
 extern VecFx32 *func_ov021_020af5b4(void);
 extern fx32 func_ov042_020bd584(void);
 extern FieldObject *func_ov001_0207f4b4(FieldObjectList *list, int index);
-extern void *func_02036810(u16 slotIndex);
+extern void *func_02036810(int slotIndex);
 extern void func_ov001_02082784(FieldObject *object, VecFx32 *target);
 
 BOOL LaunchMatchingFieldObject_020827d4(FieldObjectList *list, u32 ownerId, fx32 x)
@@ -33,7 +33,7 @@ BOOL LaunchMatchingFieldObject_020827d4(FieldObjectList *list, u32 ownerId, fx32
 
     for (i = 0; i < count; i++) {
         object = func_ov001_0207f4b4(list, i);
-        if (object->ownerId == ownerId && object->state == 2 && func_02036810(object->slotIndex) != NULL) {
+        if (object->ownerId == ownerId && object->state == 2 && func_02036810((u16)object->slotIndex) != NULL) {
             position.x = x;
             position.y = height;
             position.z = 0;

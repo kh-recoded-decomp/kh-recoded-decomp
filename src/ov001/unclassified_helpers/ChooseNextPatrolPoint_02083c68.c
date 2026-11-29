@@ -17,7 +17,7 @@ extern SlotEntry *FindActiveSlotEntry_02083c38(PatrolObject *object);
 extern VecFx32 *func_ov001_0206dc4c(int index);
 extern signed char GetCtxModeByte_02068084(void);
 extern int func_ov001_02067ed4(void);
-extern u32 func_ov001_02068254(int kind);
+extern u8 func_ov001_02068254(int kind);
 extern u32 random_next_scaled_0202aa04(u32 upperBound);
 extern fx32 func_01ffa0f4(const VecFx32 *a, const VecFx32 *b);
 

@@ -41,7 +41,7 @@ typedef struct {
 extern u8 *data_0205fe0c;
 
 extern void SetDigitDisplay_020be2c8(void *cells, int first, int value, void *origin);
-extern void SetEntrySlotsVisible_020b9580(void *cells, int *slots, u16 visible);
+extern void SetEntrySlotsVisible_020b9580(void *cells, int *slots, int visible);
 extern void SetScoreDisplay_020bf338(ScoreScreen *screen, int digitsA, int digitsB, int digitsC,
                                      int valueC, u16 firstVisible, u16 secondVisible);
 
@@ -69,8 +69,8 @@ void ApplyScoreEvents_020bf388(ScoreScreen *screen)
             SetDigitDisplay_020be2c8(cells, screen->digitsA, *(int *)(state + 0x28d0), NULL);
             SetDigitDisplay_020be2c8(cells, screen->digitsB, -1, NULL);
             SetDigitDisplay_020be2c8(cells, screen->digitsC, -1, NULL);
-            SetEntrySlotsVisible_020b9580(cells, screen->secondSlots, 0);
-            SetEntrySlotsVisible_020b9580(cells, screen->firstSlots, 0);
+            SetEntrySlotsVisible_020b9580(cells, screen->secondSlots, (u16)0);
+            SetEntrySlotsVisible_020b9580(cells, screen->firstSlots, (u16)0);
             break;
         case 1:
             value = event->arg.value;

@@ -28,7 +28,7 @@ typedef struct TagListOwner {
 
 extern TagListOwner *func_ov001_02073060(void);
 extern BOOL func_ov001_020645c8(u32 value);
-extern void RegisterTaggedEntry_0204ff18(u16 tag);
+extern void RegisterTaggedEntry_0204ff18(u32 tag);
 
 void RegisterOverlay053TaggedEntries_020d23d8(void)
 {
@@ -37,7 +37,7 @@ void RegisterOverlay053TaggedEntries_020d23d8(void)
 
     if (owner != NULL && !func_ov001_020645c8(0x360b)) {
         for (i = 0; i < owner->u.header->count; i++) {
-            RegisterTaggedEntry_0204ff18(owner->u.table->slots[i].tag);
+            RegisterTaggedEntry_0204ff18((u16)owner->u.table->slots[i].tag);
         }
     }
 }

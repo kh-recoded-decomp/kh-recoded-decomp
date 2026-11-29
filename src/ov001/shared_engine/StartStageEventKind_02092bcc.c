@@ -107,8 +107,8 @@ typedef struct StageEvent {
 
 extern const EventKindTable data_ov001_0209e52c;
 extern void func_01ff88c4(void *dst, u32 value, u32 size);
-extern StageActor *GetStageActor_0209c040(s16 id);
-extern void *GetStageAuxRecord_0209c1b0(u16 id);
+extern StageActor *GetStageActor_0209c040(int id);
+extern void *GetStageAuxRecord_0209c1b0(u32 id);
 extern int ReleaseStageSlotEntry_0209c024(int index, int slot);
 extern void ZeroActorSubStruct_02092790(void *aux);
 extern void func_ov001_02091ac0(StageActor *actor, u32 firstId, u32 secondId, int flags);
@@ -117,7 +117,7 @@ extern u16 FindStageObjectByOwner_020995c4(u16 slot, u32 owner);
 extern StageRecord *GetStageObjectRecord_0209c0a0(u32 id);
 extern void BindSlotToSourceCell_020926a4(void *aux, void *cell);
 extern u16 SpawnStageObjectActor_02096ae0(StageEvent *event, SpawnRequest *request, int flags);
-extern StageController *GetStageController_0209c120(u16 slot);
+extern StageController *GetStageController_0209c120(u32 slot);
 extern void Obj_SetField14_0209839c(StageController *controller, s32 value);
 extern void ChooseWanderDestination_02097c78(StageEvent *event, StageActor *actor, VecFx32 *out);
 extern void ClearActorMotionState_02091194(StageActor *actor);
@@ -169,8 +169,8 @@ void StartStageEventKind_02092bcc(StageEvent *event, int kind)
     StageActor *actor;
     EventKindInfo *info;
 
-    actor = GetStageActor_0209c040(event->actorId);
-    aux = GetStageAuxRecord_0209c1b0(event->auxId);
+    actor = GetStageActor_0209c040((s16)event->actorId);
+    aux = GetStageAuxRecord_0209c1b0((u16)event->auxId);
     table = data_ov001_0209e52c;
     if (actor == NULL) {
         return;
@@ -212,7 +212,7 @@ void StartStageEventKind_02092bcc(StageEvent *event, int kind)
         request.nameIndex = spawnPoint.nameIndex;
         request.mirrored = mirrored;
         slot = SpawnStageObjectActor_02096ae0(event, &request, 0);
-        controller = GetStageController_0209c120(slot);
+        controller = GetStageController_0209c120((u16)slot);
         if (controller != NULL) {
             controller->flags |= 4;
             controller->flags |= 8;
@@ -265,7 +265,7 @@ void StartStageEventKind_02092bcc(StageEvent *event, int kind)
         break;
     }
     if (event->slot != 0) {
-        StageController *controller = GetStageController_0209c120(event->slot);
+        StageController *controller = GetStageController_0209c120((u16)event->slot);
         if (controller != NULL) {
             Obj_SetField14_0209839c(controller, point.scale.x);
         }

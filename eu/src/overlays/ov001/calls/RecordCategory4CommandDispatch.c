@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern int GetCtxModeByte(void);
+extern s8 GetCtxModeByte(void);
 extern void SetSessionFlag(u32 flag);
 extern void AddSessionCounter(int category, int amount);
 extern u32 ReadSessionPackedBits(u32 category, u32 index);

@@ -20,7 +20,7 @@ typedef struct {
     UnitObj *leader;
 } UnitGroup;
 
-extern int AdvanceOwnerAnimation_020ab41c(UnitObj *owner, fx32 step);
+extern s16 AdvanceOwnerAnimation_020ab41c(UnitObj *owner, fx32 step);
 extern void RebindModelAnimTracks_020ab2f0(UnitObj *rig, int blend);
 extern void AdvanceToSecondPhase_020ab5f0(UnitObj *obj);
 extern void PlaySoundChecked_0204d8d0(int id, int flag);

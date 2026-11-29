@@ -15,7 +15,7 @@ typedef struct FieldObjectDesc {
 } FieldObjectDesc;
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
-extern void *CreateWorkSlotObjectClass_0208190c(u16 count, const FieldObjectDesc *desc);
+extern void *CreateWorkSlotObjectClass_0208190c(int count, const FieldObjectDesc *desc);
 extern void func_ov001_0207ee04(int index, void *entry);
 
 BOOL ScriptCmd_CreateWorkSlotObject_0207feb8(ScriptContext *context, ScriptOperand *operands)
@@ -29,6 +29,6 @@ BOOL ScriptCmd_CreateWorkSlotObject_0207feb8(ScriptContext *context, ScriptOpera
     desc.actorKind = ScriptVm_ReadOperandInt_02025de4(context, &operands[2]);
     desc.unk_02 = ScriptVm_ReadOperandInt_02025de4(context, &operands[3]);
     desc.unk_03 = ScriptVm_ReadOperandInt_02025de4(context, &operands[4]);
-    func_ov001_0207ee04(slot, CreateWorkSlotObjectClass_0208190c(count, &desc));
+    func_ov001_0207ee04(slot, CreateWorkSlotObjectClass_0208190c((u16)count, &desc));
     return TRUE;
 }

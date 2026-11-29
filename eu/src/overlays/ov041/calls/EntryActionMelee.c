@@ -18,7 +18,7 @@ extern void ChooseEntryMainTarget(StageEntry *entry);
 extern void FinishEntryAction(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
 extern void GetEntryMoveEnds(StageEntry *entry, VecFx32 *start, VecFx32 *end, BOOL toTarget);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void StartStageEntryMotion(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, fx32 duration,
                                   int profile);
 extern void GetPositionAboveGround(VecFx32 *position, StageEntry *entry);
@@ -84,7 +84,7 @@ void EntryActionMelee(u8 entryIndex)
         SetSceneEntryAnimation(entry, (u8)(action->animation - 1), 1, 1);
         GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&grid, 0, 1);
+        GetStageGridPosition(&grid, (u8)0, (u8)1);
         end.z = grid.z;
         StartStageEntryMotion(entry, &start, &end, FRAME_TO_FX32(action->effectFrame) - FRAME_TO_FX32(action->castFrame),
                               STAGE_MOTION_EASE_OUT);

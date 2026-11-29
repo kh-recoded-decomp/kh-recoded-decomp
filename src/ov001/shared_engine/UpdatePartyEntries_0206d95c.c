@@ -54,7 +54,7 @@ typedef struct SelectionRecord {
 
 extern PartyManager *data_ov001_020a049c;
 extern void func_ov021_020a746c(void *motion);
-extern void WakeNearbyIdleNodes_02066874(s8 target);
+extern void WakeNearbyIdleNodes_02066874(int target);
 extern void UpdateAllTrackedProbes_0206c9fc(int arg);
 extern int ApplyPendingLevelUps_0206ccd8(void);
 extern void func_ov021_020a8ab4(GroupRequest *request);
@@ -65,7 +65,7 @@ extern void FlushHudWidgetAndSetState_020724e0(u8 value, u16 level, u16 nextLeve
 extern BOOL func_ov001_0206e2d0(void);
 extern SelectionRecord *GetOverlaySelectionRecord(int index);
 extern int AddSlotItemUses_02050408(int order);
-extern void func_ov001_020784a4(u16 id, u16 uses);
+extern void func_ov001_020784a4(s32 id, s32 uses);
 
 void UpdatePartyEntries_0206d95c(int arg)
 {
@@ -93,7 +93,7 @@ void UpdatePartyEntries_0206d95c(int arg)
             if ((entry->flags & 0x10) <= 0 && (entry->flags & 0x20) <= 0) {
                 func_ov021_020a746c(entry->motion);
             }
-            WakeNearbyIdleNodes_02066874(i);
+            WakeNearbyIdleNodes_02066874((s8)i);
             actor = entry->actor;
             if (actor != NULL && actor->onIdle != NULL) {
                 actor->onIdle(actor);
@@ -123,7 +123,7 @@ void UpdatePartyEntries_0206d95c(int arg)
         for (; i < items->count; i++) {
             amount = AddSlotItemUses_02050408(i);
             if (amount > 0) {
-                func_ov001_020784a4(i, amount);
+                func_ov001_020784a4((u16)i, (u16)amount);
             }
         }
     }

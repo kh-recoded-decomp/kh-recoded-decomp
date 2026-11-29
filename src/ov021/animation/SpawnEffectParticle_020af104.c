@@ -45,7 +45,11 @@ typedef struct {
 
 extern PartyEntry *GetBoundedEntryField_0206db5c(int index);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern VecFx32 func_ov021_020aed24(EffectSystem *system, int slot);
 
 void SpawnEffectParticle_020af104(EffectSystem *system, int slot, ParticleDesc *desc) {

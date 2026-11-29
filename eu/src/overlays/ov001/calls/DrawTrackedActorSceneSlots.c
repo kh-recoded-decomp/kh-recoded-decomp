@@ -47,7 +47,7 @@ extern unsigned int ActorChannel_SelectBuffer();
 extern unsigned int LoadDefaultProjectionValues();
 extern unsigned int SceneNode_Draw();
 extern unsigned int camera_commit_explicit_projection();
-extern unsigned int ActorSlot_GetFlagsByIndex();
+extern u16 ActorSlot_GetFlagsByIndex();
 extern unsigned int ActorRegistry_GetEntityByIndex();
 extern unsigned int DispatchModeUpdate(int arg);
 

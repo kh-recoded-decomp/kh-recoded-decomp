@@ -61,7 +61,7 @@ extern const VecFx32 data_ov056_020d7f70;
 extern int FixedPointMultiply12(int left, int right);
 extern void QuatFromAxisAngle_0202faf8(QuatFx32 *out, const VecFx32 *axis, fx32 angle);
 extern void RebindModelAnimTracks_020ab2f0(SpinUnit *unit, int blend);
-extern int AdvanceOwnerAnimation_020ab41c(SpinUnit *unit, fx32 step);
+extern s16 AdvanceOwnerAnimation_020ab41c(SpinUnit *unit, fx32 step);
 extern void ApplyAreaHitInRadius_020d5308(VecFx32 *center, fx32 radius, SpinOwner *owner, void *extra);
 
 BOOL UpdateSpinAttackUnit_020d54dc(SpinOwner *owner, SpinUnit *unit, fx32 step)

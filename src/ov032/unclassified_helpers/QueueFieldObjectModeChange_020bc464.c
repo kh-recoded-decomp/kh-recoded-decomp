@@ -20,7 +20,7 @@ typedef struct {
     FieldObject *objects;
 } FieldContext;
 
-extern int func_ov032_020bbecc(FieldContext *context, int index);
+extern u8 func_ov032_020bbecc(FieldContext *context, int index);
 extern void func_ov032_020bc3b0(FieldContext *context, int index, int mode, int arg3, int arg4);
 
 void QueueFieldObjectModeChange_020bc464(FieldContext *context, int index, BOOL immediate)

@@ -21,7 +21,7 @@ typedef struct FieldObject {
 
 extern fx32 GetModelAnimationDurationFx32(void *anim, int track);
 extern u8 *ActorRegistry_GetEntityByIndex(int slot);
-extern BOOL AdvanceAnimationTracks(void *animation, fx32 step);
+extern u16 AdvanceAnimationTracks(void *animation, fx32 step);
 extern void ActorSlot_UnlinkByIndex(int index);
 
 int UpdateFieldObjectBreakAnim(FieldObject *object)

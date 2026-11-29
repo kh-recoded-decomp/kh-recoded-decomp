@@ -37,7 +37,7 @@ extern ScrollTextGlobals g_scrollText_020645a0;
 extern u16 FrameTimer_GetDuration_0206148c(FrameTimer *timer);
 extern u16 FrameTimer_GetElapsed_02061400(FrameTimer *timer);
 extern u32 DivideU32_02023fc8(u32 dividend, u32 divisor);
-extern void CopyScrollTextTiles_02061d5c(void *source, int screenIndex, s16 column, s16 row);
+extern void CopyScrollTextTiles_02061d5c(void *source, int screenIndex, int column, int row);
 
 static inline int CompareCoord(int to, int from)
 {
@@ -84,7 +84,7 @@ void StepScrollTextScroll_02061e7c(int screenIndex)
         u8 movedX = (screen->tileX >> 3) != (x >> 3);
 
         if (movedX || movedY) {
-            CopyScrollTextTiles_02061d5c(g_scrollText_020645a0.work->screens[screenIndex].bg, screenIndex, x >> 3, y >> 3);
+            CopyScrollTextTiles_02061d5c(g_scrollText_020645a0.work->screens[screenIndex].bg, screenIndex, (s16)(x >> 3), (s16)(y >> 3));
         }
     }
     screen->tileX = x;

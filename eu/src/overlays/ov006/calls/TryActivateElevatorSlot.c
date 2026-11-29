@@ -21,7 +21,7 @@ typedef struct FieldObject {
 
 extern BOOL IsPlayerInFacingHalfPlane(FieldObject *object, void *query);
 extern u16 FieldObject_GetSavedValue(FieldObject *object);
-extern void FieldObject_SetSavedValue(FieldObject *object, u16 value);
+extern void FieldObject_SetSavedValue(FieldObject *object, u32 value);
 extern void RestartElevatorStateAnimation(FieldObject *object);
 
 int TryActivateElevatorSlot(FieldObject *object, void *query)
@@ -43,7 +43,7 @@ int TryActivateElevatorSlot(FieldObject *object, void *query)
     if (!(FieldObject_GetSavedValue(object) & 1)) {
         FieldObject_SetSavedValue(
             object,
-            FieldObject_GetSavedValue(object) | 1
+            (u16)(FieldObject_GetSavedValue(object) | 1)
         );
     }
     owner->filledSlots++;

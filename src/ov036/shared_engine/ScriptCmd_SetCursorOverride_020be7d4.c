@@ -15,7 +15,7 @@ typedef struct PanelPoint {
 } PanelPoint;
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptVm *vm, ScriptOperand *operand);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void SetPanelCursorOverride_020bd9a4(s32 selection, PanelPoint *position);
 
 BOOL ScriptCmd_SetCursorOverride_020be7d4(ScriptVm *vm, ScriptOperand *operands)

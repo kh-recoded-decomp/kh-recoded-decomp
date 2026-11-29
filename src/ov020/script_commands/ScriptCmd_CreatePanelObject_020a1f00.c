@@ -10,8 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *vm, ScriptOperand *operand);
 extern void *func_ov001_02087214(int tableIndex);
-extern void func_ov020_020a3278(void *table, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
-                                s8 sizeX, s8 sizeY, s16 angleX, s16 angleY, s16 angleZ, s8 mode, fx32 param);
+extern void func_ov020_020a3278(void *table, int objectId, int slot, int packedLow, int packedHigh, VecFx32 *position, s8 sizeX, s8 sizeY, s16 angleX, s16 angleY, s16 angleZ, s8 mode, fx32 param);
 
 int ScriptCmd_CreatePanelObject_020a1f00(void *vm, ScriptOperand *operands)
 {
@@ -39,7 +38,7 @@ int ScriptCmd_CreatePanelObject_020a1f00(void *vm, ScriptOperand *operands)
     angleZ = ScriptVm_ReadOperandInt_02025de4(vm, operands + 12);
     mode = ScriptVm_ReadOperandInt_02025de4(vm, operands + 13);
 
-    func_ov020_020a3278(func_ov001_02087214(tableIndex), objectId, slot, packed, (u16)(packed >> 16), &position,
+    func_ov020_020a3278(func_ov001_02087214(tableIndex), (u16)objectId, slot, (u16)packed, (u8)((u16)(packed >> 16)), &position,
                         sizeX, sizeY, angleX, angleY, angleZ, mode, param);
     return 1;
 }

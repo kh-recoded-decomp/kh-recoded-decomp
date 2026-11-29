@@ -98,7 +98,11 @@ extern u32 func_ov031_020bc040(void);
 extern u32 GetField28_020bbff4(void);
 extern u32 GetPlayerEntryCount_02050050(int player, u32 id);
 extern fx32 FX_Sqrt_01ff9cfc(fx32 value);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void Actor_SetTimeScale_020c7d88(Actor *actor, fx32 scale);
 extern void Actor_SetPaused_020c7e5c(Actor *actor, int paused);

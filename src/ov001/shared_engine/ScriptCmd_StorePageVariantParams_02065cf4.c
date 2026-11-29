@@ -10,7 +10,7 @@ typedef struct ScriptContext ScriptContext;
 
 extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperand *operand);
 extern BOOL GetPageVariantParams_020649d0(u32 index, u32 *outValue, u32 *outParamA, u32 *outParamB, BOOL usePrimary);
-extern void WriteSessionPackedBits_0206459c(u16 bitOffset, u8 bitCount, u32 value);
+extern void WriteSessionPackedBits_0206459c(int bitOffset, u32 bitCount, u32 value);
 
 BOOL ScriptCmd_StorePageVariantParams_02065cf4(ScriptContext *context, ScriptOperand *operands)
 {
@@ -39,8 +39,8 @@ BOOL ScriptCmd_StorePageVariantParams_02065cf4(ScriptContext *context, ScriptOpe
         paramA = 0;
         paramB = 0;
     }
-    WriteSessionPackedBits_0206459c(valueOffset, valueCount, value);
-    WriteSessionPackedBits_0206459c(paramAOffset, paramACount, paramA);
-    WriteSessionPackedBits_0206459c(paramBOffset, paramBCount, paramB);
+    WriteSessionPackedBits_0206459c((u16)valueOffset, (u8)valueCount, value);
+    WriteSessionPackedBits_0206459c((u16)paramAOffset, (u8)paramACount, paramA);
+    WriteSessionPackedBits_0206459c((u16)paramBOffset, (u8)paramBCount, paramB);
     return TRUE;
 }

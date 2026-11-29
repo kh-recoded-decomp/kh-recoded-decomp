@@ -110,7 +110,7 @@ extern u32 random_next_scaled_0202aa04(u32 upperBound);
 extern s32 GetClampedPaletteSlot_02073598(void);
 extern int DispatchStageEventArg_020878d4(u32 id, HitInfo *hit);
 extern fx32 ScaleValueByPercentField_020a7650(PlayerEntry *obj, s32 value);
-extern BOOL AddClampedHealth_020a75ec(PlayerEntry *obj, s16 delta);
+extern BOOL AddClampedHealth_020a75ec(PlayerEntry *obj, int delta);
 extern void func_ov001_0206dfbc(fx32 points);
 extern BOOL GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *out);
 extern void AddSessionCounter_02063a80(int index, int amount);
@@ -221,11 +221,11 @@ BOOL ApplyHitToTarget_020ac33c(HitTarget *target, PathSegment *segment)
                     cost = (entry->stats->health - 1) << 12;
                 }
                 if (cost >> 12 > 0) {
-                    AddClampedHealth_020a75ec(entry, -(cost >> 12));
+                    AddClampedHealth_020a75ec(entry, (s16)(-(cost >> 12)));
                 }
             }
             if (IsPlayerEntryFlagSet_02050014(segment->player, 0x3c)) {
-                AddClampedHealth_020a75ec(entry, FixedPointMultiply12(hit.drain, 0x400) >> 12);
+                AddClampedHealth_020a75ec(entry, (s16)(FixedPointMultiply12(hit.drain, 0x400) >> 12));
             }
         }
         if (hit.reflected) {

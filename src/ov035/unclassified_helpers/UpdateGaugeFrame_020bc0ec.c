@@ -33,7 +33,7 @@ typedef struct GaugeGlobals {
 extern GaugeGlobals data_ov035_020bc4e8;
 extern int data_0205fde4;
 extern int func_ov035_020bae64(void);
-extern int func_ov035_020bae1c(int index);
+extern s16 func_ov035_020bae1c(int index);
 extern int func_ov001_02067ed4(void);
 extern void *PXI_Init_02028dac(void);
 extern void *PXI_Init_02028db8(void);

@@ -31,8 +31,8 @@ typedef struct {
 } ScriptGlobals;
 
 extern ScriptGlobals data_ov021_020b56a4;
-extern fx32 Anim_GetFrame_0202f4a0(AnimTrackSet *tracks, u16 index);
-extern fx32 func_0202f4b8(AnimTrackSet *tracks, u16 index);
+extern fx32 Anim_GetFrame_0202f4a0(AnimTrackSet *tracks, int index);
+extern fx32 func_0202f4b8(AnimTrackSet *tracks, int index);
 extern fx32 ApplyActorScaleFactors_02091818(PlayerActor *actor);
 
 int ScriptOp_IsPlayerAnimDone_020b0be8(ScriptContext *context)
@@ -48,8 +48,8 @@ int ScriptOp_IsPlayerAnimDone_020b0be8(ScriptContext *context)
     model = &player->model;
     context->resultType = 1;
     context->result = 0;
-    frame = Anim_GetFrame_0202f4a0(&model->tracks, 0);
-    length = func_0202f4b8(&model->tracks, 0);
+    frame = Anim_GetFrame_0202f4a0(&model->tracks, (u16)0);
+    length = func_0202f4b8(&model->tracks, (u16)0);
     if (model->tracks.frames[0] < 0) {
         context->result = 1;
     }

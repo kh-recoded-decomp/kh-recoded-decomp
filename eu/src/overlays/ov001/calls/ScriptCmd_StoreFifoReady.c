@@ -10,7 +10,7 @@ typedef struct ScriptContext ScriptContext;
 
 extern int ScriptVm_ReadOperandInt(ScriptContext *context, ScriptOperand *operand);
 extern void *GetScriptInventoryEntryCount(void);
-extern void WriteSessionPackedBits(u16 bitOffset, u8 bitCount, u32 value);
+extern void WriteSessionPackedBits(int bitOffset, u32 bitCount, u32 value);
 
 BOOL ScriptCmd_StoreFifoReady(ScriptContext *context, ScriptOperand *operands)
 {
@@ -25,6 +25,6 @@ BOOL ScriptCmd_StoreFifoReady(ScriptContext *context, ScriptOperand *operands)
     } else {
         ready = FALSE;
     }
-    WriteSessionPackedBits(bitOffset, bitCount, ready);
+    WriteSessionPackedBits((u16)bitOffset, (u8)bitCount, ready);
     return TRUE;
 }

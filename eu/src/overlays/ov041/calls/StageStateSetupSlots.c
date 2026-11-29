@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern int GetCurrentSceneEntrySlotId(void);
+extern u16 GetCurrentSceneEntrySlotId(void);
 extern void SetSceneSlotResourceLoadingEnabled(int slot, BOOL arg);
 extern void SetSceneSlotDrawingEnabled(int slot, BOOL arg);
 extern void ResetSceneSlots(void);

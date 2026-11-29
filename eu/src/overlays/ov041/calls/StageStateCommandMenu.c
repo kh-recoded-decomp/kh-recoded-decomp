@@ -25,7 +25,7 @@ extern void SelectFieldMenuPage(int page);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
 extern void SetStageState(int state, BOOL runNow);
 extern BOOL IsMenuItemAssigned(int itemId);
-extern int ApplyCurrentFieldMode(u16 entry);
+extern int ApplyCurrentFieldMode(s32 entry);
 extern int ResolveEventVariant(int eventId);
 extern void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
 extern s32 FindFieldMenuEntryValueById(s32 id);
@@ -115,7 +115,7 @@ void StageStateCommandMenu(void)
                     SelectFieldMenuPage(0xc);
                 }
                 if (work->menuDepth < 3) {
-                    work->menuDepth = ApplyCurrentFieldMode(chosen);
+                    work->menuDepth = ApplyCurrentFieldMode((u16)chosen);
                     work->menuStack[work->menuDepth - 1] = chosen;
                     PlayStageSound(0, 1, FALSE);
                     SetMenuEntryHighlight(GetFieldMenuListMode(), chosen, FALSE);

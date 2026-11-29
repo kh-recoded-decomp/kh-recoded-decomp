@@ -121,9 +121,9 @@ extern CameraState NNS_G3dGlb;
 extern int GetMenuFont08(void);
 extern int GetMenuFont10(void);
 extern void CallVirtualHandlerSlot1(void *context, int arg);
-extern void MI_CpuFill8(void *dest, u8 data, u32 size);
+extern void MI_CpuFill8(void *dest, u32 data, u32 size);
 extern Widget *FindWidgetById(void *root, int id);
-extern void SetIndexedRecordAnimationFrame(void *layout, int index, u16 value);
+extern void SetIndexedRecordAnimationFrame(void *layout, int index, int value);
 extern void IndexedRecord_ClearActive(void *layout, int index);
 extern void IndexedRecords_SetFlag2(void *layout, int index, int value);
 extern ItemInfo *GetItemMenuEntryInfo();
@@ -173,11 +173,11 @@ void RedrawShopMenu(ItemMenu *menu)
 
         CallVirtualHandlerSlot1(&menu->layers[2], 0);
         CallVirtualHandlerSlot1(&menu->layers[3], 0);
-        MI_CpuFill8(menu->rowIcons, 0xff, sizeof(menu->rowIcons));
+        MI_CpuFill8(menu->rowIcons, (u8)0xff, sizeof(menu->rowIcons));
         menu->detailIcon = -1;
         widget = FindWidgetById(menu->layout, 0xd);
         SetWidgetRecordMode(menu->layout, (const struct WidgetPositionRecord *)(widget), 2);
-        SetIndexedRecordAnimationFrame(menu->layout, widget->index, 1);
+        SetIndexedRecordAnimationFrame(menu->layout, widget->index, (u16)1);
         IndexedRecord_ClearActive(menu->layout, widget->index);
 
         switch (menu->mode) {
@@ -249,7 +249,7 @@ void RedrawShopMenu(ItemMenu *menu)
                     IndexedRecords_SetFlag2(menu->layout, menu->rows[row].maxed, maxed);
                     IndexedRecords_SetFlag2(menu->layout, menu->rows[row].locked, locked);
                     if (status < 2) {
-                        SetIndexedRecordAnimationFrame(menu->layout, menu->rows[row].status, status);
+                        SetIndexedRecordAnimationFrame(menu->layout, menu->rows[row].status, (u16)status);
                     }
                     index++;
                     row++;

@@ -4,7 +4,7 @@
 
 extern BOOL StepEntryMotion(StageEntry *entry, fx32 step);
 extern void GetEntryPosition(VecFx32 *position, StageEntry *entry);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void StartStageEntryMotion(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, fx32 duration,
                                   int profile);
 
@@ -32,7 +32,7 @@ BOOL UpdateStageEntryMove(StageEntry *entry, fx32 step)
             break;
         }
         GetEntryPosition(&from, entry);
-        GetStageGridPosition(&to, entry->row, entry->column);
+        GetStageGridPosition(&to, (u8)entry->row, (u8)entry->column);
         StartStageEntryMotion(entry, &from, &to, move->duration, STAGE_MOTION_STEADY);
         move->phase = STAGE_MOVE_BACK;
     case STAGE_MOVE_BACK:

@@ -22,7 +22,7 @@ extern PanelState *g_panelState_0206f9a0;
 extern u8 data_ov014_0206f7fc[];
 extern void *func_ov027_020b90a4(void *panel, int slot);
 extern void func_ov027_020b91c8(void *panel, void *record, void *buffer, int flag);
-extern void func_ov027_020b96a0(void *panel, void *record, u16 mode);
+extern void func_ov027_020b96a0(void *panel, void *record, int mode);
 extern void func_ov014_0206f0a0(void);
 extern int func_ov002_02069504(void *table, int entry, int flag);
 
@@ -33,7 +33,7 @@ static inline void ShowPanelGroup(void *panel, int group)
     frame[0] = (group * 3) << 16;
     func_ov027_020b91c8(panel, record, frame, 4);
     record = func_ov027_020b90a4(panel, 3);
-    func_ov027_020b96a0(panel, record, group);
+    func_ov027_020b96a0(panel, record, (u16)group);
 }
 
 BOOL SelectPanelEntry_0206f230(int entry)

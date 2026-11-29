@@ -29,7 +29,7 @@ extern u16 data_ov001_0209ee6a[][4];
 
 extern void *GetSceneTagTracker_020711b0(void);
 extern BOOL IsFieldFlag8Set_020728a4(void);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void InvokeCallback40_020b8268(void *pool, void *record);
 extern void func_ov001_02075e10(FieldMenu *menu, void *tracker, int mode);
 extern void func_ov001_020769f4(FieldMenu *menu);
@@ -68,7 +68,7 @@ void SetFieldMenuMode_02078360(int mode, BOOL refresh) {
         menu->cursorIndex = menu->commandCursor;
         menu->layout = 0xe;
         menu->entryCount = menu->commandCount;
-        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, 0x55));
+        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x55));
         break;
     case 2:
         menu->cursorIndex = 0;

@@ -25,7 +25,7 @@ extern EntryList *gStageEventContext;
 extern Session *gFieldSessionWork;
 extern s32 GetFieldSessionState(void);
 extern void ClearStageTablesIfActive(void);
-extern void StageEvents_Trigger(u16 first, u16 second);
+extern void StageEvents_Trigger(u32 first, int second);
 
 void TriggerQueuedStageEventPairs(void)
 {
@@ -41,6 +41,6 @@ void TriggerQueuedStageEventPairs(void)
         }
     }
     for (index = 0; index < list->count; index++) {
-        StageEvents_Trigger(list->entries[index].first, list->entries[index].second);
+        StageEvents_Trigger((u16)list->entries[index].first, (u16)list->entries[index].second);
     }
 }

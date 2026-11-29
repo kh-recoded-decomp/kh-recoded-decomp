@@ -34,7 +34,7 @@ extern BOOL HasFlagsAt0xe_020a752c(void *input, u16 mask);
 extern int func_ov021_020a7544(void *input);
 extern u16 GetFieldAt0x2_020a7550(void *input);
 extern s32 func_ov001_02063a38(void);
-extern int func_ov052_020cec00(Actor *actor, u16 heading);
+extern int func_ov052_020cec00(Actor *actor, int heading);
 extern int ApproachTargetValue_020d0e80(void *value);
 extern int FixedPointMultiply12(int left, int right);
 extern void func_ov052_020cc120(Actor *actor, int heading);
@@ -70,7 +70,7 @@ void UpdateGlideSteering_020cb270(Actor *actor)
         fx32 speed;
         fx32 dx;
         fx32 dz;
-        heading = func_ov052_020cec00(actor, heading);
+        heading = func_ov052_020cec00(actor, (u16)heading);
         index = (u16)heading >> 4;
         speed = ApproachTargetValue_020d0e80(actor->speed);
         dx = FixedPointMultiply12(-data_0205356c[index], speed);

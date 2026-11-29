@@ -90,7 +90,14 @@ extern CellOffset data_ov024_020b7384[];
 
 extern void func_0204f378(void *manager, int slot, int value);
 extern void func_0204f13c(void *manager, int slot, void *pos);
+#if defined(__MWERKS__)
 extern void SetEntryRotation_0204f308(void *manager, int slot, u16 rotation);
+#define SetEntryRotation_0204f308Narrow SetEntryRotation_0204f308
+#else
+extern void SetEntryRotation_0204f308(void *manager, int slot, int rotation);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define SetEntryRotation_0204f308Narrow(a0, a1, a2) SetEntryRotation_0204f308(a0, a1, (u16)(a2))
+#endif
 extern int func_ov001_0206dc38(void);
 extern void *func_ov001_0206dc4c(int index);
 extern u16 GetBiasAdjustedField_0206dc80(int index);
@@ -111,8 +118,22 @@ extern void RequestPanelModeWithStyle2_0207b320(int value);
 extern void PlaySoundEffect_0204d924(int channel, int sound);
 extern void func_ov001_0207b6c4(void);
 extern void func_01ff89a8(const void *src, void *dest, int size);
+#if defined(__MWERKS__)
 extern void *FindActiveRecordById_020b8184(void *animSet, u16 id);
+#define FindActiveRecordById_020b8184Narrow FindActiveRecordById_020b8184
+#else
+extern void *FindActiveRecordById_020b8184(void *animSet, u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define FindActiveRecordById_020b8184Narrow(a0, a1) FindActiveRecordById_020b8184(a0, (u16)(a1))
+#endif
+#if defined(__MWERKS__)
 extern void func_ov027_020b8284(void *animSet, void *record, u8 sequence);
+#define func_ov027_020b8284Narrow func_ov027_020b8284
+#else
+extern void func_ov027_020b8284(void *animSet, void *record, int sequence);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov027_020b8284Narrow(a0, a1, a2) func_ov027_020b8284(a0, a1, (u8)(a2))
+#endif
 extern void TagTracker_InvokeCallback_020b8210(void *animSet, void *record);
 extern void func_ov024_020b6bb0(void);
 extern void FlushDirtyTileTableRows_020b9e60(void *widget);
@@ -147,7 +168,7 @@ int UpdateBoardScreen_020b6df4(void)
         func_0204f13c(data_ov024_020b7520.state->objectSet, data_ov024_020b7520.state->markerSlots[1], pos);
         cursor = data_ov024_020b7520.cursor;
         state = data_ov024_020b7520.state;
-        SetEntryRotation_0204f308(state->objectSet, state->markerSlots[0], GetBiasAdjustedField_0206dc80(0) - cursor->directions[cursor->index] * 0x4000);
+        SetEntryRotation_0204f308Narrow(state->objectSet, state->markerSlots[0], GetBiasAdjustedField_0206dc80(0) - cursor->directions[cursor->index] * 0x4000);
     }
     for (i = 0; i < 2; i++) {
         if (data_ov024_020b7520.state->markerSlots[i + 2] != 0) {
@@ -230,8 +251,8 @@ int UpdateBoardScreen_020b6df4(void)
         s8 shown = data_ov024_020b7520.state->shownItems[i];
         if (shown != item) {
             sequence = item == 0 ? 0xe : 0xd;
-            func_ov027_020b8284(data_ov024_020b7520.state->animSet, FindActiveRecordById_020b8184(data_ov024_020b7520.state->animSet, i + 0x3e9), sequence);
-            TagTracker_InvokeCallback_020b8210(data_ov024_020b7520.state->animSet, FindActiveRecordById_020b8184(data_ov024_020b7520.state->animSet, i + 0x3e9));
+            func_ov027_020b8284Narrow(data_ov024_020b7520.state->animSet, FindActiveRecordById_020b8184Narrow(data_ov024_020b7520.state->animSet, i + 0x3e9), sequence);
+            TagTracker_InvokeCallback_020b8210(data_ov024_020b7520.state->animSet, FindActiveRecordById_020b8184Narrow(data_ov024_020b7520.state->animSet, i + 0x3e9));
             data_ov024_020b7520.state->shownItems[i] = data_ov024_020b7520.cursor->items[i];
         }
     }

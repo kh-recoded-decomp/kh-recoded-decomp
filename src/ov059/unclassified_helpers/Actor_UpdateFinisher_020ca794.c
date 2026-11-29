@@ -130,7 +130,7 @@ extern void func_ov021_020a8ca0(TrackState *state, s32 group);
 extern VecFx32 *Actor_GetModelPosition_020cd0d8(Actor *actor);
 extern int func_ov021_020af5b4(void);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
 extern void Actor_InitOrbitSlots_020cab6c(Actor *actor, VecFx32 *center, TrackState *effectResource);
 extern void Actor_TrySpawnIdleEffect_020c7a70(Actor *actor);
 extern HitTarget *func_ov001_0208723c(void);

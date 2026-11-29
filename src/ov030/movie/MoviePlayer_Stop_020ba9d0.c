@@ -7,7 +7,7 @@ extern void func_ov001_020828ac(void);
 extern s32 func_ov001_0206dc38(void);
 extern void func_ov001_0206de40(s32 index);
 extern u32 func_ov001_0206dc4c(s32 index);
-extern u32 func_ov001_0206dc80(s32 index);
+extern u16 func_ov001_0206dc80(s32 index);
 extern void func_ov001_02063524(s32 index, u32 a, u32 b);
 extern void func_ov001_020685d4(void);
 extern void func_ov001_020676c4(void);

@@ -33,7 +33,7 @@ extern s32 GetClampedPaletteSlot_02073598(void);
 extern int func_0202a7a4(void);
 extern void SetupBgBlend_0207d6f4(void);
 extern void func_ov027_020b9d54(int layers, int layer, int x, int y, int width, int height);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *tracker, void *record);
 extern u16 func_ov001_0207d838(void);
 extern void ShowTwoDigitCounters_0207d984(ArrowPrompt *prompt);
@@ -62,11 +62,11 @@ void OpenArrowPrompt_0207dd14(void) {
     prompt->cleared = 0;
     SetupBgBlend_0207d6f4();
     func_ov027_020b9d54(layers, 0xb, 0, 8, 0xb, 0x10);
-    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x12c));
-    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x12e));
-    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x131));
-    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x132));
-    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x133));
+    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x12c));
+    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x12e));
+    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x131));
+    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x132));
+    TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x133));
     prompt->current = 0;
     do {
         prompt->directions[i] = func_ov001_0207d838();

@@ -21,11 +21,11 @@ extern u32 GetBoundedEntryField_0206db5c(int index);
 extern int func_ov035_020bafc4(int side);
 extern int func_ov035_020bb054(int side);
 extern int func_ov035_020bb0a0(int side);
-extern void func_ov001_0207162c(int side, u16 value, int level, int scaled);
+extern void func_ov001_0207162c(int side, int value, int level, int scaled);
 extern BOOL IsHudFlag9Set_02072884(void);
-extern void func_ov035_020bc250(int side, u16 level);
-extern void func_ov001_02074fa8(int side, u16 level, int mode);
-extern void RefreshActiveMenuEntry_02074f7c(int side, u16 level, int mode);
+extern void func_ov035_020bc250(int side, int level);
+extern void func_ov001_02074fa8(int side, u32 level, int mode);
+extern void RefreshActiveMenuEntry_02074f7c(int side, int level, int mode);
 extern void func_ov035_020ba7dc(int paused);
 extern void func_ov035_020ba75c(void);
 
@@ -55,12 +55,12 @@ int RunMovieSceneFrame_020ba458(void) {
                 GetBoundedEntryField_0206db5c(0);
                 value = func_ov035_020bafc4(side + 1);
                 level = func_ov035_020bb054(side + 1);
-                func_ov001_0207162c(side + 1, value, level, func_ov035_020bb0a0(side + 1));
+                func_ov001_0207162c(side + 1, (u16)value, level, func_ov035_020bb0a0(side + 1));
                 if (IsHudFlag9Set_02072884()) {
-                    func_ov035_020bc250(side + 1, level);
-                    func_ov001_02074fa8(side + 1, level, 7);
+                    func_ov035_020bc250(side + 1, (u16)level);
+                    func_ov001_02074fa8(side + 1, (u16)level, 7);
                 } else {
-                    RefreshActiveMenuEntry_02074f7c(side + 1, level, 7);
+                    RefreshActiveMenuEntry_02074f7c(side + 1, (u16)level, 7);
                 }
             }
         }

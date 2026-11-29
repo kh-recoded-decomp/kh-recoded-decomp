@@ -1,4 +1,4 @@
-extern void OSi_SetTimerReserved(unsigned short timer);
+extern void OSi_SetTimerReserved(int timer);
 extern void OS_SetIrqFunction(unsigned int mask, void (*callback)(void));
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern void func_02003f6c(void);
@@ -22,7 +22,7 @@ void initialize_frame_timer_02003eec(void)
         return;
 
     data_02056e94.active = 1;
-    OSi_SetTimerReserved(0);
+    OSi_SetTimerReserved((unsigned short)0);
     data_02056e94.field_8 = 0;
     data_02056e94.field_c = 0;
     TM0CNT_H = 0;

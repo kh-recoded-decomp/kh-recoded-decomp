@@ -25,7 +25,7 @@ typedef struct {
 } ActorState;
 
 extern u32 GetBoundedEntryField_0206db5c(int index);
-extern u8 GetCtxModeByte_02068084(void);
+extern s8 GetCtxModeByte_02068084(void);
 extern int func_ov001_02067ed4(void);
 extern void func_ov072_020d8528(void);
 

@@ -16,7 +16,7 @@ extern void *NNS_SndArcGetCurrentSndArc_0201e9f0(void);
 extern void *NNS_SndHeapAlloc_0201f0ec(NNSSndHeapHandle heap, u32 size, NNSSndHeapDisposeCallback callback, u32 data1, u32 data2);
 extern void WaveArcTableDisposeCallback_0201faac(void *mem, u32 size, u32 data1, u32 data2);
 extern void MI_CpuCopy8_01ff89a8(const void *src, void *dest, u32 size);
-extern void MI_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 extern void DC_StoreRange_02003430(const void *startAddr, u32 nBytes);
 extern void NNS_SndArcSetFileAddress_0201ee50(u32 fileId, void *address);
 
@@ -49,7 +49,7 @@ WaveArcHeader *LoadWaveArcTable_0201f8a4(u32 fileId, NNSSndHeapHandle heap, BOOL
             return NULL;
         }
         MI_CpuCopy8_01ff89a8(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
-        MI_CpuFill8_01ff8830(waveArc->waveOffset, 0, tableSize);
+        MI_CpuFill8_01ff8830(waveArc->waveOffset, (u8)0, tableSize);
         DC_StoreRange_02003430(waveArc, fileSize + 0x3c);
         if (setAddr) {
             NNS_SndArcSetFileAddress_0201ee50(fileId, waveArc);

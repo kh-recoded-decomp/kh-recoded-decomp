@@ -9,9 +9,30 @@ typedef struct {
 extern OverlayState *g_activeState_020bc800;
 extern VecFx32 *func_ov001_0206dc4c(int index);
 extern u16 func_ov001_02087928(void);
+#if defined(__MWERKS__)
 extern u16 func_ov001_02087944(u16 id);
+#define func_ov001_02087944Narrow func_ov001_02087944
+#else
+extern u16 func_ov001_02087944(s32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_ov001_02087944Narrow(a0) func_ov001_02087944((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern BOOL IsStageEventReady_02087c78(u16 id);
+#define IsStageEventReady_02087c78Narrow IsStageEventReady_02087c78
+#else
+extern BOOL IsStageEventReady_02087c78(u32 id);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define IsStageEventReady_02087c78Narrow(a0) IsStageEventReady_02087c78((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern int QueryStageEventPlacement_02087bec(u16 id, int arg, VecFx32 *position, u16 *direction);
+#define QueryStageEventPlacement_02087becNarrow QueryStageEventPlacement_02087bec
+#else
+extern int QueryStageEventPlacement_02087bec(u32 id, int arg, VecFx32 *position, u16 *direction);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define QueryStageEventPlacement_02087becNarrow(a0, a1, a2, a3) QueryStageEventPlacement_02087bec((u16)(a0), a1, a2, a3)
+#endif
 extern fx32 func_01ffa0f4(const VecFx32 *a, const VecFx32 *b);
 
 void FindNearestStageEvent_020bab74(void)
@@ -26,10 +47,10 @@ void FindNearestStageEvent_020bab74(void)
     int found;
 
     g_activeState_020bc800->nearestEvent = 0xffff;
-    for (id = func_ov001_02087928(); id != 0; id = func_ov001_02087944(id)) {
-        if (IsStageEventReady_02087c78(id)) {
+    for (id = func_ov001_02087928(); id != 0; id = func_ov001_02087944Narrow(id)) {
+        if (IsStageEventReady_02087c78Narrow(id)) {
             prev = 0;
-            found = QueryStageEventPlacement_02087bec(id, 0, &position, &next);
+            found = QueryStageEventPlacement_02087becNarrow(id, 0, &position, &next);
             while (found) {
                 distance = func_01ffa0f4(&position, origin);
                 if (best > distance) {
@@ -40,7 +61,7 @@ void FindNearestStageEvent_020bab74(void)
                     break;
                 }
                 prev = next;
-                found = QueryStageEventPlacement_02087bec(id, next, &position, &next);
+                found = QueryStageEventPlacement_02087becNarrow(id, next, &position, &next);
             }
         }
     }

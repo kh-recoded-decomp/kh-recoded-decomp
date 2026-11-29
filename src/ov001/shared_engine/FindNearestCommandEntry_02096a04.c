@@ -27,7 +27,7 @@ extern BOOL IsCommandType8_02096224(CommandEntry *entry);
 extern StageActor *GetStageActor_0209c040(int id);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
-extern int GetStageRowIndex_0209c228(CommandEntry *entry);
+extern u16 GetStageRowIndex_0209c228(CommandEntry *entry);
 
 int FindNearestCommandEntry_02096a04(CommandEntry *target, int mode)
 {

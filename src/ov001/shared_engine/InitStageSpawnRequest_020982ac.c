@@ -29,9 +29,9 @@ typedef struct SpawnRequest {
 extern u8 data_ov001_020a030c[];
 extern StageManager *func_ov001_0209c3c0(void);
 extern void func_01ff8830(void *dst, int value, u32 size);
-extern int GetSmallRecordIndex_0209c248(SpawnRequest *request);
+extern u16 GetSmallRecordIndex_0209c248(SpawnRequest *request);
 extern int func_ov001_02091834(void *table, int index, int arg, u16 type, int arg4, int arg5);
-extern StageActor *GetStageActor_0209c040(s16 groupId);
+extern StageActor *GetStageActor_0209c040(int groupId);
 
 int InitStageSpawnRequest_020982ac(SpawnRequest *request, int type, int arg)
 {
@@ -45,7 +45,7 @@ int InitStageSpawnRequest_020982ac(SpawnRequest *request, int type, int arg)
         return 0;
     }
     actorId = func_ov001_02091834(data_ov001_020a030c, GetSmallRecordIndex_0209c248(request), arg, type, 0, 0);
-    actor = GetStageActor_0209c040(actorId);
+    actor = GetStageActor_0209c040((s16)actorId);
     if (actor != NULL) {
         manager->spawnCounter = (manager->spawnCounter + 1) % 20;
         request->spawnIndex = manager->spawnCounter;

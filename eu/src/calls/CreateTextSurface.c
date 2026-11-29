@@ -42,7 +42,7 @@ typedef struct TextLayer {
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int alignment);
 extern void *NNSi_FndAllocFromDefaultHeap(u32 size);
-extern void MI_CpuFill8(void *dest, u8 value, u32 size);
+extern void MI_CpuFill8(void *dest, u32 value, u32 size);
 extern void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 extern void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *canvas, void *chars, int width, int height, int bpp);
 extern void NNS_G2dCharCanvasInitForBG(NNSG2dCharCanvas *canvas, void *chars, int width, int height, int bpp);
@@ -55,13 +55,13 @@ TextSurface *CreateTextSurface(TextLayer *layer, BOOL select, BOOL fromEnd)
     void *chars;
     if (fromEnd) {
         surface = NNS_FndAllocFromDefaultExpHeapEx(sizeof(TextSurface), -4);
-        MI_CpuFill8(surface, 0, sizeof(TextSurface));
+        MI_CpuFill8(surface, (u8)0, sizeof(TextSurface));
         chars = NNS_FndAllocFromDefaultExpHeapEx(layer->charBytes, -4);
         surface->chars = chars;
         MIi_CpuClearFast(0, chars, layer->charBytes);
     } else {
         surface = NNSi_FndAllocFromDefaultHeap(sizeof(TextSurface));
-        MI_CpuFill8(surface, 0, sizeof(TextSurface));
+        MI_CpuFill8(surface, (u8)0, sizeof(TextSurface));
         chars = NNS_FndAllocFromDefaultExpHeapEx(layer->charBytes, 4);
         surface->chars = chars;
         MIi_CpuClearFast(0, chars, layer->charBytes);

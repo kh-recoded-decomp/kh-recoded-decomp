@@ -13,7 +13,7 @@ typedef struct {
 } MenuScene;
 
 extern void func_0204f2e4(void *objManager, int slotIndex);
-extern void func_0204f204(void *objManager, int slotIndex, u16 value);
+extern void func_0204f204(void *objManager, int slotIndex, int value);
 
 void SetListPanelSlotValue_020bfbac(int screen, int panelIndex, int value, MenuScene *scene)
 {
@@ -21,5 +21,5 @@ void SetListPanelSlotValue_020bfbac(int screen, int panelIndex, int value, MenuS
     ListPanel *panel = screen == 0 ? &scene->topPanels[panelIndex] : &scene->bottomPanels[panelIndex];
 
     func_0204f2e4(objects, panel->slotIndex);
-    func_0204f204(objects, panel->slotIndex, value);
+    func_0204f204(objects, panel->slotIndex, (u16)value);
 }

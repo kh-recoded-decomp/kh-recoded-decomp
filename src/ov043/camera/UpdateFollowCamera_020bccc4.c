@@ -36,7 +36,7 @@ extern s16 data_0205356c[];
 extern int func_ov001_02063a4c(void);
 extern int func_ov001_02067ed4(void);
 extern fx32 *func_ov001_0206dc4c(int index);
-extern int func_ov021_020af84c(void);
+extern u16 func_ov021_020af84c(void);
 extern fx32 FX_Sqrt_01ff9cfc(fx32 value);
 extern void MoveCameraTargetTo_020bc974(const VecFx32 *pos);
 extern BOOL EaseCameraVectors_020bcf44(void);

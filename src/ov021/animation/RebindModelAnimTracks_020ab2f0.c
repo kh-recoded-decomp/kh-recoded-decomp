@@ -11,7 +11,7 @@ typedef struct AnimRig {
 
 extern void RemoveAnimationFromRenderObject_02018850(void *renderObj, void *anim);
 extern void selectJointAnimationBlend_0202f2cc(void *anim, u16 slot, void *block, s16 blend);
-extern int *func_01ffb2f8(void *anim, u16 slot, int frame);
+extern int *func_01ffb2f8(void *anim, int slot, int frame);
 
 void RebindModelAnimTracks_020ab2f0(AnimRig *rig, int blend)
 {
@@ -27,7 +27,7 @@ void RebindModelAnimTracks_020ab2f0(AnimRig *rig, int blend)
         } else {
             selectJointAnimationBlend_0202f2cc(rig->anim, i, rig->block, (s16)blend);
         }
-        func_01ffb2f8(rig->anim, i, 0);
+        func_01ffb2f8(rig->anim, (u16)i, 0);
         i++;
     } while ((int)i < 5);
 }

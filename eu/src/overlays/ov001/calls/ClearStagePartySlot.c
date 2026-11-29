@@ -13,7 +13,7 @@ typedef struct StageRecord {
 extern s32 g_stageEventsState;
 extern void GetStageManager(void);
 extern u16 FindFirstActiveStageEvent(void);
-extern u16 FindNextActiveStageEvent(u16 recordId);
+extern u16 FindNextActiveStageEvent(int recordId);
 extern StagePartySlot *GetStagePartySlot(u32 slot);
 extern StageRecord *GetStageEventRecord(u32 id);
 extern void MI_CpuFill8(void *dst, s32 value, u32 size);
@@ -28,7 +28,7 @@ void ClearStagePartySlot(u32 slotIndex)
         return;
     }
     GetStageManager();
-    for (recordId = FindFirstActiveStageEvent(); recordId != 0; recordId = FindNextActiveStageEvent(recordId)) {
+    for (recordId = FindFirstActiveStageEvent(); recordId != 0; recordId = FindNextActiveStageEvent((u16)recordId)) {
         slot = GetStagePartySlot(slotIndex);
         if (slot != NULL && slot->recordId != 0) {
             record = GetStageEventRecord(slot->recordId);

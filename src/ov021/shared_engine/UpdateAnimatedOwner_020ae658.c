@@ -15,7 +15,7 @@ typedef struct SpawnWork {
 } SpawnWork;
 
 extern void func_ov021_020ab0c8(SpawnWork *work, void *source, AnimOwner *owner, VecFx32 *position, VecFx32 *offset);
-extern int AdvanceOwnerAnimation_020ab41c(AnimOwner *owner, int step);
+extern s16 AdvanceOwnerAnimation_020ab41c(AnimOwner *owner, int step);
 extern void AdvanceToSecondPhase_020ab5f0(AnimOwner *owner);
 
 BOOL UpdateAnimatedOwner_020ae658(void *source, AnimOwner *owner, int step)

@@ -38,7 +38,7 @@ extern const RangeTable data_ov001_0209e494;
 extern SaveData *data_0205fe0c;
 extern int FixedPointMultiply12(int left, int right);
 extern u32 random_next_scaled_0202aa04(u32 upperBound);
-extern StageActor *GetStageActor_0209c040(s16 groupId);
+extern StageActor *GetStageActor_0209c040(int groupId);
 extern u16 FindNearestStageEntry_02099328(const VecFx32 *target);
 extern StageActor *GetLinkedStageActor_0209c2f0(StageActor *actor);
 
@@ -59,7 +59,7 @@ void ScheduleSpawnerNextTime_02096928(DelayedSpawner *spawner, int baseTime)
     if (spawner->actorId == 0) {
         return;
     }
-    actor = GetStageActor_0209c040(spawner->actorId);
+    actor = GetStageActor_0209c040((s16)spawner->actorId);
     if (actor == NULL) {
         return;
     }

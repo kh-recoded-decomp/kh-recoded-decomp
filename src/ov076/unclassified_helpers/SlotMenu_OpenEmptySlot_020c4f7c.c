@@ -14,8 +14,8 @@ typedef struct SaveData {
 
 extern SaveData *data_0205fe0c;
 extern char data_ov076_020cd260[];
-extern int func_020291b4(void);
-extern void func_ov076_020c52f8(SlotMenu *menu, u16 slot, int arg2, int arg3, void *arg4);
+extern u16 func_020291b4(void);
+extern void func_ov076_020c52f8(SlotMenu *menu, int slot, int arg2, int arg3, void *arg4);
 
 static inline BOOL IsHandleValid(u32 handle)
 {
@@ -47,7 +47,7 @@ BOOL SlotMenu_OpenEmptySlot_020c4f7c(SlotMenu *menu)
             filledCount += IsHandleValid(save->slotHandles[slot * 2 + 1]) ? 1 : 0;
         }
         if (filledCount < func_020291b4()) {
-            func_ov076_020c52f8(menu, emptySlot, 0, 0, data_ov076_020cd260);
+            func_ov076_020c52f8(menu, (u16)emptySlot, 0, 0, data_ov076_020cd260);
             return TRUE;
         }
     }

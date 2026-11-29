@@ -39,7 +39,11 @@ extern BOOL func_02028940(void);
 extern void func_01ff89a8(const void *src, void *dst, u32 size);
 extern void ActorChannel_ResetFields_0208ae3c(void);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
+#if defined(__MWERKS__)
 extern int Math_AsinIdx_0202aaa8(fx32 ratio);
+#else
+extern u16 Math_AsinIdx_0202aaa8(fx32 ratio);
+#endif
 extern VecFx32 *func_ov001_0206dc4c(int index);
 extern void func_ov001_0208babc(int actorId, int mode, fx32 speed, int roll, VecFx32 *position, VecFx32 *rotation);
 

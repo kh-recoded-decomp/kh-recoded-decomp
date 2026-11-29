@@ -46,7 +46,7 @@ extern const VecFx32 data_ov056_020d7fac;
 extern s16 data_0205356c[];
 extern EntryInfo *GetBoundedEntryField_0206db5c(int index);
 extern void ZeroBytes0x40_020ab08c(SpawnDesc *desc);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void *TryConsumeLimitedUse_020ab098(SpawnUnit *unit, SpawnDesc *desc);
 extern void ForwardSubModePairA_020af544(int first, int second);
 
@@ -65,7 +65,7 @@ void SpawnOffsetProjectile_020d79e8(SpawnUnit *unit, u32 kind, u32 subKind, s32 
     angle = info->facing - 0x8000;
     facing = (u16)(angle + 0x8000);
     ZeroBytes0x40_020ab08c(&desc);
-    RotateOffsetAroundY_020a9160(&desc.position, &info->position, facing, &offset);
+    RotateOffsetAroundY_020a9160(&desc.position, &info->position, (u16)facing, &offset);
     desc.position.y -= unit->shape->height / 2;
     index = facing >> 4;
     desc.direction.x = data_0205356c[index];

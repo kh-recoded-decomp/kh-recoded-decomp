@@ -78,10 +78,10 @@ typedef struct {
 } ShotProjectile;
 
 extern const VecFx32 data_02053438;
-extern s32 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
+extern u16 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
 extern VecFx32 *func_ov052_020ceb54(ShotActor *actor);
 extern void ZeroBytes0x40_020ab08c(ShotDesc *desc);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern ShotProjectile *TryConsumeLimitedUse_020ab098(void *owner, ShotDesc *desc);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
@@ -100,7 +100,7 @@ BOOL FireMarkedGroupShot_020d8160(ShotActor *actor, void *arg, ShotPattern *patt
 
     angle = (u16)(GetLinkedAngleOffset_020ceb7c(actor) + 0x8000);
     shot = actor->shot;
-    RotateOffsetAroundY_020a9160(&origin, func_ov052_020ceb54(actor), angle, &aim->offset);
+    RotateOffsetAroundY_020a9160(&origin, func_ov052_020ceb54(actor), (u16)angle, &aim->offset);
     if (shot->markerSlot == -1) {
         func_ov021_020a8ab4(&request);
         request.id = actor->player;
@@ -114,7 +114,7 @@ BOOL FireMarkedGroupShot_020d8160(ShotActor *actor, void *arg, ShotPattern *patt
     }
     ZeroBytes0x40_020ab08c(&desc);
     desc.position = shot->markerPos;
-    RotateOffsetAroundY_020a9160(&direction, &data_02053438, shot->markerAngle, &aim->direction);
+    RotateOffsetAroundY_020a9160(&direction, &data_02053438, (u16)shot->markerAngle, &aim->direction);
     desc.direction = direction;
     func_01ffaff4(&desc.direction, &desc.direction);
     desc.flags = 2;

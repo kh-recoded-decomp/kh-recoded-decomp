@@ -44,7 +44,7 @@ extern BOOL func_0204774c(fx32 extent, fx32 distance, const VecFx32 *axis, u8 fe
 extern BOOL func_0204792c(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void func_0204aa68(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern fx32 BlendVectorsBySqrtComplement_0204b59c(VecFx32 *a, const VecFx32 *b, fx32 t, s8 factor, VecFx32 *out);
+extern fx32 BlendVectorsBySqrtComplement_0204b59c(VecFx32 *a, const VecFx32 *b, fx32 t, s32 factor, VecFx32 *out);
 extern VecFx32 func_0204b604(s32 count, ...);
 
 static inline SweepResult MakeSweepResult(void)
@@ -130,7 +130,7 @@ BOOL SweepSphereAgainstCappedCylinder_02042b84(CollisionSphere **sphereRef, Coll
     sum = sphere->radius + cylinder->radius;
     radial = RejectFromAxis(&diff, &axis);
     weight = Sign(sideDot) * (sideDistance < sum ? FX_Div_01ff9c84(sideDistance, sum) : 0x1000);
-    BlendVectorsBySqrtComplement_0204b59c(&side, &perp, weight, VEC_DotProduct_01ff9e6c(&dir, &radial) >= 0 ? 1 : -1, &normal);
+    BlendVectorsBySqrtComplement_0204b59c(&side, &perp, weight, (s8)(VEC_DotProduct_01ff9e6c(&dir, &radial) >= 0 ? 1 : -1), &normal);
     if (!func_0204774c(sum, VEC_DotProduct_01ff9e6c(&normal, &diff), &normal, 3, velocity, &result, NULL)) {
         return FALSE;
     }

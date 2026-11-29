@@ -35,7 +35,7 @@ extern int ScriptVm_ReadOperandInt_02025de4(ScriptContext *context, ScriptOperan
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(ScriptContext *context, ScriptOperand *operand);
 extern int ScriptCmd_ReturnValue_02025960(ScriptContext *context, int value);
 extern void *func_02025dac(ScriptContext *context, ScriptOperand *operand);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void *func_02036230(void);
 extern int func_02023dbc(int numerator, int denominator);
 extern void Obj_SetPosition_0203569c(ActorNode *node, const VecFx32 *position);
@@ -57,7 +57,7 @@ int ScriptCmd_PlaceActor_0208e0ec(ScriptContext *context, ScriptOperand *operand
     VecFx32 ground;
 
     actorId = ScriptVm_ReadOperandInt_02025de4(context, operands);
-    node = func_02036240(actorId);
+    node = func_02036240((u16)actorId);
     actorId = ScriptCmd_ReturnValue_02025960(context, actorId);
     actor = context->scene->actorObjects[actorId];
     if (actor != NULL && (actor->unk_D18 != NULL || (actor->flags & 0x4000) != 0)) {

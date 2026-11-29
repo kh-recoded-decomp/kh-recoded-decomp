@@ -7,7 +7,7 @@ extern void GetEntryOverheadPosition(VecFx32 *out, StageEntry *entry);
 extern StageResourceItem *SpawnStageItem(StageEntry *owner, int category, u8 index, u8 animation,
                                          const VecFx32 *position, BOOL persistent);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void FreezeStageEntry(StageEntry *entry, int frames);
 
 static inline StageResourceItem *SpawnEffectAbove(StageEntry *entry, const StageItemSpec *effect, StageEntry *target)
@@ -30,7 +30,7 @@ static inline VecFx32 GridOf(u8 row, u8 column)
 {
     VecFx32 position;
 
-    GetStageGridPosition(&position, row, column);
+    GetStageGridPosition(&position, (u8)row, (u8)column);
     return position;
 }
 

@@ -25,7 +25,7 @@ extern void FillActionTargets(StageEntry *entry);
 extern void FinishEntryAction(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
 extern void GetEntryMoveEnds(StageEntry *entry, VecFx32 *start, VecFx32 *end, BOOL toTarget);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void StartStageEntryMotion(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, fx32 duration,
                                   int profile);
 extern BOOL StepEntryMotion(StageEntry *entry, fx32 step);
@@ -102,7 +102,7 @@ void EntryActionDash(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->windupAnimation, 1, 0);
         GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 2, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)2, (u8)work->entries[entry->mainTarget].column);
         end.x += 3 * FX32_ONE;
         StartStageEntryMotion(entry, &start, &end,
                               FRAME_TO_FX32(action->returnEndFrame) - FRAME_TO_FX32(action->returnFrame),

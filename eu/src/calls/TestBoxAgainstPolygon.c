@@ -44,7 +44,14 @@ extern BOOL GetCrossIfNonParallel(const VecFx32 *a, const VecFx32 *b, VecFx32 *o
 extern void NormalizeIfShort(VecFx32 *v);
 extern fx32 FlipVectorIfDotNegative(VecFx32 *a, const VecFx32 *b);
 /* The caller passes the axis index as a u8. */
+#if defined(__MWERKS__)
 extern fx32 ProjectObbExtentExcludingAxis(OrientedBox *box, const VecFx32 *direction, u8 excludedAxis);
+#define ProjectObbExtentExcludingAxisNarrow ProjectObbExtentExcludingAxis
+#else
+extern fx32 ProjectObbExtentExcludingAxis(OrientedBox *box, const VecFx32 *direction, int excludedAxis);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define ProjectObbExtentExcludingAxisNarrow(a0, a1, a2) ProjectObbExtentExcludingAxis(a0, a1, (u8)(a2))
+#endif
 extern BOOL TestSeparatingAxis(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 featureId,
                           PenetrationResult *result);
 extern void WritePenetrationContact(const PenetrationResult *result, void *contact, u32 flags);
@@ -102,7 +109,7 @@ BOOL TestBoxAgainstPolygon(OrientedBox **boxRef, CollisionPolygon **polygonRef, 
                 NormalizeIfShort(&axis);
                 FlipVectorIfDotNegative(&axis, &polygon->edges[j].normal);
                 SubtractVecFx32Into(&offset, &box->center, &polygon->edges[j].vertex);
-                if (!TestSeparatingAxis(ProjectObbExtentExcludingAxis(box, &axis, i), &offset, &axis, 0, &result)) {
+                if (!TestSeparatingAxis(ProjectObbExtentExcludingAxisNarrow(box, &axis, i), &offset, &axis, 0, &result)) {
                     return FALSE;
                 }
             }

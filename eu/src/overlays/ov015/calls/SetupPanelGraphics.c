@@ -123,7 +123,7 @@ extern void GX_LoadBG1Scr(void *src, u32 offset, u32 size);
 extern void GXS_LoadBG1Scr(void *src, u32 offset, u32 size);
 extern void GXS_BeginLoadOBJExtPltt(void);
 extern void GXS_EndLoadOBJExtPltt(void);
-extern u16 NextSharedRandom16Scaled(u16 range);
+extern u16 NextSharedRandom16Scaled(unsigned int range);
 
 extern void InitBackgroundContainer(void *container, const BgContainerConfig *config);
 extern void LoadTagTrackerResourceFile(void *container, u32 fileId);
@@ -339,14 +339,14 @@ void SetupPanelGraphics(void) {
         SetElementEnabled(gWirelessMenuWork->subObj, 21, 0);
     }
 
-    gWirelessMenuWork->randomDigit = NextSharedRandom16Scaled(6);
+    gWirelessMenuWork->randomDigit = NextSharedRandom16Scaled((u16)6);
     ClearElementNumber(gWirelessMenuWork->subObj, 10);
     {
         PanelState *panel = gWirelessMenuWork;
         void *container = panel->subObj;
         SetWidgetAnimationFrame(container, (const struct WidgetPositionRecord *)(FindWidgetById(container, 10)), (u16)(panel->randomDigit));
     }
-    gWirelessMenuWork->randomPick = NextSharedRandom16Scaled(gWirelessRandomChoiceLimits[DispatchContextCommand(6, 0, 0, 0)]);
+    gWirelessMenuWork->randomPick = NextSharedRandom16Scaled((u16)gWirelessRandomChoiceLimits[DispatchContextCommand(6, 0, 0, 0)]);
     {
         void *element = FindWidgetById(gWirelessMenuWork->subObj, 10);
         SetFocusedWidget(gWirelessMenuWork->subObj, element);
@@ -369,10 +369,10 @@ void SetupPanelGraphics(void) {
     if (DispatchContextCommand(5, 0, 0, 0) != 0) {
         gWirelessMenuWork->flagE1Mode = 1;
     }
-    gWirelessMenuWork->scaleX = NextSharedRandom16Scaled(0x1000) + 0x1000;
-    gWirelessMenuWork->offsetX = NextSharedRandom16Scaled(0);
-    gWirelessMenuWork->scaleY = NextSharedRandom16Scaled(0x1000) + 0x1000;
-    gWirelessMenuWork->offsetY = (NextSharedRandom16Scaled(0) + 0x80) << 12;
+    gWirelessMenuWork->scaleX = NextSharedRandom16Scaled((u16)0x1000) + 0x1000;
+    gWirelessMenuWork->offsetX = NextSharedRandom16Scaled((u16)0);
+    gWirelessMenuWork->scaleY = NextSharedRandom16Scaled((u16)0x1000) + 0x1000;
+    gWirelessMenuWork->offsetY = (NextSharedRandom16Scaled((u16)0) + 0x80) << 12;
     GXS_BeginLoadOBJExtPltt();
     gWirelessMenuWork->extPaletteColor = *(u16 *)0x068a0002;
     gWirelessMenuWork->extPaletteColorCopy = gWirelessMenuWork->extPaletteColor;

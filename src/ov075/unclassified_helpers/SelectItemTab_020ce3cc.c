@@ -16,7 +16,7 @@ typedef struct ItemMenu {
 extern u16 BuildTabItemList_020cde04(ItemMenu *menu, int tab);
 extern void PlaySoundEffect_0204d924(int channel, int id);
 extern int FindWidgetById_020b90a4(void *manager, int elementId);
-extern void func_ov027_020b96a0(void *manager, int element, u16 frame);
+extern void func_ov027_020b96a0(void *manager, int element, int frame);
 extern void func_ov075_020cdf88(ItemMenu *menu);
 
 BOOL SelectItemTab_020ce3cc(ItemMenu *menu, int tab)
@@ -34,7 +34,7 @@ BOOL SelectItemTab_020ce3cc(ItemMenu *menu, int tab)
         menu->visibleCount = menu->itemCount;
         menu->selected = 0;
         menu->scrollTop = menu->selected;
-        func_ov027_020b96a0(menu->objManager, FindWidgetById_020b90a4(menu->objManager, 0x1b), tab);
+        func_ov027_020b96a0(menu->objManager, FindWidgetById_020b90a4(menu->objManager, 0x1b), (u16)tab);
         func_ov075_020cdf88(menu);
     } else {
         PlaySoundEffect_0204d924(1, 4);

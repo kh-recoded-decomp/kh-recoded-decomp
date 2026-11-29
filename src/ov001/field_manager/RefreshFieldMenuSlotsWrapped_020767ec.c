@@ -35,7 +35,7 @@ extern void func_ov027_020b822c(void *tracker, void *record, u16 x, u16 y);
 extern void func_ov001_02075ccc(FieldMenu *menu, void *tracker);
 extern BOOL func_ov001_020728a4(void);
 extern u64 DivModS32_02023dbc(s32 dividend, s32 divisor);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *pool, void *record);
 extern void InvokeCallback40_020b8268(void *pool, void *record);
 extern void FillBackgroundLayerRect_02001a60(void *info, u16 *dst, int x, int y, u8 palette);
@@ -113,19 +113,19 @@ void RefreshFieldMenuSlotsWrapped_020767ec(FieldMenu *menu, s32 level)
         func_ov027_020b822c(tracker, menu->cursorRecord, 0, 0x12);
     }
     if (menu->unk_68 != 10) {
-        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x21));
+        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x21));
     } else {
-        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x24));
+        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x24));
     }
     func_ov027_020b822c(tracker, menu->cursorRecord, 0, 0x10);
     if (menu->unk_68 != 10) {
         if (func_ov001_020728a4()) {
-            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, menu->mode == 1 ? 0xd : 0xe));
+            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)(menu->mode == 1 ? 0xd : 0xe)));
         } else {
-            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0xc));
+            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0xc));
         }
     } else {
-        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, 0xc));
+        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, (u16)0xc));
     }
     FillBackgroundLayerRect_02001a60(menu->layer, screen, 2, 0x16, menu->unk_128 != 0 ? 9 : 10);
     if (ready) {

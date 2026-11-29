@@ -5,7 +5,7 @@
 extern unsigned int ResetSceneSlots();
 extern unsigned int SetSceneSlotDrawingEnabled();
 extern unsigned int SetSceneSlotResourceLoadingEnabled();
-extern unsigned int func_ov001_0206823c();
+extern u16 func_ov001_0206823c();
 
 unsigned int ConfigureAreaSceneSlotsAndReset(void) {
   int lastSlot;

@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern u32 gOv029SceneWorkStorage;
-extern u32 PushVramState();
+extern u8 PushVramState();
 extern u32 GetSessionScriptRunMask();
 
 u32 Ov029SceneState_PushVramWhenIdle(void) {

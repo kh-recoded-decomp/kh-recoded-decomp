@@ -18,7 +18,7 @@ typedef struct {
 extern int func_02022a38(u16 *text);
 extern u16 *copy_padded_utf16_string_02022a74(u16 *destination, u16 *source, int unitCount);
 extern void *NNSi_FndAllocFromDefaultHeapEx_0202a19c(u32 size, int align);
-extern void MI_CpuFill8_01ff8830(void *dst, u8 val, u32 size);
+extern void MI_CpuFill8_01ff8830(void *dst, u32 val, u32 size);
 
 void SetTextAndChoices_02079338(TextPrompt *prompt, u16 *text, ChoiceList *source) {
     ChoiceList *choices = &prompt->choices;
@@ -43,6 +43,6 @@ void SetTextAndChoices_02079338(TextPrompt *prompt, u16 *text, ChoiceList *sourc
             choices->strings[i][length] = 0;
         }
     } else {
-        MI_CpuFill8_01ff8830(choices, 0, sizeof(ChoiceList));
+        MI_CpuFill8_01ff8830(choices, (u8)0, sizeof(ChoiceList));
     }
 }

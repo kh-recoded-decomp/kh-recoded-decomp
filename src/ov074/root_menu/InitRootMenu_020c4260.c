@@ -187,7 +187,7 @@ extern void selectJointAnimationBlend_0202f2cc(void *animationState, u16 trackIn
 extern void func_0202f4e8(void *model);
 extern void SetBit1WhenBit0Set_020a9ce8(void *flags, int enable);
 extern void func_ov021_020a9d28(void *weapon, int value);
-extern int func_ov001_02068094(int areaId);
+extern u8 func_ov001_02068094(int areaId);
 extern void func_0204d8b8(int bgm, int fade);
 extern void func_0204d7f4(int value);
 

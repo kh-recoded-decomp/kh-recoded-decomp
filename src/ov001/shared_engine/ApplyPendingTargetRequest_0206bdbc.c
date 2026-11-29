@@ -29,7 +29,7 @@ typedef struct TargetState {
 } TargetState;
 
 extern TargetState *data_ov001_020a0484;
-extern BOOL func_ov001_02087960(u16 recordId, RecordInfo *info);
+extern BOOL func_ov001_02087960(u32 recordId, RecordInfo *info);
 extern VecFx32 *func_ov001_0206c284(void);
 extern void SelectCursorTarget_0206bf7c(void *cursor, u32 target);
 extern void func_ov001_0206bfec(void *cursor, int id);
@@ -49,7 +49,7 @@ void ApplyPendingTargetRequest_0206bdbc(void)
     }
     switch (request->kind) {
     case 1:
-        if (func_ov001_02087960(request->recordId, &info)) {
+        if (func_ov001_02087960((u16)request->recordId, &info)) {
             target = func_ov001_0206c284();
             if (!info.packedTarget) {
                 ClearWords124And128_0206c038(state->cursor);

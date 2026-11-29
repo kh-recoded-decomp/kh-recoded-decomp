@@ -56,13 +56,13 @@ typedef struct StageEvent {
     u16 slot;
 } StageEvent;
 
-extern void *GetStageAuxRecord_0209c1b0(u16 id);
-extern StageActor *GetStageActor_0209c040(s16 id);
+extern void *GetStageAuxRecord_0209c1b0(u32 id);
+extern StageActor *GetStageActor_0209c040(int id);
 extern u32 GetGlobalScaleValue_0209c3cc(void);
 extern void StartStageEventKind_02092bcc(StageEvent *event, int kind);
 extern int ReleaseStageSlotEntry_0209c024(int index, int slot);
 extern void ZeroActorSubStruct_02092790(void *aux);
-extern StageController *GetStageController_0209c120(u16 slot);
+extern StageController *GetStageController_0209c120(u32 slot);
 extern int FixedPointMultiply12(int left, int right);
 extern int FX_Div_01ff9c84(int numer, int denom);
 extern void RunOverrideTrack_020b4b9c(void *sequencer, u16 overrideId);
@@ -71,14 +71,14 @@ void UpdateStageEventTimers_02092e38(StageEvent *event)
 {
     StageActor *actor;
     int damage = 0;
-    void *aux = GetStageAuxRecord_0209c1b0(event->auxId);
+    void *aux = GetStageAuxRecord_0209c1b0((u16)event->auxId);
     s32 step;
     s32 duration;
     s32 period;
     StageController *controller;
     StageActor *linked;
 
-    actor = GetStageActor_0209c040(event->actorId);
+    actor = GetStageActor_0209c040((s16)event->actorId);
     if (actor == NULL) {
         return;
     }
@@ -138,9 +138,9 @@ void UpdateStageEventTimers_02092e38(StageEvent *event)
                     event->elapsed = 0;
                 }
             }
-            controller = GetStageController_0209c120(event->slot);
+            controller = GetStageController_0209c120((u16)event->slot);
             if (controller != NULL) {
-                linked = GetStageActor_0209c040(controller->actorId);
+                linked = GetStageActor_0209c040((s16)controller->actorId);
                 if (linked != NULL) {
                     linked->linkA = actor->linkA;
                     linked->linkB = actor->linkB;

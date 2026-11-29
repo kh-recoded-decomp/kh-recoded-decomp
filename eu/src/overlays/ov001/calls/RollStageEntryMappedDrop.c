@@ -3,7 +3,7 @@
 extern unsigned int *gStageEventContext;
 extern unsigned int GetCurrentFieldStageCode();
 extern unsigned int RollEnemyDrop();
-extern unsigned int LookupMappedByteValue();
+extern u8 LookupMappedByteValue();
 extern unsigned int GetGroupIndexedValue();
 
 void RollStageEntryMappedDrop(int index,unsigned int secondValue,unsigned int firstValue) {

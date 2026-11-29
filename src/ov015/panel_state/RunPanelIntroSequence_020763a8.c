@@ -16,7 +16,7 @@ extern void StartPanelFadeOut(int frames);
 extern BOOL func_ov002_0206655c(void);
 extern void func_ov015_02078f58(void);
 extern u16 *func_ov002_02062000(void);
-extern void func_ov027_020b8ca8(void *records, u16 id);
+extern void func_ov027_020b8ca8(void *records, int id);
 extern BOOL func_ov015_020766d0(void);
 
 BOOL RunPanelIntroSequence_020763a8(void) {
@@ -37,7 +37,7 @@ BOOL RunPanelIntroSequence_020763a8(void) {
         break;
     case 100:
         func_ov015_02078f58();
-        func_ov027_020b8ca8(data_ov015_020812e0->records, *func_ov002_02062000());
+        func_ov027_020b8ca8(data_ov015_020812e0->records, (u16)(*func_ov002_02062000()));
         if (!func_ov015_020766d0()) {
             data_ov015_020812e0->step = 200;
         }

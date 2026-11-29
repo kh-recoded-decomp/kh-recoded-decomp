@@ -4,7 +4,7 @@ extern int OS_DisableInterrupts(void);
 
 extern int OS_DisableInterrupts_IrqAndFiq(void);
 
-extern int MI_SwapWord(unsigned short id, void *lock);
+extern int MI_SwapWord(int id, void *lock);
 
 /* Takes a hardware lock word if it is free, running the caller's hook while still inside the
  * critical section. Returns the previous owner (0 = we got it). */
@@ -16,7 +16,7 @@ int OSi_DoTryLockByWord(unsigned short id, char *lock, void (*onLock)(void), int
     } else {
         enabled = OS_DisableInterrupts();
     }
-    prev = MI_SwapWord(id, lock);
+    prev = MI_SwapWord((unsigned short)id, lock);
     if (prev == 0) {
         if (onLock != 0) {
             onLock();

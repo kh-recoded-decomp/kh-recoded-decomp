@@ -35,12 +35,12 @@ typedef struct FollowActor {
 } FollowActor;
 
 extern EventCameraManager *data_ov001_020a04f4;
-extern FollowActor *func_02036240(u16 actorId);
+extern FollowActor *func_02036240(int actorId);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void Transform_SetBasePos_0203ab9c(void *transform, const VecFx32 *pos);
 extern void CamAnim_Update_0203aafc(void *transform);
-extern void func_ov001_0208af4c(RotationMtx *mtx, u16 yaw, u16 pitch);
+extern void func_ov001_0208af4c(RotationMtx *mtx, int yaw, int pitch);
 extern void MTX_MultVec43_01ff9ad8(const VecFx32 *vec, const RotationMtx *mtx, VecFx32 *dst);
 extern void func_ov021_020af4ac(CameraLens *lens);
 
@@ -50,7 +50,7 @@ void UpdateEventCameraTransform_0208afb8(void) {
     RotationMtx rotation;
 
     if (manager->followActorId != (u32)-1) {
-        base = func_02036240(manager->followActorId)->position;
+        base = func_02036240((u16)manager->followActorId)->position;
         VEC_Add_01ff9e0c(&base, &manager->offset, &base);
     } else {
         base = manager->offset;
@@ -60,7 +60,7 @@ void UpdateEventCameraTransform_0208afb8(void) {
     if (manager->pitch != 0 || manager->yaw != 0 || manager->distance != 0) {
         VEC_Subtract_01ff9e3c(&manager->lens.eye, &manager->lens.pivot, &manager->lens.eye);
         manager->lens.eye.z += manager->distance;
-        func_ov001_0208af4c(&rotation, manager->yaw, manager->pitch);
+        func_ov001_0208af4c(&rotation, (u16)manager->yaw, (u16)manager->pitch);
         MTX_MultVec43_01ff9ad8(&manager->lens.eye, &rotation, &manager->lens.eye);
         VEC_Add_01ff9e0c(&manager->lens.eye, &manager->lens.pivot, &manager->lens.eye);
     }

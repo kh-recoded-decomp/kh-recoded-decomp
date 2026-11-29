@@ -14,10 +14,10 @@ extern int GetEntryAnimationFrame(StageEntry *entry);
 extern BOOL IsStageEntryFrozen(StageEntry *entry);
 extern void FillActionTargets(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
 extern void GetEntryOverheadPosition(VecFx32 *out, StageEntry *entry);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern StageResourceItem *SpawnStageResourceItem(int category, u8 index, u8 animation, const VecFx32 *position,
                                                  BOOL persistent);
 extern int Anim_GetFrame(void *anim, int track);
@@ -61,7 +61,7 @@ void EntryActionSpell(u8 entryIndex)
         FillActionTargets(entry);
         SetSceneEntryAnimation(entry, action->animation, 0, 1);
         frame = GetEntryAnimationFrame(entry);
-        if (NextSharedRandom16Scaled(2000) / 1000 == 0) {
+        if (NextSharedRandom16Scaled((u16)2000) / 1000 == 0) {
             PlayStageSound(0x30, 0, TRUE);
         } else {
             PlayStageSound(0x30, 1, TRUE);
@@ -76,10 +76,10 @@ void EntryActionSpell(u8 entryIndex)
             GetEntryOverheadPosition(&position, &work->entries[entry->mainTarget]);
             break;
         case 1:
-            GetStageGridPosition(&position, 1, work->entries[entry->mainTarget].column);
+            GetStageGridPosition(&position, (u8)1, (u8)work->entries[entry->mainTarget].column);
             break;
         case 4:
-            GetStageGridPosition(&position, 1, 1);
+            GetStageGridPosition(&position, (u8)1, (u8)1);
             break;
         case 7:
             GetEntryOverheadPosition(&position, &work->entries[entry->mainTarget]);

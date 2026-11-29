@@ -22,7 +22,7 @@ extern void *func_ov001_0207f038(int group, int index);
 extern VecFx32 *func_ov001_0207f810(void *object);
 extern BOOL func_ov001_020645c8(int bitId);
 extern u16 FieldObject_GetSavedValue_0207f9a8(ElevatorObject *object);
-extern void FieldObject_SetSavedValue_0207f9c8(ElevatorObject *object, u16 value);
+extern void FieldObject_SetSavedValue_0207f9c8(ElevatorObject *object, u32 value);
 extern void FieldObject_CallHook24_0207f800(void *object, VecFx32 *position);
 
 int UpdateElevatorObject_020a0c00(ElevatorObject *object) {
@@ -49,7 +49,7 @@ int UpdateElevatorObject_020a0c00(ElevatorObject *object) {
     }
     if (position.y <= 0) {
         position.y = 0;
-        FieldObject_SetSavedValue_0207f9c8(object, FieldObject_GetSavedValue_0207f9a8(object) | 2);
+        FieldObject_SetSavedValue_0207f9c8(object, (u16)(FieldObject_GetSavedValue_0207f9a8(object) | 2));
     }
     FieldObject_CallHook24_0207f800(func_ov001_0207f038(work->group, work->index), &position);
     return 0;

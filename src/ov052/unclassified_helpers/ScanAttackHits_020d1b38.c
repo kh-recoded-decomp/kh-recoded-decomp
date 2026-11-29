@@ -116,7 +116,7 @@ extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern void InitRecord60_020ac0b8(HitQuery *query);
 extern VecFx32 *func_ov052_020ceb54(Actor *actor);
 extern void ScaleMaskedChannels_020aa5b8(AttackShape *shape, VecFx32 *vec, fx32 *single, fx32 *balance, int rawScale);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void ZeroBytes0x28_020ac0f8(HitResult *result);
@@ -164,7 +164,7 @@ BOOL ScanAttackHits_020d1b38(Actor *actor, AttackData *attack, int arg, SlotEntr
         offset = shape->offset;
         angle = (u16)(angle - 0x8000);
         ScaleMaskedChannels_020aa5b8(shape, &offset, &radius, &query.scale, owner->scale);
-        RotateOffsetAroundY_020a9160(&pos, func_ov052_020ceb54(actor), angle, &offset);
+        RotateOffsetAroundY_020a9160(&pos, func_ov052_020ceb54(actor), (u16)angle, &offset);
     } else {
         query.scale = 0x1000;
         query.arg = arg;

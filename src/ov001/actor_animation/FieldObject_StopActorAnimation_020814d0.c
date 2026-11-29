@@ -21,7 +21,7 @@ typedef struct FieldObject {
 } FieldObject;
 
 extern ActorNode *Actor_GetById_02036240(u32 actorId);
-extern void func_ov001_020809d0(u16 *animFlags, s16 blend, int value);
+extern void func_ov001_020809d0(u16 *animFlags, int blend, int value);
 
 void FieldObject_StopActorAnimation_020814d0(FieldObject *object)
 {
@@ -32,7 +32,7 @@ void FieldObject_StopActorAnimation_020814d0(FieldObject *object)
         return;
     }
     actor = Actor_GetById_02036240(object->actorId);
-    func_ov001_020809d0(&actor->animFlags, 0, 0);
+    func_ov001_020809d0(&actor->animFlags, (s16)0, 0);
     object->frameTimer = object->resetFrame << 12;
     object->pendingIndex = -1;
     object->state = 0;

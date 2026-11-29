@@ -11,8 +11,8 @@ typedef struct EventGroup {
     int pending;
 } EventGroup;
 
-extern s16 func_ov001_02098da8(EventGroup *group, int flaggedOnly);
-extern s16 func_ov001_02098e24(EventGroup *group, int flaggedOnly);
+extern u16 func_ov001_02098da8(EventGroup *group, int flaggedOnly);
+extern u16 func_ov001_02098e24(EventGroup *group, int flaggedOnly);
 
 int GetEventGroupState_02098ea8(EventGroup *group, u32 groupId, u32 flags)
 {

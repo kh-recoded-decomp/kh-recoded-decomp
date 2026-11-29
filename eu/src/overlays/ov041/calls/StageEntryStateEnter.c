@@ -4,7 +4,7 @@
 
 extern void SetEntryState(StageEntry *entry, int state);
 extern void GetPositionAboveGround(VecFx32 *position, StageEntry *entry);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void StartStageEntryMotion(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, fx32 duration,
                                   int profile);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
@@ -25,7 +25,7 @@ static inline VecFx32 GridPosition(u8 row, u8 column)
 {
     VecFx32 position;
 
-    GetStageGridPosition(&position, row, column);
+    GetStageGridPosition(&position, (u8)row, (u8)column);
     return position;
 }
 

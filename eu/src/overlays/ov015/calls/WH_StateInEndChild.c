@@ -497,8 +497,8 @@ extern BOOL func_ov105_020bef44(void);
 extern void DC_FlushRange(void *addr, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
-#define MI_CpuClear8(dst, size) MI_CpuFill8((dst), 0, (size))
+extern void MI_CpuFill8(void *dst, unsigned int data, u32 size);
+#define MI_CpuClear8(dst, size) MI_CpuFill8((dst), (u8)0, (size))
 extern void OS_GetMacAddress(u8 *macAddress);
 #define OS_GetVBlankCount() (*(volatile u32 *)0x027ffc3c)
 extern void *func_020236f8(u32 size, int align, void **heap);

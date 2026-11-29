@@ -844,7 +844,7 @@ static inline void GX_VRAMCNT_SetSubOBJExtPltt_ (GXVRamSubOBJExtPltt objExtPltt)
 	}
 }
 
-extern void OSi_UnlockVram(u16 vramMap, u16 lockId);
+extern void OSi_UnlockVram(unsigned int vramMap, u16 lockId);
 extern vu16 data_02056f0a;
 #define GXi_VRamLockId data_02056f0a
 
@@ -880,6 +880,6 @@ int func_02008d9c (u16 *g3bit)
 	if (rval & GX_VRAM_LCDC_I)
 		reg_GX_VRAMCNT_I = 0;
 
-	OSi_UnlockVram((u16)rval, GXi_VRamLockId);
+	OSi_UnlockVram((u16)((u16)rval), GXi_VRamLockId);
 	return rval;
 }

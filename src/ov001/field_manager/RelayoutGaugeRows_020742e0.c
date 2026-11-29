@@ -12,7 +12,7 @@ typedef struct {
 
 extern GaugeContext *data_ov001_020a04ac;
 extern void *GetSceneTagTracker_020711b0(void);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 id);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 id);
 extern void func_ov027_020b7f60(void *pool, void *record, int armed);
 extern void func_ov001_020738d4(int row, BOOL filled, BOOL last);
 
@@ -28,7 +28,7 @@ void RelayoutGaugeRows_020742e0(void)
     int rowsCurrent;
 
     for (i = 0; i < (ctx->rowCount + 1) / 2; i++) {
-        func_ov027_020b7f60(pool, FindActiveRecordById_020b8184(pool, (u16)(i + 50000)), 1);
+        func_ov027_020b7f60(pool, FindActiveRecordById_020b8184(pool, (u16)((u16)(i + 50000))), 1);
     }
 
     scale = ctx->unitCost * 200;

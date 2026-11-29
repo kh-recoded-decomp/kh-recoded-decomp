@@ -1,7 +1,14 @@
 #pragma opt_propagation off
 #include "src/overlays/ov027/WidgetPosition.h"
 
+#if defined(__MWERKS__)
 extern void MI_CpuFill8(void *, unsigned char, unsigned int);
+#define MI_CpuFill8Narrow MI_CpuFill8
+#else
+extern void MI_CpuFill8(void *, unsigned int, unsigned int);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define MI_CpuFill8Narrow(a0, a1, a2) MI_CpuFill8(a0, (unsigned char)(a1), a2)
+#endif
 extern void MI_CpuCopy8(const void *, void *, unsigned int);
 extern void IndexedRecord_SetPair(void *, int, const WidgetPoint *);
 
@@ -14,7 +21,7 @@ void SetWidgetPosition(void *root, const WidgetPositionRecord *widget, const Wid
     int i;
 
     base = GetWidgetPosition(root, target);
-    MI_CpuFill8(&position, 0, sizeof(position));
+    MI_CpuFill8Narrow(&position, 0, sizeof(position));
 
     switch (mode) {
     case WIDGET_POSITION_COMBINED_XY: {

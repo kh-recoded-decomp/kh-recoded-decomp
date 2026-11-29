@@ -23,7 +23,7 @@ typedef struct {
 } Ov103State;
 
 extern int PXI_Init_0204f0b4(void *list, u32 cellId, int flags);
-extern void func_0204f204(void *list, int recordIndex, u16 frame);
+extern void func_0204f204(void *list, int recordIndex, int frame);
 extern void func_0204f2e4(void *list, int recordIndex);
 extern void Slot_SetMode2Bit_0204f480(void *list, int recordIndex, int enable);
 extern void func_0204f378(void *list, int recordIndex, int visible);
@@ -44,7 +44,7 @@ void CreateSlotEntry_020bf6b0(int listIndex, int entryIndex, SlotTemplate *slotT
         entry = NULL;
     }
     recordIndex = PXI_Init_0204f0b4(list, slotTemplate->cellId, 0);
-    func_0204f204(list, recordIndex, 0);
+    func_0204f204(list, recordIndex, (u16)0);
     func_0204f2e4(list, recordIndex);
     Slot_SetMode2Bit_0204f480(list, recordIndex, 0);
     func_0204f378(list, recordIndex, slotTemplate->visible);

@@ -8,7 +8,7 @@ typedef struct {
 extern Session *gFieldSessionWork;
 extern void ConfigureFieldTracks(int x, int y, int mode, int param);
 extern u32 GetManagedActorPosition(int index);
-extern u32 GetBiasAdjustedField(int index);
+extern u16 GetBiasAdjustedField(int index);
 extern void StorePackedSessionPlacement(u32 values, u32 extra);
 extern void SetGlobalStateValue(u32 value);
 

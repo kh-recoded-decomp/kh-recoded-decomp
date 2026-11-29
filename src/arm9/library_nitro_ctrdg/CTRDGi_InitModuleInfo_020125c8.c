@@ -17,7 +17,7 @@ extern CTRDGHeader data_0205a2e0;
 
 extern OSIrqMask OS_SetIrqMask_02001f30(OSIrqMask mask);
 extern void CTRDGi_LockByProcessor_02012464(u16 lockID, CTRDGLockByProc *info);
-extern void CTRDGi_UnlockByProcessor_020124a0(u16 lockID, CTRDGLockByProc *info);
+extern void CTRDGi_UnlockByProcessor_020124a0(int lockID, CTRDGLockByProc *info);
 extern void CTRDGi_ChangeLatestAccessCycle_02012408(CTRDGRomCycle *cycle);
 extern void CTRDGi_RestoreAccessCycle_0201243c(CTRDGRomCycle *cycle);
 extern void CTRDGi_SendtoPxi_020124b8(u32 data);
@@ -85,7 +85,7 @@ void CTRDGi_InitModuleInfo_020125c8(void)
         SetMainMemoryPriority(proc);
         CTRDGi_RestoreAccessCycle_0201243c(&cycle);
     }
-    CTRDGi_UnlockByProcessor_020124a0(data_0205a2a4.lockID, &lockInfo);
+    CTRDGi_UnlockByProcessor_020124a0((u16)data_0205a2a4.lockID, &lockInfo);
 
     if (*(u8 *)IS_CTRDG_EXIST || !*(u8 *)SET_MODULE_INFO_ONCE) {
         int i;

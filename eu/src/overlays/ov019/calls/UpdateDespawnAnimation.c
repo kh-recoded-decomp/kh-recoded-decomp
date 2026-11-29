@@ -27,7 +27,7 @@ typedef struct Actor {
 } Actor;
 
 extern int GetModelAnimationDurationFx32(void *resource, int index);
-extern ActorNode *ActorRegistry_GetEntityByIndex(u8 actorId);
+extern ActorNode *ActorRegistry_GetEntityByIndex(int actorId);
 extern u16 AdvanceAnimationTracks(void *state, fx32 delta);
 extern void Obj_RemoveFromQuadTree(void *entity);
 extern void ActorSlot_SetFlag8ByIndex(int index, BOOL enable);
@@ -42,7 +42,7 @@ BOOL UpdateDespawnAnimation(Actor *self)
         }
     }
     if (self->flags & 0x10) {
-        if (AdvanceAnimationTracks(ActorRegistry_GetEntityByIndex(self->actorId)->anim, 0x1000)) {
+        if (AdvanceAnimationTracks(ActorRegistry_GetEntityByIndex((u8)self->actorId)->anim, 0x1000)) {
             self->flags &= ~0x50;
         }
     }

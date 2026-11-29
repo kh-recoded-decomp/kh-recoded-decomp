@@ -46,7 +46,7 @@ typedef struct {
 
 extern SaveData *data_0205fe0c;
 extern SlotRecord *GetRecordSlotPair0Entry_02051ec8(s32 index);
-extern RecordEntry *GetActiveRecordEntryOrNull_02029548(u16 index);
+extern RecordEntry *GetActiveRecordEntryOrNull_02029548(int index);
 extern u32 ReadGlobalPackedBits_02027348(u32 bitOffset, u32 bitCount);
 
 static inline BOOL IsChapterRecordAvailable(int id, int chapter, int progress)
@@ -156,7 +156,7 @@ void BuildRecordCountList_020c1974(EntryList *list)
         entry->id = -1;
     }
     for (i = 0; i < 600; i++, entry++) {
-        record = GetActiveRecordEntryOrNull_02029548(i);
+        record = GetActiveRecordEntryOrNull_02029548((u16)i);
         entry->count = 1;
         entry->value = 0;
         entry->id = i;

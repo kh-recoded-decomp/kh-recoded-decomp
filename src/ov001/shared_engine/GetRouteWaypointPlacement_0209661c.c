@@ -100,7 +100,7 @@ extern fx32 Surface_GetKindValue_02034c24(void *surface);
 extern int Session_Exists_02063a24(void);
 extern s32 func_ov001_02063a38(void);
 extern s32 func_ov001_0208f018(RouteContext *ctx, int index);
-extern int FindActorResourceIndexByName_02091248(StageActor *actor, const char *name);
+extern u16 FindActorResourceIndexByName_02091248(StageActor *actor, const char *name);
 extern void GetNodePosition_02091600(StageActor *owner, u32 nodeId, VecFx32 *out);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 

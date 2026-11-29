@@ -52,7 +52,7 @@ typedef struct {
 extern OverlayState data_ov058_020d8a24;
 extern const VecFx32 data_ov058_020d89a8;
 
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
@@ -102,7 +102,7 @@ void StartAnchorSequence_020d7f60(const VecFx32 *pos, s16 angle)
     }
     heading = (u16)(angle + 0x8000);
     offset = data_ov058_020d89a8;
-    RotateOffsetAroundY_020a9160(&anchor, pos, heading, &offset);
+    RotateOffsetAroundY_020a9160(&anchor, pos, (u16)heading, &offset);
     top = *pos;
     top.y += 0x400;
     end = anchor;

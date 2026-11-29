@@ -41,7 +41,7 @@ extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
 extern void DivideVecFx32ByScalar_0204a700(VecFx32 *vec, int divisor);
 extern void func_ov016_020a6cc4(FieldObject *object, VecFx32 *position);
 extern void func_ov001_02086434(FieldObject *object, int mode);
-extern void func_ov016_020a2b38(FieldObject *object, fx32 speed, u16 angle);
+extern void func_ov016_020a2b38(FieldObject *object, fx32 speed, int angle);
 extern void SpawnSoundSlot_0204da8c(int bank, int id, VecFx32 *position, int flags);
 extern void func_ov016_020a29a4(FieldObject *object);
 extern void func_ov016_020a34fc(FieldObject *object, int arg);
@@ -90,7 +90,7 @@ int UpdateSlidingFieldObject_020a393c(FieldObject *object)
                 DivideVecFx32ByScalar_0204a700(&middle, 2);
                 func_ov016_020a6cc4(object, &middle);
                 func_ov001_02086434(object, 2);
-                func_ov016_020a2b38(object, 0x1000, angle);
+                func_ov016_020a2b38(object, 0x1000, (u16)angle);
                 SpawnSoundSlot_0204da8c(0, 0x3e, &object->position, 0);
                 object->state = 2;
             } else {

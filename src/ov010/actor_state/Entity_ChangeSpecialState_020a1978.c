@@ -24,7 +24,7 @@ struct Entity {
     EntityStateHandler stateHandler;
 };
 
-extern void *func_ov001_0206db78(u8 slot);
+extern void *func_ov001_0206db78(u32 slot);
 extern int func_ov052_020ccfa4(Entity *entity, int state, int force);
 extern int func_ov052_020cd338(Entity *entity, int state);
 extern VecFx32 *func_ov052_020ceb54(Entity *entity);
@@ -50,7 +50,7 @@ int Entity_ChangeSpecialState_020a1978(Entity *entity, int state)
     BOOL nonZero;
     BOOL planarNonZero;
 
-    func_ov001_0206db78(entity->slot);
+    func_ov001_0206db78((u8)entity->slot);
     charged = entity->attributes & 4;
     result = state;
     handled = FALSE;

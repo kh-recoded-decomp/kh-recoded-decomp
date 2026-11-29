@@ -119,7 +119,7 @@ extern StageActor *GetLinkedStageActor(StageActor *owner);
 extern int HasSessionContext(void);
 extern s32 GetFieldSessionState(void);
 extern s32 GetStageResourceNameByIndex(RouteContext *ctx, int index);
-extern int FindActorResourceIndexByName(StageActor *actor, const char *name);
+extern u16 FindActorResourceIndexByName(StageActor *actor, const char *name);
 extern void GetNodePosition(StageActor *owner, u32 nodeId, VecFx32 *out);
 extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 FX_Mul(fx32 a, fx32 b);

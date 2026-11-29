@@ -88,7 +88,7 @@ extern void ZeroBytes0x28(void *obj);
 extern void ZeroAndSetField0xd4(void *obj);
 extern BOOL StepHitScan(int type, HitAttack *attack, HitOptions *options, HitScan *scan);
 extern BOOL IsObjectType111(EffectOwner *owner);
-extern void UpdateStageEventMessage(u16 eventId);
+extern void UpdateStageEventMessage(int eventId);
 
 void EmitPillarHitScan(EffectOwner *owner, Actor *actor, const VecFx32 *pos)
 {
@@ -139,7 +139,7 @@ void EmitPillarHitScan(EffectOwner *owner, Actor *actor, const VecFx32 *pos)
     hit->mode = 3;
     while (StepHitScan(actor->player, &attack, &options, hit)) {
         if (hit->kind == 4) {
-            UpdateStageEventMessage(hit->eventId);
+            UpdateStageEventMessage((u16)hit->eventId);
         }
     }
 }

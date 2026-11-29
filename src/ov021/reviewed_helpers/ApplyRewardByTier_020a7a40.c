@@ -18,7 +18,7 @@ typedef struct GameSession {
 extern GameSession *data_0205fe0c;
 extern int func_ov001_0206dc38(void);
 extern PartyMember *GetBoundedEntryField_0206db5c(int index);
-extern void func_ov021_020a75ec(PartyMember *member, s16 amount);
+extern void func_ov021_020a75ec(PartyMember *member, int amount);
 extern void AddSessionCounter_02063a80(int counterId, int amount);
 extern void func_ov001_02063d4c(int id, int amount);
 extern int func_ov001_02064784(void);
@@ -50,7 +50,7 @@ void ApplyRewardByTier_020a7a40(int unused, int kind, int tier)
             for (index = 0; index < func_ov001_0206dc38(); index++) {
                 PartyMember *member = GetBoundedEntryField_0206db5c(index);
                 if (member->stats->currentHp != 0) {
-                    func_ov021_020a75ec(member, amount);
+                    func_ov021_020a75ec(member, (s16)amount);
                 }
             }
         }

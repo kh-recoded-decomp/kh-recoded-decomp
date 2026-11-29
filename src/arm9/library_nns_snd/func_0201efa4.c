@@ -20,7 +20,7 @@ typedef volatile unsigned char vu8;
 
 #define offsetof(type, member) ((u32)&(((type *)0)->member))
 
-#define NNS_FndCreateFrmHeap(startAddress, size) func_020134c4(startAddress, size, 0)
+#define NNS_FndCreateFrmHeap(startAddress, size) func_020134c4(startAddress, size, (u16)0)
 #define NNS_FND_HEAP_INVALID_HANDLE NULL
 #define NNS_SND_HEAP_INVALID_HANDLE NNS_FND_HEAP_INVALID_HANDLE
 #define ROUNDUP(value, align) (((u32)(value) + ((align) - 1)) & ~((align) - 1))
@@ -46,7 +46,7 @@ struct NNSiFndHeapHead {
 };
 typedef NNSiFndHeapHead * NNSFndHeapHandle;
 typedef void (*NNSFndHeapVisitor)(void * memBlock, NNSFndHeapHandle heap, u32 userParam);
-NNSFndHeapHandle func_020134c4(void * startAddress, u32 size, u16 optFlag);
+NNSFndHeapHandle func_020134c4(void * startAddress, u32 size, int optFlag);
 void func_020134fc(NNSFndHeapHandle heap);
 typedef int (*MIDeviceReadFunction)(void * userdata, void * buffer, u32 offset, u32 length);
 typedef int (*MIDeviceWriteFunction)(void * userdata, const void * buffer, u32 offset, u32 length);

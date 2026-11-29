@@ -254,8 +254,8 @@ extern PropertyManager *GetStageManager(void);
 extern PropertyEvent *ResolveEventRecordRef(void *thread, int ref);
 extern PropertyActor *ResolveStageActorRef(void *thread, int ref);
 extern PropertyEvent *GetStageEventRecord(u32 id);
-extern PropertyActor *GetStageActor(s16 id);
-extern PropertyMotion *GetStageMotionRecord(u16 id);
+extern PropertyActor *GetStageActor(int id);
+extern PropertyMotion *GetStageMotionRecord(u32 id);
 extern void SetLinkedActorPartHidden(PropertyActor *actor, int part, BOOL hidden);
 extern void SetWalkerActive(PropertyActor *actor, int active);
 extern s32 ResolveStageScriptCommandDataOffset(void *thread, s32 offset);
@@ -276,8 +276,8 @@ extern void ResetGroupCommandState(PropertyEvent *event);
 extern void StartStageEventEffect(PropertyEvent *event);
 extern void ReleaseEventLinkedEntries(PropertyEvent *event);
 extern void ApplyHitToEnemyGroup(PropertyEvent *event, EventPacket *packet);
-extern void SetStageEventKindWrapper(PropertyEvent *event, u16 kind);
-extern void *GetSmallTableEntry(u16 id);
+extern void SetStageEventKindWrapper(PropertyEvent *event, u32 kind);
+extern void *GetSmallTableEntry(int id);
 extern void TrySpawnFieldEffect(int kind, int unknown, const VecFx32 *position, int option);
 extern u32 random_next_scaled(u32 limit);
 extern void SpawnRewardOrbs(RewardParams *params, const VecFx32 *position, int option);
@@ -288,8 +288,8 @@ extern fx32 VEC_Mag(const VecFx32 *vector);
 extern fx32 FX_Div(fx32 numerator, fx32 denominator);
 extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void QueueStageEventRequestIfEmpty(int kind, int index);
-extern void RunGridPathCommand(PropertyEvent *event, u16 property);
-extern void BindLinkSlotTable(PropertyEvent *event, u16 index);
+extern void RunGridPathCommand(PropertyEvent *event, int property);
+extern void BindLinkSlotTable(PropertyEvent *event, u32 index);
 extern void ClaimSlot(u32 *table, u32 slot);
 extern void ReleaseSlot(u32 *table, u32 slot);
 extern void ForwardToFirstType11Entry(u32 index, fx32 value);
@@ -606,7 +606,7 @@ s32 ScriptCmd_SetProperty(void *thread, PropertyCommand *command)
             if (event->motionId == 0) {
                 return 0;
             }
-            motion = GetStageMotionRecord(event->motionId);
+            motion = GetStageMotionRecord((u16)event->motionId);
             switch (property->value) {
             case 0x12:
                 event->flag04Bit12 = (u16)argument->value;
@@ -652,11 +652,11 @@ s32 ScriptCmd_SetProperty(void *thread, PropertyCommand *command)
                 handled = TRUE;
                 break;
             case 0x80:
-                SetStageEventKindWrapper(event, TaggedValueToInt(argument));
+                SetStageEventKindWrapper(event, (u16)(TaggedValueToInt(argument)));
                 handled = TRUE;
                 break;
             case 0x84: {
-                void *entry = GetSmallTableEntry(event->tableId);
+                void *entry = GetSmallTableEntry((u16)event->tableId);
                 if (event != NULL && entry != NULL) {
                     if (event->kind == 0x2b) {
                         TrySpawnFieldEffect(5, 0, &actor->position, 0);
@@ -764,7 +764,7 @@ s32 ScriptCmd_SetProperty(void *thread, PropertyCommand *command)
             }
             case 0x87:
                 if (event->linkedActorId != 0) {
-                    PropertyActor *linked = GetStageActor(event->linkedActorId);
+                    PropertyActor *linked = GetStageActor((s16)event->linkedActorId);
                     if (linked != NULL) {
                         motion->state = 1;
                         motion->track = argument->value;
@@ -782,7 +782,7 @@ s32 ScriptCmd_SetProperty(void *thread, PropertyCommand *command)
                 break;
             case 0x88:
                 if (event->linkedActorId != 0) {
-                    PropertyActor *linked = GetStageActor(event->linkedActorId);
+                    PropertyActor *linked = GetStageActor((s16)event->linkedActorId);
                     if (linked != NULL) {
                         fx32 scale = ApplyActorScaleFactors(linked);
                         if (scale != 0) {
@@ -800,16 +800,16 @@ s32 ScriptCmd_SetProperty(void *thread, PropertyCommand *command)
                 QueueStageEventRequestIfEmpty(0, event->objectId - 1);
                 break;
             case 0x61:
-                RunGridPathCommand(event, property->value);
+                RunGridPathCommand(event, (u16)property->value);
                 break;
             case 0x62:
-                RunGridPathCommand(event, property->value);
+                RunGridPathCommand(event, (u16)property->value);
                 break;
             case 0x63:
-                RunGridPathCommand(event, property->value);
+                RunGridPathCommand(event, (u16)property->value);
                 break;
             case 0x74:
-                BindLinkSlotTable(event, argument->value);
+                BindLinkSlotTable(event, (u16)argument->value);
                 break;
             case 0x78:
                 ClaimSlot((u32 *)motion, argument->value);

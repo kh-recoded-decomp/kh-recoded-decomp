@@ -112,7 +112,7 @@ extern int *FindWidgetById_020b90a4(void *root, int id);
 extern void SetEntrySlotsVisible_020b9580(void *layout, int *widget, int visible);
 extern void func_ov039_020bdf10(ItemList *list, void *layout, int animate);
 extern BOOL func_ov085_020bf754(ShopMenu *menu, int index, RecordEntry *record);
-extern void ReleaseRecordEntry_02029388(u16 recordId);
+extern void ReleaseRecordEntry_02029388(int recordId);
 extern void func_02029240(int itemId, RecordEntry *record);
 extern void SetGlobalPackedBit_02027320(int bitIndex);
 extern u32 func_ov039_020bc7f8(void);
@@ -121,12 +121,12 @@ extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern u16 FilterItemsForTab_020c14c0(ShopMenu *menu, int kind);
 extern void MoveTabCursor_020c1164(ShopMenu *menu, int tab);
 extern void ResetCursorPosition_020c1550(ShopMenu *menu);
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void InvokeCallback40_020b8268(void *pool, void *record);
 extern void TagTracker_InvokeCallback_020b8210(void *pool, void *record);
 extern void PushPendingPair_020bf614(int first, int second);
 extern u16 GetSecondaryRecordCount_020291c0(void);
-extern u32 func_020291b4(void);
+extern u16 func_020291b4(void);
 extern void ArrangeWidgetPair_020c0b38(ShopMenu *menu);
 
 static inline PriceRange *GetPriceRange(ShopMenu *menu, int id)
@@ -189,7 +189,7 @@ void SetShopMenuMode_020c0b90(ShopMenu *menu, u8 nextMode)
             ItemEntry *entry = menu->catalog[(u16)menu->list.cursor];
 
             if (menu->itemId >= 0 && menu->itemId <= 0x7f) {
-                ReleaseRecordEntry_02029388(entry->recordId);
+                ReleaseRecordEntry_02029388((u16)entry->recordId);
                 GetPriceRange(menu, entry->info->id)->high -= menu->quantity;
             } else {
                 data_0205fe0c->itemCounts[menu->itemId] -= menu->quantity;
@@ -246,7 +246,7 @@ void SetShopMenuMode_020c0b90(ShopMenu *menu, u8 nextMode)
     case 1:
         if (nextMode != 2) {
             SetEntrySlotsVisible_020b9580(layout, FindWidgetById_020b90a4(layout, 0x16), 0);
-            InvokeCallback40_020b8268(records, FindActiveRecordById_020b8184(records, 2));
+            InvokeCallback40_020b8268(records, FindActiveRecordById_020b8184(records, (u16)2));
         }
         SetEntrySlotsVisible_020b9580(layout, FindWidgetById_020b90a4(layout, 0x17), 0);
         break;
@@ -324,7 +324,7 @@ void SetShopMenuMode_020c0b90(ShopMenu *menu, u8 nextMode)
                 byMoney = (u32)data_0205fe0c->munny / menu->unitPrice;
             }
             SetEntrySlotsVisible_020b9580(layout, FindWidgetById_020b90a4(layout, 0x16), 1);
-            TagTracker_InvokeCallback_020b8210(records, FindActiveRecordById_020b8184(records, 2));
+            TagTracker_InvokeCallback_020b8210(records, FindActiveRecordById_020b8184(records, (u16)2));
             if (byMoney >= byCount) {
                 byMoney = byCount;
             }
@@ -352,7 +352,7 @@ void SetShopMenuMode_020c0b90(ShopMenu *menu, u8 nextMode)
             menu->quantity = 1;
             menu->maxQuantity = 1;
             SetEntrySlotsVisible_020b9580(layout, FindWidgetById_020b90a4(layout, 0x16), 1);
-            TagTracker_InvokeCallback_020b8210(records, FindActiveRecordById_020b8184(records, 2));
+            TagTracker_InvokeCallback_020b8210(records, FindActiveRecordById_020b8184(records, (u16)2));
         }
         SetEntrySlotsVisible_020b9580(layout, menu->pairWidgets[0], 1);
         SetEntrySlotsVisible_020b9580(layout, menu->pairWidgets[1], 1);

@@ -13,7 +13,7 @@ typedef struct TargetViewDesc {
 } TargetViewDesc;
 
 extern int ScriptVm_ReadOperandInt(ScriptContext *context, ScriptOperand *operand);
-extern void *CreateTargetViewClass(u16 count, const TargetViewDesc *desc);
+extern void *CreateTargetViewClass(int count, const TargetViewDesc *desc);
 extern void SetFieldObjectClassAtIndex(int index, void *entry);
 
 BOOL ScriptCmd_CreateTargetViewInSlot(ScriptContext *context, ScriptOperand *operands)
@@ -25,6 +25,6 @@ BOOL ScriptCmd_CreateTargetViewInSlot(ScriptContext *context, ScriptOperand *ope
     slot = ScriptVm_ReadOperandInt(context, &operands[0]);
     count = ScriptVm_ReadOperandInt(context, &operands[1]);
     desc.actorKind = ScriptVm_ReadOperandInt(context, &operands[2]);
-    SetFieldObjectClassAtIndex(slot, CreateTargetViewClass((u16)count, &desc));
+    SetFieldObjectClassAtIndex(slot, CreateTargetViewClass((u16)((u16)count), &desc));
     return TRUE;
 }

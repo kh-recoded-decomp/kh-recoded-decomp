@@ -42,7 +42,7 @@ typedef struct ScriptOperand {
     short type;
     LayoutU8 undecodedPayload[6];
 } ScriptOperand;
-extern unsigned int AdvanceAnimationTracks();
+extern u16 AdvanceAnimationTracks();
 extern unsigned int ActorRegistry_GetEntityByIndex();
 extern unsigned int GetMaximumFieldValue();
 

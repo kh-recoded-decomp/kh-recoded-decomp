@@ -78,7 +78,7 @@ extern int func_ov058_020d5468(Enemy *enemy);
 extern int func_ov058_020d5af4(Enemy *enemy);
 extern int func_ov052_020ccfa4(Enemy *enemy, int state, int force);
 extern int func_ov052_020cd338(Enemy *enemy, int state);
-extern s16 func_ov052_020ceb7c(Enemy *enemy);
+extern u16 func_ov052_020ceb7c(Enemy *enemy);
 extern void selectJointAnimationBlend_0202f2cc(void *animState, u16 trackIndex, void *blendTable, s16 blendIndex);
 extern void func_ov021_020a8ab4(EffectParams *params);
 extern s32 func_ov021_020a8ca0(EffectParams *params, int arg);

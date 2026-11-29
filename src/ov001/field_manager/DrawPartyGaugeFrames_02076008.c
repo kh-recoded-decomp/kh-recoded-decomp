@@ -30,7 +30,7 @@ extern void func_ov001_02075b48(FieldMenu *menu, GaugeEntry *entry, u16 *screen,
                                 s32 palette);
 extern void func_ov001_02075ccc(FieldMenu *menu, void *tracker);
 extern void func_ov027_020b822c(void *tracker, s32 handle, u16 arg2, u16 arg3);
-extern void *FindActiveRecordById_020b8184(void *tracker, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *tracker, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *tracker, void *record);
 extern void InvokeCallback40_020b8268(void *tracker, void *record);
 extern BOOL func_ov001_020728a4(void);
@@ -74,21 +74,21 @@ void DrawPartyGaugeFrames_02076008(FieldMenu *menu)
         func_ov027_020b822c(tracker, menu->unk_11C, 0, 0x12);
     }
     if (menu->unk_68 != 10) {
-        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x21));
+        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x21));
     } else {
-        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0x24));
+        TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0x24));
     }
     func_ov027_020b822c(tracker, menu->unk_11C, 0, 0x10);
     func_ov027_020b822c(tracker, menu->unk_11C, 0, 0x14);
     if (menu->unk_68 != 10) {
         if (func_ov001_020728a4()) {
             TagTracker_InvokeCallback_020b8210(tracker,
-                                               FindActiveRecordById_020b8184(tracker, menu->unk_104 == 1 ? 0xD : 0xE));
+                                               FindActiveRecordById_020b8184(tracker, (u16)(menu->unk_104 == 1 ? 0xD : 0xE)));
         } else {
-            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, 0xC));
+            TagTracker_InvokeCallback_020b8210(tracker, FindActiveRecordById_020b8184(tracker, (u16)0xC));
         }
     } else {
-        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, 0xC));
+        InvokeCallback40_020b8268(tracker, FindActiveRecordById_020b8184(tracker, (u16)0xC));
     }
     FillBackgroundLayerRect_02001a60(menu->layer, screen, 2, 22, menu->unk_128 != 0 ? 9 : 10);
 }

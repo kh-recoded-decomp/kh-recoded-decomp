@@ -42,8 +42,7 @@ typedef struct ItemScreen {
 extern BOOL IsGlobalPackedBitSet_02027304(int bitIndex);
 extern void *func_ov027_020ba2a8(void *messages, int index);
 extern TileSize MenuPanel_MeasureMessage_020cb2b8(void *window, int style, const void *text);
-extern void MenuPanel_InitStandard_020cb380(void *window, u32 owner, u16 x, u16 y, u16 width, u16 height,
-                                              void *text);
+extern void MenuPanel_InitStandard_020cb380(void *window, u32 owner, int x, int y, u16 width, u16 height, void *text);
 extern void MenuScreen_RefreshMarker_020cbb3c(void);
 extern void AdvanceHintPrompt_020caf8c(void);
 
@@ -91,7 +90,7 @@ BOOL OpenHintPrompt_020cbba0(ItemScreen *screen, void *arg, PromptCheck canOpen,
             }
         }
         top += screen->windowTop;
-        MenuPanel_InitStandard_020cb380(screen->window, 1, 0, top, size.width, size.height, text);
+        MenuPanel_InitStandard_020cb380(screen->window, 1, (u16)0, (u16)top, size.width, size.height, text);
         screen->choices[1] = MakeChoiceHandler(MenuScreen_RefreshMarker_020cbb3c, screen);
         screen->choices[0] = MakeChoiceHandler(AdvanceHintPrompt_020caf8c, screen);
         return TRUE;

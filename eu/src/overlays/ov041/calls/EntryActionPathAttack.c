@@ -22,7 +22,7 @@ extern void AimEntryPathModel(StageEntry *entry, const VecFx32 *start, const Vec
                               const fx32 *scale);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
 extern BOOL MoveEntryAlongPath(StageEntry *entry, fx32 delta);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern fx32 FX_Mul(fx32 a, fx32 b);
 extern void SpawnPanelDriftPreset(int preset);
 extern void ComputeEntryHit(StageEntry *entry, StageEntryHit *hit);
@@ -97,7 +97,7 @@ void EntryActionPathAttack(u8 entryIndex)
         GetEntryAnimationFrame(entry);
         PlayStageSound(0x30, 3, TRUE);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 2, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)2, (u8)work->entries[entry->mainTarget].column);
         end.x = 0;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
         entry->stateStep++;
@@ -112,7 +112,7 @@ void EntryActionPathAttack(u8 entryIndex)
         SetSceneEntryAnimation(entry, (u8)(action->animation + 1), 1, 0);
         frame = GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 0, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)0, (u8)work->entries[entry->mainTarget].column);
         end.x -= FX32_ONE;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
         entry->stateStep++;
@@ -134,7 +134,7 @@ void EntryActionPathAttack(u8 entryIndex)
         frame = GetEntryAnimationFrame(entry);
         PlayStageSound(0x35, 0, TRUE);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 1, 1);
+        GetStageGridPosition(&end, (u8)1, (u8)1);
         end.x += FX_Mul(entry->radius, 0x199a);
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
         entry->stateStep++;
@@ -161,11 +161,11 @@ void EntryActionPathAttack(u8 entryIndex)
             sound = 0xf;
             break;
         case 1:
-            GetStageGridPosition(&position, 1, work->entries[entry->mainTarget].column);
+            GetStageGridPosition(&position, (u8)1, (u8)work->entries[entry->mainTarget].column);
             sound = 0x10;
             break;
         case 2:
-            GetStageGridPosition(&position, 1, 1);
+            GetStageGridPosition(&position, (u8)1, (u8)1);
             sound = 0x11;
             break;
         }

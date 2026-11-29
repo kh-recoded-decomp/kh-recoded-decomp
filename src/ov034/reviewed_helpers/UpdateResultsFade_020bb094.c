@@ -15,7 +15,7 @@ typedef struct ResultsWork {
 
 extern ResultsWork *resultsState_020c0f80[2];
 #define resultsWork (resultsState_020c0f80[1])
-extern void func_ov027_020b8c94(void *target, u16 param);
+extern void func_ov027_020b8c94(void *target, int param);
 extern void SetBrightnessAndSyncMain_02029e7c(int brightness);
 extern void SetSecondaryBrightness_02029ed0(int brightness);
 
@@ -26,7 +26,7 @@ void UpdateResultsFade_020bb094(void)
     if (resultsWork->fadeActive == 0 || resultsWork->fadeReady == 0) {
         goto done;
     }
-    func_ov027_020b8c94(resultsWork->fadeTarget, resultsWork->fadeParam);
+    func_ov027_020b8c94(resultsWork->fadeTarget, (u16)resultsWork->fadeParam);
     mode = resultsWork->fadeMode;
     if (mode == 1 && resultsWork->brightness != 0) {
         if (resultsWork->brightness < 0) {

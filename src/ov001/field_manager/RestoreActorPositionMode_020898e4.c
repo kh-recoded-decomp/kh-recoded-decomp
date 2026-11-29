@@ -25,7 +25,7 @@ typedef struct Actor {
 extern void func_02038e6c(ActorBody *body, u32 arg);
 extern void Obj_SetPosition_0203569c(SceneObject *object, const VecFx32 *position);
 extern s32 func_ov001_02063a38(void);
-extern int func_ov021_020a8fc8(int mode, u8 kind);
+extern int func_ov021_020a8fc8(int mode, int kind);
 
 int RestoreActorPositionMode_020898e4(Actor *actor)
 {
@@ -46,7 +46,7 @@ int RestoreActorPositionMode_020898e4(Actor *actor)
         if (func_ov001_02063a38() == 7) {
             mode = 3;
         }
-        result = func_ov021_020a8fc8(mode, actor->body->ownerInfo->kind);
+        result = func_ov021_020a8fc8(mode, (u8)actor->body->ownerInfo->kind);
     }
     return result;
 }

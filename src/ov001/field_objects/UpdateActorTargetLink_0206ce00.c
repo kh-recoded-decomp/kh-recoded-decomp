@@ -36,7 +36,7 @@ typedef struct TargetSlot {
 } TargetSlot;
 
 extern void func_ov001_02063a80(int state, int flags);
-extern ActorRecord *GetActorRecord_020364f4(ActorTargeting *targeting, u8 recordId);
+extern ActorRecord *GetActorRecord_020364f4(ActorTargeting *targeting, int recordId);
 extern BOOL func_ov001_020681e8(ActorRecord *record, int mode);
 
 static inline u32 GetActorState(FieldActor *actor)
@@ -59,7 +59,7 @@ void UpdateActorTargetLink_0206ce00(FieldActor *actor, TargetSlot *slot)
         func_ov001_02063a80(0xf, 1);
     }
     if (targeting->mode == 2 && targeting->link != NULL && targeting->owner == NULL) {
-        record = GetActorRecord_020364f4(targeting, targeting->link->recordId);
+        record = GetActorRecord_020364f4(targeting, (u8)targeting->link->recordId);
         if (record != NULL && func_ov001_020681e8(record, 1) && slot->owner == NULL) {
             slot->owner = record->owner;
         }

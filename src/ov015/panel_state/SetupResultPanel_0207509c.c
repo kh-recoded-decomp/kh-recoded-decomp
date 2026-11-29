@@ -29,7 +29,7 @@ extern const TextIdTable data_ov015_0207a2b8;
 extern const TextIdTable data_ov015_0207a2cc;
 extern RankTextEntry data_ov015_0207a40f[];
 extern void *NNSi_FndAllocFromDefaultHeapEx_0202a19c(u32 size, int align);
-extern void MIi_CpuFill8_01ff8830(void *dest, u8 data, u32 size);
+extern void MIi_CpuFill8_01ff8830(void *dest, u32 data, u32 size);
 extern void func_ov015_0207533c(int a, int b, int c);
 extern void func_ov015_020759cc(void);
 extern void *func_ov027_020ba2a8(int *bank, int index);
@@ -50,7 +50,7 @@ void SetupResultPanel_0207509c(int a, int b, int c) {
     s8 kind;
 
     data_ov015_020812e0 = NNSi_FndAllocFromDefaultHeapEx_0202a19c(0x20138, 4);
-    MIi_CpuFill8_01ff8830(data_ov015_020812e0, 0, 0x20138);
+    MIi_CpuFill8_01ff8830(data_ov015_020812e0, (u8)0, 0x20138);
     func_ov015_0207533c(a, b, c);
     func_ov015_020759cc();
     work = data_ov015_020812e0;

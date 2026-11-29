@@ -60,7 +60,7 @@ typedef struct PlayerEntry {
 } PlayerEntry;
 
 extern const VecFx32 data_02053438;
-extern void GetStageEventTargetInfo_02087960(u16 id, EventTargetInfo *info);
+extern void GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *info);
 extern void ZeroBytes0x28_020ac0f8(void *obj);
 extern void func_01ff8830(void *dest, u32 value, u32 size);
 extern PlayerEntry *GetBoundedEntryField_0206db5c(int player);
@@ -88,7 +88,7 @@ BOOL RewardQueue_CanAddEventHit_020cf4c8(RewardQueue *queue, u16 eventId, u16 su
     if (matches == 0) {
         return TRUE;
     }
-    GetStageEventTargetInfo_02087960(eventId, &info);
+    GetStageEventTargetInfo_02087960((u16)eventId, &info);
     ZeroBytes0x28_020ac0f8(&attack);
     attack.power = 0x1800;
     attack.attackType = 0;

@@ -19,7 +19,11 @@ extern FadeWork *data_ov035_020bc4e4;
 extern const s8 data_ov035_020bc3ec[4];
 extern int func_ov035_020bae74(void);
 extern void func_ov035_020bb40c(int index, int mode);
+#if defined(__MWERKS__)
 extern int func_ov035_020badf0(int index);
+#else
+extern u8 func_ov035_020badf0(int index);
+#endif
 extern void func_ov035_020bb448(int index);
 extern void AdvanceAnimationTracks_0202ef24(FadeWork *work, int frames);
 

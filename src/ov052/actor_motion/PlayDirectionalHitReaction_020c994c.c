@@ -15,7 +15,11 @@ struct Entity {
 
 extern u16 func_ov052_020ceb7c(Entity *entity);
 extern void func_01ff9f88(VecFx32 *src, VecFx32 *dst);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern u32 func_0202a9d0(u32 range);
 
 void PlayDirectionalHitReaction_020c994c(Entity *entity)

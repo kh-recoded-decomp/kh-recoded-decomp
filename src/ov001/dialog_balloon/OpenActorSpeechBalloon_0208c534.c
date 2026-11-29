@@ -23,8 +23,22 @@ typedef struct {
 
 extern int func_ov001_02088b20(int actorId);
 extern int func_ov001_02063a38(void);
+#if defined(__MWERKS__)
 extern ActorNode *func_02036240(u16 actorId);
+#define func_02036240Narrow func_02036240
+#else
+extern ActorNode *func_02036240(int actorId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_02036240Narrow(a0) func_02036240((u16)(a0))
+#endif
+#if defined(__MWERKS__)
 extern BOOL func_02036810(u16 actorId);
+#define func_02036810Narrow func_02036810
+#else
+extern BOOL func_02036810(int actorId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_02036810Narrow(a0) func_02036810((u16)(a0))
+#endif
 extern fx32 GetActorModeThreeTarget_02088b28(int actorId);
 extern CameraChannel *ActorChannel_SelectBuffer_0208bd04(void);
 extern void func_ov001_02088a88(const VecFx32 *worldPos, int *screenX, int *screenY);
@@ -47,7 +61,7 @@ void OpenActorSpeechBalloon_0208c534(ScriptContext *context, void *message, int 
             OpenType8BalloonAtPosition_02071980(context->balloon->balloonStyle, NULL, message, NULL);
             return;
         }
-        headPos = func_02036240(actorId)->position;
+        headPos = func_02036240Narrow(actorId)->position;
         if (func_ov001_02063a38() == 4) {
             headPos.y += GetActorModeThreeTarget_02088b28(actorId) + 0x1800;
         } else if (func_ov001_02063a38() == 7) {
@@ -66,9 +80,9 @@ void OpenActorSpeechBalloon_0208c534(ScriptContext *context, void *message, int 
         return;
     }
     anchor = NULL;
-    if (actorId != -1 && func_02036810(actorId)) {
+    if (actorId != -1 && func_02036810Narrow(actorId)) {
         depth = ActorChannel_SelectBuffer_0208bd04()->depth;
-        position = func_02036240(actorId)->position;
+        position = func_02036240Narrow(actorId)->position;
         anchor = &position;
         func_ov001_02088a88(anchor, &screenX, &screenY);
         if (depth < 0x44cd && depth > 0x3800) {

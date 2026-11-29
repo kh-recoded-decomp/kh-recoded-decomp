@@ -25,9 +25,9 @@ typedef struct SceneWork {
 
 extern SceneWork *data_ov035_020bc4e0;
 extern int StageEvents_CheckEvent_02087824(u16 eventId);
-extern void StageEvent_ReleaseHoldBit2_02087714(u16 eventId);
-extern void func_ov001_02087e1c(u16 eventId);
-extern void StageEvent_SetHoldBit2_02087db8(u16 eventId);
+extern void StageEvent_ReleaseHoldBit2_02087714(int eventId);
+extern void func_ov001_02087e1c(u32 eventId);
+extern void StageEvent_SetHoldBit2_02087db8(int eventId);
 
 BOOL TryTriggerGroupEvent_020bb378(u16 eventId) {
     SceneWork *work = data_ov035_020bc4e0;
@@ -41,11 +41,11 @@ BOOL TryTriggerGroupEvent_020bb378(u16 eventId) {
             if (eventId == group->eventIds[j]) {
                 if (StageEvents_CheckEvent_02087824(group->eventIds[j]) == 0) {
                     if (group->groupId == table->activeGroup) {
-                        StageEvent_ReleaseHoldBit2_02087714(group->eventIds[j]);
-                        func_ov001_02087e1c(group->eventIds[j]);
+                        StageEvent_ReleaseHoldBit2_02087714((u16)group->eventIds[j]);
+                        func_ov001_02087e1c((u16)group->eventIds[j]);
                         return TRUE;
                     }
-                    StageEvent_SetHoldBit2_02087db8(group->eventIds[j]);
+                    StageEvent_SetHoldBit2_02087db8((u16)group->eventIds[j]);
                 }
                 return FALSE;
             }

@@ -32,14 +32,14 @@ typedef struct StageEventRecord {
     u16 linkedActorId;
 } StageEventRecord;
 
-extern ControlledActor *func_ov001_0209c040(s16 actorId);
+extern ControlledActor *func_ov001_0209c040(int actorId);
 extern void *GetStageObjectRecord_0209c0a0(u32 id);
 extern StageEventRecord *GetStageEventRecord_0209c0ec(u32 id);
 extern int func_ov021_020b4bdc(ScriptRunner *runner, int slot);
 
 s32 ControllerStateActive_02098028(ActorController *controller)
 {
-    ControlledActor *actor = func_ov001_0209c040(controller->actorId);
+    ControlledActor *actor = func_ov001_0209c040((s16)controller->actorId);
     StageEventRecord *record;
     ControlledActor *linked;
 
@@ -47,7 +47,7 @@ s32 ControllerStateActive_02098028(ActorController *controller)
     if (actor->teamSlot == 0 && controller->eventId != 0) {
         record = GetStageEventRecord_0209c0ec(controller->eventId);
         if (record != NULL && record->linkedActorId != 0) {
-            linked = func_ov001_0209c040(record->linkedActorId);
+            linked = func_ov001_0209c040((s16)record->linkedActorId);
             if (linked != NULL) {
                 actor->teamSlot = linked->teamSlot;
             }

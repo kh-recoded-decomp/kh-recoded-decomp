@@ -11,7 +11,7 @@ typedef struct SceneNode {
 } SceneNode;
 
 extern u32 func_0202a9d0(u32 range);
-extern void func_ov001_02066004(u8 groupId);
+extern void func_ov001_02066004(int groupId);
 
 void SetNodeStateRandomDir_0206604c(SceneNode *node, int state)
 {
@@ -26,5 +26,5 @@ void SetNodeStateRandomDir_0206604c(SceneNode *node, int state)
         direction = 1;
     }
     node->direction = direction;
-    func_ov001_02066004(node->groupId);
+    func_ov001_02066004((u8)node->groupId);
 }

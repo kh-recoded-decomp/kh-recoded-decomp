@@ -27,7 +27,7 @@ typedef struct CameraFollowState {
 
 extern CameraFollowState *data_ov001_020a04f4;
 extern void Obj_SetWord58_0203ac20(void *object, int value);
-extern ActorNode *func_02036240(u16 id);
+extern ActorNode *func_02036240(int id);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 
 void RestoreSavedCameraState_0208b8a4(void)
@@ -41,7 +41,7 @@ void RestoreSavedCameraState_0208b8a4(void)
     }
     state->holdMode = 0;
     if (state->anchorActorId != (u32)-1) {
-        offset = func_02036240(state->anchorActorId)->position;
+        offset = func_02036240((u16)state->anchorActorId)->position;
         VEC_Add_01ff9e0c(&state->position, &offset, &state->position);
         state->anchorActorId = (u32)-1;
     }

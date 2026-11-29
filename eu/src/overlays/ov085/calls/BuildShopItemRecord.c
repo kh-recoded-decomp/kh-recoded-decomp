@@ -45,7 +45,7 @@ typedef struct ShopMenu {
     OwnedEntry *slots[0x102];
 } ShopMenu;
 
-extern RecordEntry *GetActiveRecordEntryOrNull(u16 index);
+extern RecordEntry *GetActiveRecordEntryOrNull(int index);
 
 /* Copy an existing catalog record, or assemble one from the owned-slot definition. */
 BOOL BuildShopItemRecord(ShopMenu *menu, u32 index, RecordEntry *out)
@@ -53,7 +53,7 @@ BOOL BuildShopItemRecord(ShopMenu *menu, u32 index, RecordEntry *out)
     if (menu->useCatalog) {
         s16 recordId = menu->catalog[(u16)index]->recordId;
         if (recordId >= 0) {
-            RecordEntry *entry = GetActiveRecordEntryOrNull((u16)recordId);
+            RecordEntry *entry = GetActiveRecordEntryOrNull((u16)((u16)recordId));
             out->words[0] = entry->words[0];
             out->words[1] = entry->words[1];
             return TRUE;

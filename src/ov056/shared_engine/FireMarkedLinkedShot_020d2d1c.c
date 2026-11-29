@@ -82,12 +82,23 @@ typedef struct {
 
 extern const VecFx32 data_ov056_020d7f4c;
 extern const VecFx32 data_02053438;
+#if defined(__MWERKS__)
 extern s32 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
+#else
+extern u16 GetLinkedAngleOffset_020ceb7c(ShotActor *actor);
+#endif
 extern VecFx32 *func_ov052_020ceb54(ShotActor *actor);
 extern void func_ov021_020a8ab4(MarkerRequest *request);
 extern s8 func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 extern void ZeroBytes0x40_020ab08c(ShotDesc *desc);
+#if defined(__MWERKS__)
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+#define RotateOffsetAroundY_020a9160Narrow RotateOffsetAroundY_020a9160
+#else
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define RotateOffsetAroundY_020a9160Narrow(a0, a1, a2, a3) RotateOffsetAroundY_020a9160(a0, a1, (u16)(a2), a3)
+#endif
 extern void VEC_Normalize_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern ShotProjectile *TryConsumeLimitedUse_020ab098(void *owner, ShotDesc *desc);
 
@@ -105,7 +116,7 @@ BOOL FireMarkedLinkedShot_020d2d1c(ShotActor *actor, void *arg, ShotPattern *pat
     angle = (u16)(GetLinkedAngleOffset_020ceb7c(actor) + 0x8000);
     pos = data_ov056_020d7f4c;
     shot = actor->shot;
-    RotateOffsetAroundY_020a9160(&pos, func_ov052_020ceb54(actor), angle, &pos);
+    RotateOffsetAroundY_020a9160Narrow(&pos, func_ov052_020ceb54(actor), angle, &pos);
     if (shot->handle == -1) {
         func_ov021_020a8ab4(&request);
         request.id = actor->markerId;
@@ -118,7 +129,7 @@ BOOL FireMarkedLinkedShot_020d2d1c(ShotActor *actor, void *arg, ShotPattern *pat
     }
     ZeroBytes0x40_020ab08c(&desc);
     desc.position = pos;
-    RotateOffsetAroundY_020a9160(&direction, &data_02053438, angle, &aim->direction);
+    RotateOffsetAroundY_020a9160Narrow(&direction, &data_02053438, angle, &aim->direction);
     desc.direction = direction;
     VEC_Normalize_01ff9f88(&desc.direction, &desc.direction);
     desc.flags = 0;

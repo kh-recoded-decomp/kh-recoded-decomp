@@ -111,7 +111,14 @@ typedef struct StageLink {
 extern StageState *data_ov001_020a0508;
 extern LargeTableEntry *GetLargeTableEntry_0209c30c(u32 index);
 extern void PickStageEventSide_02098400(StageEventPicker *picker);
+#if defined(__MWERKS__)
 extern StageEventRecord *GetStageEventRecord_0209c0ec(u16 eventId);
+#define GetStageEventRecord_0209c0ecNarrow GetStageEventRecord_0209c0ec
+#else
+extern StageEventRecord *GetStageEventRecord_0209c0ec(u32 eventId);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define GetStageEventRecord_0209c0ecNarrow(a0) GetStageEventRecord_0209c0ec((u16)(a0))
+#endif
 extern void SpawnStageGroup_02094f60(StageEventRecord *record, int unused1, int unused2, int arg);
 extern StageActor *GetStageActor_0209c040(int id);
 extern void ComputeFormationPosition_02098730(const VecFx32 *origin, u32 pattern, fx32 spacing, int index, int count, VecFx32 *out);
@@ -124,7 +131,11 @@ extern void SyncStageEntryPosition_02098fbc(u32 id, VecFx32 *outPosition);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern void func_01ff9f88(const VecFx32 *v, VecFx32 *out);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#else
+extern u16 FixedPointAtan2_020062bc(fx32 y, fx32 x);
+#endif
 extern void SetActorFacingDegrees_02090f3c(StageActor *actor, int degrees);
 extern void func_ov001_02094714(StageEventRecord *record);
 extern MotionRecord *GetStageMotionRecord_0209c18c(u32 id);
@@ -220,7 +231,7 @@ void SpawnStageEventGroups_0209895c(StageEventPicker *picker)
             if (eventId > lastId) {
                 break;
             }
-            record = GetStageEventRecord_0209c0ec(eventId);
+            record = GetStageEventRecord_0209c0ecNarrow(eventId);
             if (record == NULL) {
                 ok = FALSE;
             }

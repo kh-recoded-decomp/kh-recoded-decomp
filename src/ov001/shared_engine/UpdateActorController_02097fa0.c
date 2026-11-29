@@ -13,19 +13,19 @@ typedef struct ControlledActor {
     void *controlData;
 } ControlledActor;
 
-extern ControlledActor *func_ov001_0209c040(s16 actorId);
+extern ControlledActor *func_ov001_0209c040(int actorId);
 extern u32 func_ov001_0209c584(u32 mask);
-extern void *func_ov001_0209c120(u16 index);
+extern void *func_ov001_0209c120(u32 index);
 extern void func_ov001_020980fc(void *controller);
 
 void UpdateActorController_02097fa0(ControllerOwner *owner)
 {
-    ControlledActor *actor = func_ov001_0209c040(owner->actorId);
+    ControlledActor *actor = func_ov001_0209c040((s16)owner->actorId);
     void *controller;
 
     if (actor != NULL && actor->controlData != NULL && func_ov001_0209c584(0x40000000) == 0 &&
         actor->controlMode == 2) {
-        controller = func_ov001_0209c120(actor->controllerIndex);
+        controller = func_ov001_0209c120((u16)actor->controllerIndex);
         if (controller != NULL) {
             func_ov001_020980fc(controller);
         }

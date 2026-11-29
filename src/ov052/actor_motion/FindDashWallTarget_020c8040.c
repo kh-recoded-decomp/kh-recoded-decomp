@@ -103,7 +103,14 @@ extern BOOL func_ov021_020a7504(void *unit);
 extern int func_ov021_020a7544(void *unit);
 extern u16 GetLinkedAngleOffset_020ceb7c(Actor *actor);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
+#if defined(__MWERKS__)
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+#define RotateOffsetAroundY_020a9160Narrow RotateOffsetAroundY_020a9160
+#else
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define RotateOffsetAroundY_020a9160Narrow(a0, a1, a2, a3) RotateOffsetAroundY_020a9160(a0, a1, (u16)(a2), a3)
+#endif
 extern void InitBoxShape_0203ad54(CollisionShape *shape, BoxStorage *storage, const VecFx32 *center, const VecFx32 *halfExtents, const MtxFx33 *rotation);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
@@ -185,11 +192,11 @@ BOOL FindDashWallTarget_020c8040(Actor *actor)
         center.x = 0;
         center.y = 0;
         center.z = 0x800;
-        RotateOffsetAroundY_020a9160(&center, actor->getOrigin != NULL ? actor->getOrigin(actor) : &actor->origin, angle, &center);
+        RotateOffsetAroundY_020a9160Narrow(&center, actor->getOrigin != NULL ? actor->getOrigin(actor) : &actor->origin, angle, &center);
         delta.x = 0;
         delta.y = 0;
         delta.z = 0xb33;
-        RotateOffsetAroundY_020a9160(&delta, &data_02053438, angle, &delta);
+        RotateOffsetAroundY_020a9160Narrow(&delta, &data_02053438, angle, &delta);
         halfExtents.x = 0x900;
         halfExtents.y = 0x666;
         halfExtents.z = 0x333;

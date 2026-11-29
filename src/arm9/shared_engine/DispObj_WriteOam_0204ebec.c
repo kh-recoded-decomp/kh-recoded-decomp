@@ -29,7 +29,7 @@ extern int TableAppendRecord(void *base, MtxFx22 *pMtx);
 extern u16 func_020157fc(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell,
                          const MtxFx22 *pMtxSR, const NNSG2dFVec2 *pBaseTrans, u16 affineIndex,
                          BOOL bDoubleAffine);
-extern void DispObj_FinishOams(void *base, DispObj *obj, GXOamAttr *pOams, u16 numOams, int affineIndex);
+extern void DispObj_FinishOams(void *base, DispObj *obj, GXOamAttr *pOams, int numOams, int affineIndex);
 
 void DispObj_WriteOam_0204ebec(void *base, DispObj *obj)
 {
@@ -70,6 +70,6 @@ void DispObj_WriteOam_0204ebec(void *base, DispObj *obj)
         pMtx = 0;
     }
     DispObj_FinishOams(base, obj, oams,
-                  func_020157fc(oams, 128, obj->pCell, pMtx, &obj->pos, (u16)affineIndex, bDouble),
+                  (u16)(func_020157fc(oams, 128, obj->pCell, pMtx, &obj->pos, (u16)affineIndex, bDouble)),
                   affineIndex);
 }

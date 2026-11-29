@@ -99,7 +99,7 @@ extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *c
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern CollisionHit *SweepWorldCollision_020364a0(CollisionQuery *query);
-extern StageController *GetStageController_0209c120(u16 stageId);
+extern StageController *GetStageController_0209c120(u32 stageId);
 extern void addScaledVector_020301ac(void *surface, const VecFx32 *delta, const VecFx32 *origin, VecFx32 *out);
 
 CollisionHit *SweepActorMove_02097dc8(MoveActor *actor, const VecFx32 *from, const VecFx32 *delta, VecFx32 *out) {
@@ -158,7 +158,7 @@ CollisionHit *SweepActorMove_02097dc8(MoveActor *actor, const VecFx32 *from, con
             u8 group = touch->group;
 
             if (touch->mode == 1 && group != 0) {
-                StageController *controller = GetStageController_0209c120(actor->stageId);
+                StageController *controller = GetStageController_0209c120((u16)actor->stageId);
 
                 if (controller != NULL && group == controller->group) {
                     return NULL;

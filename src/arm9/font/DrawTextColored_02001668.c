@@ -9,7 +9,14 @@ typedef struct {
 extern int g_textTagColors_02056ae0[2];
 extern u8 data_02056ae0[];
 
+#if defined(__MWERKS__)
 extern void HandleTextTag_02001254(u16 tag, NNSG2dTagCallbackInfo *info);
+#define HandleTextTag_02001254Narrow HandleTextTag_02001254
+#else
+extern void HandleTextTag_02001254(int tag, NNSG2dTagCallbackInfo *info);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define HandleTextTag_02001254Narrow(a0, a1) HandleTextTag_02001254((u16)(a0), a1)
+#endif
 extern void DrawNnsG2dText_02017ff0(const NNSG2dTextCanvas *pTxn, int x, int y, int cl, const void *txt, NNSG2dTagCallback cbFunc, void *cbParam, NNSiG2dTextDirection d);
 
 static inline NNSiG2dTextDirection GetTextDirection(const NNSG2dFont *font)

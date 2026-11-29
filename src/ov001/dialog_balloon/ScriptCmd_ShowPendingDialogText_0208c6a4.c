@@ -17,7 +17,7 @@ typedef struct ScriptContext {
 } ScriptContext;
 
 extern u32 func_ov001_0207a648(void *operands);
-extern u32 func_ov001_0207a810(void);
+extern u16 func_ov001_0207a810(void);
 extern char *strcpy_02021e60(char *dst, const char *src);
 extern BOOL SplitTextAtLineBreak_0208c4d8(char *text, char *dest);
 extern int Utf8ToUcs2_020512b4(const char *src, u16 *dst, int maxChars);

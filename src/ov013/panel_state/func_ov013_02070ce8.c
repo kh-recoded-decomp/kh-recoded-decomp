@@ -13,7 +13,7 @@ typedef struct GridEntry {
 extern PanelState *g_panelState_02074ce0;
 extern int func_ov027_020b90a4(void *panel, int value);
 extern void func_ov027_020b9580(void *panel, int value, int flag);
-extern void func_ov027_020b96a0(void *panel, int value, u16 flag);
+extern void func_ov027_020b96a0(void *panel, int value, int flag);
 
 void func_ov013_02070ce8(void) {
     s32 count = 0;
@@ -42,7 +42,7 @@ void func_ov013_02070ce8(void) {
                 u8 *state2 = (u8 *)g_panelState_02074ce0;
                 result = func_ov027_020b90a4(state2 + 0x6818, panelId);
                 u8 value = state2[entryOffset + 0x258];
-                func_ov027_020b96a0((u8 *)g_panelState_02074ce0 + 0x6818, result, value - 1);
+                func_ov027_020b96a0((u8 *)g_panelState_02074ce0 + 0x6818, result, (u16)(value - 1));
             }
             count = count + 1;
         }

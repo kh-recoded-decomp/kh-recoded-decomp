@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern short *func_02025d08(int scriptCtx, unsigned short *operand);
-extern int func_0202b788(void);
+extern s16 func_0202b788(void);
 
 int func_02025dac(int scriptCtx, unsigned short *operand)
 {

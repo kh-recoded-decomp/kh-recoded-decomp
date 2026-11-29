@@ -48,7 +48,7 @@ typedef struct Actor {
 } Actor;
 
 extern BOOL func_ov001_0208764c(void);
-extern ActorNode *func_02036240(u8 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern void RebindAnimTracks_020809d0(void *anim, int blendIndex, int frame);
 extern void func_0202f4e8(void *anim);
 extern Actor *FindLivePrevLink_020a2098(Actor *actor);
@@ -101,8 +101,8 @@ int HandleLinkHit_020a2774(Actor *self, HitInfo *hit)
         self->flags |= 0x20;
     }
     self->animIndex = 1;
-    RebindAnimTracks_020809d0(func_02036240(self->actorId)->anim, self->animIndex, 0);
-    func_0202f4e8(func_02036240(self->actorId)->anim);
+    RebindAnimTracks_020809d0(func_02036240((u8)self->actorId)->anim, self->animIndex, 0);
+    func_0202f4e8(func_02036240((u8)self->actorId)->anim);
     self->flags |= 0x10;
     link = FindLivePrevLink_020a2098(self);
     if (link != NULL) {
@@ -136,7 +136,7 @@ int HandleLinkHit_020a2774(Actor *self, HitInfo *hit)
     if ((flags & 0x100) && (!(flags & 0x100) || (flags & 0x800))) {
         stopped.speed = 0;
         stopped.accel = 0;
-        func_02036240(self->actorId)->velocity = stopped;
+        func_02036240((u8)self->actorId)->velocity = stopped;
     }
     SpawnSoundSlot_0204da8c(0, 0x2d, &self->position, 0);
     if (self->callbackId >= 0) {

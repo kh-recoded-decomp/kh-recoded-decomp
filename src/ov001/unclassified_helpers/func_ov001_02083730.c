@@ -93,8 +93,7 @@ typedef struct FieldState {
 extern FieldState *data_ov001_020a0460;
 extern char data_ov001_0209f160[];
 
-extern BOOL func_ov001_0208078c(FieldBody *entry, u8 group, u8 index, u32 slot, ShapeParams *shapeOut, s8 shapeKind,
-                                fx32 extentB, fx32 extentA, fx32 extentC, u16 extentD, BOOL visible, BOOL isKind2);
+extern BOOL func_ov001_0208078c(FieldBody *entry, u8 group, u8 index, u32 slot, ShapeParams *shapeOut, s8 shapeKind, fx32 extentB, fx32 extentA, fx32 extentC, s32 extentD, BOOL visible, BOOL isKind2);
 extern void func_020358b0(int index, int a1, int a2, int a3);
 extern Entity *func_02036240(int index);
 extern void Obj_SetPosition_0203569c(Entity *entity, const VecFx32 *position);
@@ -150,7 +149,7 @@ void func_ov001_02083730(PatrolObject *object)
 
     visible = (s32)((object->flags & 8) ? (void *)0 : (void *)1);
     func_ov001_0208078c(object->body, object->group, object->index, object->slot, &shape, def->shapeKind, def->extentB,
-                        def->extentA, def->extentC, object->extentD, visible, TRUE);
+                        def->extentA, def->extentC, (u16)object->extentD, visible, TRUE);
     func_020358b0(object->slot, def->tableA, def->tableB, 3);
     entity = func_02036240(object->slot);
     object->body->flags |= 0x200;

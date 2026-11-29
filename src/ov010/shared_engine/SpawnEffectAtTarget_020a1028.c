@@ -53,7 +53,7 @@ extern void func_ov021_020a8ab4(TrackState *state);
 extern int func_ov021_020a8ca0(TrackState *request, int groupId);
 extern void StopAndClearSoundEmitter_020a8e14(int group, int member);
 extern GroupMember *GetGroupMemberData_020a8eec(int group, int member);
-extern BOOL GetStageEventTargetInfo_02087960(u16 id, EventTargetInfo *info);
+extern BOOL GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *info);
 
 void SpawnEffectAtTarget_020a1028(EffectOwner *owner)
 {
@@ -65,7 +65,7 @@ void SpawnEffectAtTarget_020a1028(EffectOwner *owner)
     if (owner->model != NULL) {
         position = GetGroupMemberData_020a8eec(owner->hitGroup, 0)->position;
         StopAndClearSoundEmitter_020a8e14(owner->hitGroup, 0);
-        if (owner->targetId >= 0 && GetStageEventTargetInfo_02087960(owner->targetId, &info)) {
+        if (owner->targetId >= 0 && GetStageEventTargetInfo_02087960((u16)owner->targetId, &info)) {
             position = info.position;
             position.y += 0x800;
         }

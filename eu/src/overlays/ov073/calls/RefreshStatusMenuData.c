@@ -199,7 +199,7 @@ extern void GetRecordProgressInfo(StatusMenu *menu, int recordId, int count, Pro
 extern void WriteGlobalPackedBits(u32 bitOffset, u32 bitCount, u32 value);
 extern void qsort(void *base, int count, int size, int (*compare)(const void *, const void *));
 extern int CompareStatusProgressEntryId(const void *a, const void *b);
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
+extern void MI_CpuFill8(void *dst, u32 value, u32 size);
 extern void LoadStatusLabels(StatusMenu *menu);
 extern void SplitFxToTenths(int value, int *whole, int *tenths);
 extern int ComputeScaledPercentPlusOne(void);
@@ -562,7 +562,7 @@ void RefreshStatusMenuData(SaveData *save, StatPreview *preview)
         }
         ReleaseRecordSlot(0);
     } else {
-        MI_CpuFill8(text, 0, (u32)text->pad_100 - (u32)text);
+        MI_CpuFill8(text, (u8)0, (u32)text->pad_100 - (u32)text);
         SetDigitDisplay(menu->container, menu->digitBase, 0, NULL);
         DrawPlayTimeDigits_020be470(menu->container, menu->numberBase, 0, NULL);
         LoadStatusLabels(menu);

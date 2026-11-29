@@ -26,7 +26,7 @@ typedef struct GroupTask {
 extern StageActor *GetStageActor_0209c040(int id);
 extern u16 FindNearestStageEntry_02099328(void *entries);
 extern StageActor *GetLinkedStageActor_0209c2f0(StageActor *actor);
-extern int RunGroupScriptSlot_020925d8(StageActor *actor, int slot);
+extern u16 RunGroupScriptSlot_020925d8(StageActor *actor, int slot);
 extern void func_ov021_020b4b7c(void *component);
 
 int StartGroupStageScript_020935e0(GroupTask *task)

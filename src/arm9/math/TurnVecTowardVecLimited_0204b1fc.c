@@ -6,7 +6,7 @@ extern fx32 VEC_Mag_01ff9f28(const VecFx32 *v);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *v, fx32 scale);
-extern int Math_AcosIdx_0202ab20(fx32 cosine);
+extern u16 Math_AcosIdx_0202ab20(fx32 cosine);
 extern void RotateVecTowardVec_0204b0ac(VecFx32 *vec, const VecFx32 *target, fx32 angle);
 
 static inline void SnapToDirection(VecFx32 *vec, const VecFx32 *dir)

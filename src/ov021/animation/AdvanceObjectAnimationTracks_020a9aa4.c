@@ -1,4 +1,4 @@
-extern unsigned int func_0202ef24();
+extern unsigned short func_0202ef24();
 
 void AdvanceObjectAnimationTracks_020a9aa4(unsigned int *object,unsigned int delta)
 

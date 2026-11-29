@@ -38,7 +38,7 @@ extern const StatusGuardTable data_ov021_020b4dac;
 
 extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
 extern int nextRandom12_0202aa58(void);
-extern void AddClampedHealth_020a75ec(BattleUnit *unit, s16 amount);
+extern void AddClampedHealth_020a75ec(BattleUnit *unit, int amount);
 
 void TryApplyStatusEffect_020a78fc(BattleUnit *unit, StatusAttack *attack)
 {
@@ -85,7 +85,7 @@ void TryApplyStatusEffect_020a78fc(BattleUnit *unit, StatusAttack *attack)
                     if (drain < 1) {
                         drain = 1;
                     }
-                    AddClampedHealth_020a75ec(unit, -drain);
+                    AddClampedHealth_020a75ec(unit, (s16)(-drain));
                     attack->drained += drain;
                     return;
                 }

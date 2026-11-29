@@ -10,7 +10,7 @@ typedef struct {
 } GaugeBar;
 
 extern void MIi_CpuCopyFast_01ff878c(const void *src, void *dst, u32 size);
-extern void DrawTileColumnPattern_020bb98c(u8 *tiles, u16 x, int pattern);
+extern void DrawTileColumnPattern_020bb98c(u8 *tiles, int x, int pattern);
 extern int GFXi_EnqueueCommand_02014090(int command, int offset, void *data, int size);
 
 u32 UpdateGaugeBarTiles_020bb9e0(GaugeBar *bar)
@@ -41,10 +41,10 @@ u32 UpdateGaugeBarTiles_020bb9e0(GaugeBar *bar)
     }
     MIi_CpuCopyFast_01ff878c(bar->source, bar->tiles, 0x160);
     for (x = 0; x < bar->level; x++) {
-        DrawTileColumnPattern_020bb98c(bar->tiles, x, 0);
+        DrawTileColumnPattern_020bb98c(bar->tiles, (u16)x, 0);
     }
     for (; x < 0x57; x++) {
-        DrawTileColumnPattern_020bb98c(bar->tiles, x, 1);
+        DrawTileColumnPattern_020bb98c(bar->tiles, (u16)x, 1);
     }
     return GFXi_EnqueueCommand_02014090(7, 0x50a0, bar->tiles, 0x160);
 }

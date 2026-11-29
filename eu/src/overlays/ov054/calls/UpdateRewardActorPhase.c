@@ -50,7 +50,7 @@ extern const s16 gSinFx12Table[];
 
 extern void ComputeApproachTarget(VecFx32 *out, int mode);
 extern int GetSceneIntroSequenceMode(void);
-extern int GetSceneSlotAngle(int mode);
+extern u16 GetSceneSlotAngle(int mode);
 extern void SetActorModelPosition(Enemy *enemy, VecFx32 *target);
 extern void Obj_SetPosition(void *entity, const VecFx32 *position);
 extern void SetActorPaused(Enemy *enemy, int paused);

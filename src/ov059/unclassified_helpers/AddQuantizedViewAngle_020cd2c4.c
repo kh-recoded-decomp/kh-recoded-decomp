@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern int func_ov021_020af84c(void);
+extern u16 func_ov021_020af84c(void);
 extern s32 func_02023dbc(s32 numerator, s32 denominator);
 
 u16 AddQuantizedViewAngle_020cd2c4(u16 angle)

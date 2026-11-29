@@ -15,7 +15,7 @@ typedef struct {
 } OpponentState;
 
 extern OpponentState *data_ov015_0207e964;
-extern unsigned int func_0202a9d0(u16 range);
+extern unsigned int func_0202a9d0(unsigned int range);
 extern BOOL IsPlayerCardValid_020736e0(void *card);
 extern void InitPanelRecordFromProfile_02072d00(void *profile, int value);
 extern void GenerateRandomProfile_02072dd8(void *profile, BOOL fillSlots);
@@ -35,7 +35,7 @@ void PrepareOpponentProfile_020735bc(void)
         data_ov015_0207e964->slots[data_ov015_0207e964->slotIndex] = 0;
         break;
     case 1:
-        if (func_0202a9d0(100) < 25) {
+        if (func_0202a9d0((u16)100) < 25) {
             InitPanelRecordFromProfile_02072d00(data_ov015_0207e964->profile, 0);
         } else {
             GenerateRandomProfile_02072dd8(data_ov015_0207e964->profile, FALSE);
@@ -47,7 +47,7 @@ void PrepareOpponentProfile_020735bc(void)
         InvokePanelCallback_02073598(data_ov015_0207e964->profile);
         break;
     case 3:
-        if (func_0202a9d0(100) < 25) {
+        if (func_0202a9d0((u16)100) < 25) {
             InitPanelRecordFromProfile_02072d00(data_ov015_0207e964->profile, 1);
         } else {
             GenerateRandomProfile_02072dd8(data_ov015_0207e964->profile, TRUE);

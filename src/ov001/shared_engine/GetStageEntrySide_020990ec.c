@@ -18,7 +18,11 @@ extern BOOL Session_Exists_02063a24(void);
 extern int func_ov001_02063a38(void);
 extern u16 func_ov052_020ceb7c(StageEntryObject *entry);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(int vertical, int horizontal);
+#else
+extern u16 FixedPointAtan2_020062bc(int vertical, int horizontal);
+#endif
 
 int GetStageEntrySide_020990ec(u32 id, u32 arg)
 {

@@ -150,7 +150,7 @@ extern int HasSessionContext(void);
 extern s32 GetFieldSessionState(void);
 extern u8 *GetStageManager(void);
 extern s32 GetStageListFirstOrNull(void *pool);
-extern u32 FindFirstActiveStageEvent(void);
+extern u16 FindFirstActiveStageEvent(void);
 extern StageEvent *GetStageEventRecord(u32 handle);
 extern BOOL IsCommandType8(StageEvent *event);
 extern fx32 Surface_GetKindValue(void *surface);

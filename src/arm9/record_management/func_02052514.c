@@ -1,4 +1,4 @@
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
+extern void MI_CpuFill8(void *dst, unsigned int val, unsigned int size);
 
 struct SmallRecord {
     int field0;
@@ -10,7 +10,7 @@ struct SmallRecord {
 };
 
 void func_02052514(struct SmallRecord *record, int value0, int value1, int value2, int value3) {
-    MI_CpuFill8(record, 0, 0x1c);
+    MI_CpuFill8(record, (unsigned char)0, 0x1c);
     record->field0 = value0;
     record->field8 = value1;
     record->fieldC = value2;

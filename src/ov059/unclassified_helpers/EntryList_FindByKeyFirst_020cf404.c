@@ -11,7 +11,7 @@ typedef struct {
     s32 kind;
 } EntryKey;
 
-extern int func_ov059_020cf490(void *list, u16 id);
+extern int func_ov059_020cf490(void *list, u32 id);
 extern int func_ov059_020cf41c(void *list, u32 value);
 
 int EntryList_FindByKeyFirst_020cf404(void *list, EntryKey *key)

@@ -30,7 +30,7 @@ extern void NormalizeCrossProduct_020404c8(VecFx32 *out, const VecFx32 *a, const
 extern BOOL ResolveSweepContact_0204792c(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
 extern void func_02047cec(SweepResult *out);
 extern void SubtractVecFx32Out_02047d2c(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
-extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
+extern BOOL func_02047d5c(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, s32 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern fx32 func_02047dac(fx32 value);
 extern void func_020483e4(VecFx32 *out, const VecFx32 *halfA, const VecFx32 *halfB, BOOL *parallel);
 extern void AverageVecs_0204b604(VecFx32 *out, int count, ...);
@@ -91,7 +91,7 @@ BOOL SweepSegmentAgainstSegment_02048214(CollisionSegment **refA, CollisionSegme
     halfB = HalfDelta(segB);
     func_020483e4(&axis, &halfA, &halfB, &parallel);
     crossAxis = axis;
-    if (!func_02047d5c(0x80, &delta, &axis, 0, velocity, &result, NULL)) {
+    if (!func_02047d5c(0x80, &delta, &axis, (u8)0, velocity, &result, NULL)) {
         return FALSE;
     }
     dirs[0] = segA->direction;
@@ -103,12 +103,12 @@ BOOL SweepSegmentAgainstSegment_02048214(CollisionSegment **refA, CollisionSegme
         other = i ^ 1;
         axis = dirs[i];
         extent = lengths[i] + FixedPointMultiply12(lengths[other], dot);
-        if (!func_02047d5c(extent + 0x80, &delta, &axis, 0, velocity, &result, NULL)) {
+        if (!func_02047d5c(extent + 0x80, &delta, &axis, (u8)0, velocity, &result, NULL)) {
             return FALSE;
         }
         if (!parallel) {
             NormalizeCrossProduct_020404c8(&axis, &dirs[i], &crossAxis);
-            if (!func_02047d5c(func_02047dac(FixedPointMultiply12(lengths[other], VEC_DotProduct_01ff9e6c(&axis, &dirs[other]))) + 0x80, &delta, &axis, 0, velocity, &result, NULL)) {
+            if (!func_02047d5c(func_02047dac(FixedPointMultiply12(lengths[other], VEC_DotProduct_01ff9e6c(&axis, &dirs[other]))) + 0x80, &delta, &axis, (u8)0, velocity, &result, NULL)) {
                 return FALSE;
             }
         }

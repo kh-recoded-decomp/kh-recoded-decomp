@@ -19,7 +19,7 @@ typedef struct MenuContext {
 } MenuContext;
 
 extern MenuContext *data_ov001_020a0484;
-extern BOOL func_ov001_02087960(u16 itemId, MenuItemInfo *info);
+extern BOOL func_ov001_02087960(u32 itemId, MenuItemInfo *info);
 extern void SetupMirroredObjectPair_0206c218(void *objects, void *pos);
 extern void func_ov001_0206c048(void *objects, void *pos);
 
@@ -36,7 +36,7 @@ void RefreshActiveMenuObjects_0206c46c(void)
     case 0:
         break;
     case 1:
-        if (func_ov001_02087960(menu->itemId, &info)) {
+        if (func_ov001_02087960((u16)menu->itemId, &info)) {
             if (!info.isWide) {
                 SetupMirroredObjectPair_0206c218(menu->pairedObjects, menu->position);
                 return;

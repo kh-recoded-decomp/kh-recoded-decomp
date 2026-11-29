@@ -42,7 +42,7 @@ typedef struct ScriptOperand {
     short type;
     LayoutU8 undecodedPayload[6];
 } ScriptOperand;
-extern unsigned int ActorSlot_GetFlagsByIndex();
+extern u16 ActorSlot_GetFlagsByIndex();
 extern unsigned int ActorSlot_GetByIndex();
 extern unsigned int ActorRegistry_GetEntityByIndex();
 extern unsigned int ClearActorTimerFields();

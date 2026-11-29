@@ -148,14 +148,14 @@ extern u16 Math_AcosIdx_0202ab20(int cosine);
 extern void func_0202fba8(VecFx32 *in, HalfQuat *rotation, VecFx32 *out);
 extern void func_0203ad14(CollisionShape *out, Sphere *storage, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
-extern void *func_02036240(u16 actorId);
+extern void *func_02036240(int actorId);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern Contact *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern VecFx32 GetShapeCenter_0203b43c(const CollisionShape *shape);
 extern void ZeroAndSetField0xd4_020ac150(HitScan *scan);
 extern void func_ov021_020ac148(HitResult *result);
 extern HitResult FindStrongestHit_020ab0c8(ArcOwner *owner, ArcUnit *unit, VecFx32 *position, VecFx32 *move);
-extern int AdvanceOwnerAnimation_020ab41c(ArcUnit *unit, fx32 step);
+extern s16 AdvanceOwnerAnimation_020ab41c(ArcUnit *unit, fx32 step);
 extern void AdvanceToSecondPhase_020ab5f0(ArcUnit *unit);
 extern void func_ov056_020d5f50(void);
 extern void func_ov021_020a9230(void);
@@ -256,7 +256,7 @@ BOOL UpdateHomingArcProjectile_020d5f7c(ArcOwner *owner, ArcUnit *unit, fx32 ste
     landSwept.delta = move;
     OffsetBoxByDelta_0203ac70(&landSwept.shape.bounds, &landSwept.sweptBounds, &landSwept.delta);
     sweptCopy = landSwept;
-    CollisionQuery_Init_02034c74(&landQuery, 0, func_02036240(owner->entryIndex), 1, 0, 1, &sweptCopy, &workspace, NULL);
+    CollisionQuery_Init_02034c74(&landQuery, 0, func_02036240((u16)owner->entryIndex), 1, 0, 1, &sweptCopy, &workspace, NULL);
     sweep = landQuery;
     if (SweepWorldCollision_020364a0(&sweep) != NULL) {
         landCenter = GetShapeCenter_0203b43c(&sweptCopy.shape);
@@ -274,7 +274,7 @@ BOOL UpdateHomingArcProjectile_020d5f7c(ArcOwner *owner, ArcUnit *unit, fx32 ste
     hitSwept.delta = move;
     OffsetBoxByDelta_0203ac70(&hitSwept.shape.bounds, &hitSwept.sweptBounds, &hitSwept.delta);
     sweptCopy = hitSwept;
-    CollisionQuery_Init_02034c74(&hitQuery, 0, func_02036240(owner->entryIndex), 0xb, 1, 1, &sweptCopy, &workspace, NULL);
+    CollisionQuery_Init_02034c74(&hitQuery, 0, func_02036240((u16)owner->entryIndex), 0xb, 1, 1, &sweptCopy, &workspace, NULL);
     sweep = hitQuery;
     kind = 0;
     filterCallback.func = func_ov056_020d5f50;

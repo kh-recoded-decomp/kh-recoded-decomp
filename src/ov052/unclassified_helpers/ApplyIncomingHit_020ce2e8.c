@@ -56,7 +56,7 @@ extern BOOL TryFlagTargetBehind_020c9bdc(Actor *actor, HitSource *source);
 extern BOOL TryFrontalHitReaction_020c9cb8(Actor *actor, HitSource *source);
 extern void RollHitEffect_020a78b0(Actor *actor, HitSource *source);
 extern int func_ov021_020a766c(Actor *actor, HitSource *source, BOOL weak);
-extern void AddClampedHealth_020a75ec(Actor *actor, s16 amount);
+extern void AddClampedHealth_020a75ec(Actor *actor, int amount);
 extern void func_ov021_020a78fc(Actor *actor, HitSource *source);
 extern BOOL func_ov001_02075248(int player);
 extern BOOL IsPlayerEntryFlagSet_02050014(int player, u32 id);
@@ -115,7 +115,7 @@ BOOL ApplyIncomingHit_020ce2e8(Actor *actor, HitSource *source)
         }
         RollHitEffect_020a78b0(actor, source);
         damage = func_ov021_020a766c(actor, source, actor->stageType == 10);
-        AddClampedHealth_020a75ec(actor, -damage);
+        AddClampedHealth_020a75ec(actor, (s16)(-damage));
         source->damage = damage;
         func_ov021_020a78fc(actor, source);
         if (actor->info->gauge != 0) {

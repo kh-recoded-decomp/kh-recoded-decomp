@@ -38,7 +38,7 @@ extern int DispatchContextCommand_02066c78(int command, int value, int extra, vo
 extern s32 func_ov013_02070cb4(void);
 extern char *func_ov002_020621c4(int index, int extra);
 extern void *OS_SNPrintf_0202e080(char *dst, unsigned int len, const char *fmt, ...);
-extern u32 func_0202b788(void);
+extern s16 func_0202b788(void);
 extern void func_ov002_02061a68(int a, int b, int c, int d, int e, char *text);
 extern void func_ov002_02061c64(int a, int b, int c, int d, int e, int f, int g, char *text);
 extern int *func_ov027_020b90a4(void *entries, int index);

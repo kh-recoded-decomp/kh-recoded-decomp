@@ -2,7 +2,7 @@
 #include "nitro/fx_types.h"
 
 extern void func_ov032_020bbc80(void *object, int radius, int direction, VecFx32 *offset);
-extern void *func_ov032_020bcaa4(const VecFx32 *origin, u8 layer, fx32 height, const VecFx32 *offset, VecFx32 *hit);
+extern void *func_ov032_020bcaa4(const VecFx32 *origin, int layer, fx32 height, const VecFx32 *offset, VecFx32 *hit);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 
 int FindFarthestOpenDirection_020bcb74(void *object, int radius, const VecFx32 *origin, fx32 height, int startDirection, u32 blockedMask) {
@@ -17,7 +17,7 @@ int FindFarthestOpenDirection_020bcb74(void *object, int radius, const VecFx32 *
         if (!((1 << direction) & blockedMask)) {
             fx32 distance;
             func_ov032_020bbc80(object, radius, direction, &offset);
-            func_ov032_020bcaa4(origin, 7, height, &offset, &hit);
+            func_ov032_020bcaa4(origin, (u8)7, height, &offset, &hit);
             distance = VEC_DotProduct_01ff9e6c(&hit, &hit);
             if (distance > bestDistance && distance > 0) {
                 bestDirection = direction;

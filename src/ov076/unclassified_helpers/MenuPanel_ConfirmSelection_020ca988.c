@@ -27,7 +27,7 @@ typedef struct MenuPanel {
     u32 customCategories[1];
 } MenuPanel;
 
-extern BOOL IsItemSlotAvailable_020c9d20(ItemStock *stock, u8 categoryCount, const u32 *categories);
+extern BOOL IsItemSlotAvailable_020c9d20(ItemStock *stock, u32 categoryCount, const u32 *categories);
 extern void MenuPanel_Finish_020c9c5c(MenuPanel *panel, BOOL confirmed);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 
@@ -56,7 +56,7 @@ int MenuPanel_ConfirmSelection_020ca988(MenuPanel *panel)
                 break;
             }
         }
-        if (IsItemSlotAvailable_020c9d20(stock, panel->customCategoryCount, panel->customCategories)) {
+        if (IsItemSlotAvailable_020c9d20(stock, (u8)panel->customCategoryCount, panel->customCategories)) {
             accept = TRUE;
         }
         if (accept) {

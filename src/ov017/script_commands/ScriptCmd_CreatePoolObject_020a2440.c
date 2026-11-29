@@ -10,9 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *vm, ScriptOperand *operand);
 extern void *func_ov001_02087214(int poolIndex);
-extern void func_ov017_020a5bcc(void *pool, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
-                                s8 linkIndex, s8 linkGroup, s16 eventId, s16 mode, s16 modeParam, s8 variant, fx32 speed,
-                                BOOL visible);
+extern void func_ov017_020a5bcc(void *pool, int objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position, s8 linkIndex, s8 linkGroup, s16 eventId, s16 mode, s16 modeParam, s8 variant, fx32 speed, BOOL visible);
 
 int ScriptCmd_CreatePoolObject_020a2440(void *vm, ScriptOperand *operands)
 {
@@ -42,7 +40,7 @@ int ScriptCmd_CreatePoolObject_020a2440(void *vm, ScriptOperand *operands)
     variant = ScriptVm_ReadOperandInt_02025de4(vm, operands + 13);
     visible = ScriptVm_ReadOperandInt_02025de4(vm, operands + 14);
 
-    func_ov017_020a5bcc(func_ov001_02087214(poolIndex), objectId, slot, packed, (u16)(packed >> 16), &position,
+    func_ov017_020a5bcc(func_ov001_02087214(poolIndex), (u16)objectId, slot, packed, (u16)(packed >> 16), &position,
                         linkIndex, linkGroup, eventId, mode, modeParam, variant, speed, visible != 0);
     return 1;
 }

@@ -18,7 +18,7 @@ extern BOOL IsPanelFlagSet_02061bb0(Panel *panel, int bit);
 extern void func_0204f378(void *manager, int layerId, int flag);
 extern void ShowPanelBgScreen_02061a80(Panel *panel, int screenIndex);
 extern BOOL IsSoundStreamActive_0204ded4(int handleIndex);
-extern BOOL func_0204dd4c(int handleIndex, u16 streamId);
+extern BOOL func_0204dd4c(int handleIndex, int streamId);
 extern u64 OS_GetTick_02003fd4(void);
 
 void EnterPanelMenuScreen_02062794(Panel *panel)
@@ -33,7 +33,7 @@ void EnterPanelMenuScreen_02062794(Panel *panel)
     func_0204f378(panel->layerManager, panel->overlayLayerId, 1);
     ShowPanelBgScreen_02061a80(panel, 4);
     if (!IsSoundStreamActive_0204ded4(0)) {
-        func_0204dd4c(0, 0);
+        func_0204dd4c(0, (u16)0);
     }
     panel->unk_58 = 0;
     panel->startTick = OS_GetTick_02003fd4();

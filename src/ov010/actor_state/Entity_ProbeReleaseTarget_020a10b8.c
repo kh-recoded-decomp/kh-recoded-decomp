@@ -113,8 +113,8 @@ struct Entity {
 extern EventEffect *data_ov010_020a1dc0;
 
 extern void func_ov021_020ac0b8(ProbeQuery *query);
-extern s16 func_ov052_020ceb7c(Entity *entity);
-extern void func_ov021_020a9160(VecFx32 *out, const VecFx32 *center, u16 angle, const VecFx32 *offset);
+extern u16 func_ov052_020ceb7c(Entity *entity);
+extern void func_ov021_020a9160(VecFx32 *out, const VecFx32 *center, int angle, const VecFx32 *offset);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void InitCylinderShape_0203aeac(CollisionShape *shape, CollisionCylinder *cylinder, const VecFx32 *start, const VecFx32 *end, const VecFx32 *direction, fx32 length, fx32 radius);
@@ -124,7 +124,7 @@ extern void ZeroAndSetField0xd4_020ac150(ProbeResult *result);
 extern void func_ov001_020645dc(u32 eventId);
 extern void func_ov001_020645e8(u32 eventId);
 extern BOOL func_ov021_020ac164(int mode, ProbeQuery *query, ProbeFilter *filter, ProbeResult *result);
-extern BOOL GetStageEventTargetInfo_02087960(u16 id, EventTargetInfo *info);
+extern BOOL GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *info);
 extern void func_ov021_020a8ab4(TrackState *state);
 extern int func_ov021_020a8ca0(TrackState *request, int groupId);
 extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u32 flags);
@@ -159,7 +159,7 @@ void Entity_ProbeReleaseTarget_020a10b8(Entity *entity)
         end.x = 0;
         end.y = 0;
         end.z = 0x1e000;
-        func_ov021_020a9160(&end, &start, angle, &end);
+        func_ov021_020a9160(&end, &start, (u16)angle, &end);
         VEC_Subtract_01ff9e3c(&end, &start, &delta);
         direction = delta;
         length = func_01ffaff4(&direction, &direction);
@@ -189,7 +189,7 @@ void Entity_ProbeReleaseTarget_020a10b8(Entity *entity)
             }
         }
         func_ov001_020645e8(0x3716);
-        if (found && GetStageEventTargetInfo_02087960(hitId, &info)) {
+        if (found && GetStageEventTargetInfo_02087960((u16)hitId, &info)) {
             func_ov021_020a8ab4(&request);
             request.id = entity->slot;
             request.loop = 0;

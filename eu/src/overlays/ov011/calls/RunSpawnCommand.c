@@ -40,9 +40,9 @@ typedef struct FieldObject {
 } FieldObject;
 
 extern void RollRewardOrbDrop(int effectId, VecFx32 *position);
-extern void ResetStageGroupRowsAndRestoreDefaultIfActive(u16 eventId);
+extern void ResetStageGroupRowsAndRestoreDefaultIfActive(u32 eventId);
 extern void ReleaseOrDisableStageEvent(u32 value, s32 hasValue, s32 flag);
-extern void SetStageObjectPosition(u16 eventId, VecFx32 *position);
+extern void SetStageObjectPosition(int eventId, VecFx32 *position);
 extern u16 ReadStageObjectEventHeaderValuePlusOne(int objectIndex, u32 entryIndex);
 extern StageEventRecord *GetStageEventRecord(u32 id);
 extern void *GetStageActor(int id);
@@ -82,10 +82,10 @@ void RunSpawnCommand(SpawnCommand *command, SpawnOwner *owner)
         void *actor;
         VecFx32 position;
 
-        ResetStageGroupRowsAndRestoreDefaultIfActive(command->target.eventId);
+        ResetStageGroupRowsAndRestoreDefaultIfActive((u16)command->target.eventId);
         ReleaseOrDisableStageEvent(command->target.eventId, 1, 0);
         position = owner->position;
-        SetStageObjectPosition(command->target.eventId, &position);
+        SetStageObjectPosition((u16)command->target.eventId, &position);
         record = GetStageEventRecord(ReadStageObjectEventHeaderValuePlusOne(command->target.eventId, 0));
         if (record->actorId != 0) {
             actor = GetStageActor((s16)record->actorId);

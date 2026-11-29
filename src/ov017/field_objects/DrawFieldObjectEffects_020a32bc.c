@@ -32,7 +32,7 @@ typedef struct FieldObject {
     s32 timer;
 } FieldObject;
 
-extern void func_01ffb2f8(void *anim, u16 track, int frame);
+extern void func_01ffb2f8(void *anim, int track, int frame);
 extern void SceneNode_Draw_01ffb12c(void *node);
 extern FieldActor *func_02036240(int slot);
 extern fx32 func_0204a174(fx32 time, fx32 duration, int easing);
@@ -48,8 +48,8 @@ void DrawFieldObjectEffects_020a32bc(FieldObject *object)
 
     if (object->flags & 8) {
         manager->breakPosition = object->position;
-        func_01ffb2f8(manager->breakAnim, 0, object->timer);
-        func_01ffb2f8(manager->breakAnim, 2, object->timer);
+        func_01ffb2f8(manager->breakAnim, (u16)0, object->timer);
+        func_01ffb2f8(manager->breakAnim, (u16)2, object->timer);
         SceneNode_Draw_01ffb12c(manager->breakAnim);
     }
     if (object->state != 0 && !(object->flags & 4)) {

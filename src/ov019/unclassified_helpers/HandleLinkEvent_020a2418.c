@@ -56,16 +56,15 @@ typedef struct Actor {
 
 extern BOOL IsDestroyed_020a31f8(Actor *self);
 extern void CacheEntry_SetActive_02087258(Actor *self, int active);
-extern void func_ov001_0208078c(void *entity, u8 listId, u8 slotIndex, u8 actorId, ShapeInfo *info, int kind,
-                                fx32 sizeX, fx32 sizeY, fx32 sizeZ, int angle, int allocate, int mode);
-extern void func_020358b0(u8 actorId, u16 *counter, int arg, int mode);
-extern ActorNode *func_02036240(u8 actorId);
+extern void func_ov001_0208078c(void *entity, u8 listId, u8 slotIndex, u32 actorId, ShapeInfo *info, int kind, fx32 sizeX, fx32 sizeY, fx32 sizeZ, int angle, int allocate, int mode);
+extern void func_020358b0(int actorId, u16 *counter, int arg, int mode);
+extern ActorNode *func_02036240(int actorId);
 extern void RebindAnimTracks_020809d0(void *anim, int blendIndex, int frame);
 extern void func_0202f4e8(void *anim);
 extern void func_0202f4d8(void *anim);
 extern void Obj_SetPosition_0203569c(ActorNode *node, const VecFx32 *position);
-extern void func_020359f8(u8 actorId, int a1, int a2);
-extern void func_020369c8(u8 actorId, Actor *self, int mode);
+extern void func_020359f8(int actorId, int a1, int a2);
+extern void func_020369c8(u32 actorId, Actor *self, int mode);
 extern void func_02034050(void *collision, int mode, int flags);
 extern BOOL IsNodeFlagBitClear_020872b8(Actor *self);
 extern void ActorSlot_SetFlag8ByIndex_02036120(int index, BOOL enable);
@@ -97,11 +96,11 @@ void HandleLinkEvent_020a2418(Actor *self, int event, u16 *counter, int arg)
             return;
         }
         CacheEntry_SetActive_02087258(self, 1);
-        func_ov001_0208078c(self->entity, self->owner->listId, self->slotIndex, self->actorId, &info, 3, 0x1800,
+        func_ov001_0208078c(self->entity, self->owner->listId, self->slotIndex, (u8)self->actorId, &info, 3, 0x1800,
                             0x1800, 0x1800, 0, 1, 0);
-        func_020358b0(self->actorId, counter, arg, 4);
+        func_020358b0((u8)self->actorId, counter, arg, 4);
         (*counter)++;
-        node = func_02036240(self->actorId);
+        node = func_02036240((u8)self->actorId);
         RebindAnimTracks_020809d0(&node->animFlags, self->animIndex, 0);
         func_0202f4e8(&node->animFlags);
         Obj_SetPosition_0203569c(node, &self->position);
@@ -109,8 +108,8 @@ void HandleLinkEvent_020a2418(Actor *self, int event, u16 *counter, int arg)
             node->animTimer = 0;
             node->animFlags |= 0x20;
         }
-        func_020359f8(self->actorId, 0, 0);
-        func_020369c8(self->actorId, self, 0xc);
+        func_020359f8((u8)self->actorId, 0, 0);
+        func_020369c8((u8)self->actorId, self, 0xc);
         enable = TRUE;
         func_02034050(node->collision, 1, 4);
         if (IsDestroyed_020a31f8(self) || !IsNodeFlagBitClear_020872b8(self)) {
@@ -134,7 +133,7 @@ void HandleLinkEvent_020a2418(Actor *self, int event, u16 *counter, int arg)
             return;
         }
         CacheEntry_SetActive_02087258(self, 1);
-        node = func_02036240(self->actorId);
+        node = func_02036240((u8)self->actorId);
         self->effect = NNSi_FndAllocFromDefaultHeap_0202a178(0x104);
         func_0202ed9c(self->effect, counter, arg, 4);
         if (!(self->flags & 0x80)) {

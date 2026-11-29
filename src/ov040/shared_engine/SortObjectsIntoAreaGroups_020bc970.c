@@ -38,9 +38,9 @@ typedef struct {
 } LargeEntry;
 
 extern Manager *data_ov035_020bc4e0;
-extern int func_ov001_02068984(void);
+extern u8 func_ov001_02068984(void);
 extern u16 *func_ov001_02068994(int index);
-extern LargeEntry *GetLargeTableEntry_0209c30c(u16 id);
+extern LargeEntry *GetLargeTableEntry_0209c30c(u32 id);
 extern BOOL func_ov040_020bcc24(int id);
 extern int func_ov040_020bd9fc(Position *pos);
 extern BOOL StageEvents_CheckEvent_02087824(int id);
@@ -60,7 +60,7 @@ void SortObjectsIntoAreaGroups_020bc970(void) {
     for (i = 0; i < count; i++) {
         int groupIndex;
         id = func_ov001_02068994(i);
-        pos = GetLargeTableEntry_0209c30c(*id)->pos;
+        pos = GetLargeTableEntry_0209c30c((u16)(*id))->pos;
         if (func_ov040_020bcc24(*id) == 0) {
             pos.y += 0x800;
             groupIndex = func_ov040_020bd9fc(&pos);

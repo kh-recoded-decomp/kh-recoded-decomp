@@ -41,7 +41,7 @@ extern void func_ov027_020b9360(void *manager, PanelEntry *entry, EntryPos *pos,
 extern void SetEntrySlotsVisible_020b9580(void *manager, PanelEntry *entry, int visible);
 extern void func_ov015_0206eba4(void);
 extern u16 *func_ov002_02062000(void);
-extern void func_ov027_020b8ca8(void *manager, u16 entry);
+extern void func_ov027_020b8ca8(void *manager, int entry);
 extern void StartPanelFadeOut(int mode);
 extern BOOL func_ov002_0206655c(void);
 extern u32 DispatchContextCommand_02066c78(u32 command, u32 value, u32 extra, void *buffer);
@@ -87,7 +87,7 @@ void UpdatePanelMenuState_02070c80(void)
             manager = data_ov015_0207e960->manager;
             SetEntrySlotsVisible_020b9580(manager, func_ov027_020b90a4(manager, 0x13), 0);
         }
-        func_ov027_020b8ca8(data_ov015_0207e960->manager, *func_ov002_02062000());
+        func_ov027_020b8ca8(data_ov015_0207e960->manager, (u16)(*func_ov002_02062000()));
         manager = data_ov015_0207e960->manager;
         func_ov027_020b9360(manager, func_ov027_020b90a4(manager, 11), &cursorPos, 0);
         if (data_ov015_0207e960->cursor != prevCursor || prevX == cursorPos.x) {

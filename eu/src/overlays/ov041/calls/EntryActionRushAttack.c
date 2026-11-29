@@ -38,7 +38,7 @@ extern void MI_Copy48B(const void *src, void *dest);
 extern void StartStageMotion(VecFx32 *position, StageMotion *motion, const VecFx32 *start, const VecFx32 *end,
                              fx32 duration, int profile);
 extern BOOL StepStageMotion(VecFx32 *position, StageMotion *motion, fx32 step);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void SpawnPanelDriftPreset(int preset);
 extern void ComputeEntryHit(StageEntry *entry, StageEntryHit *hit);
 extern void ApplyActionToTargets(StageEntry *entry);
@@ -240,7 +240,7 @@ void EntryActionRushAttack(u8 entryIndex)
 
         GetEntryMoveEnds(entry, &start, &grid, TRUE);
         end.x = grid.x - (6 << 10);
-        GetStageGridPosition(&grid, 0, 1);
+        GetStageGridPosition(&grid, (u8)0, (u8)1);
         end.y = 0;
         end.z = grid.z;
         StartStageEntryMotion(entry, &start, &end,

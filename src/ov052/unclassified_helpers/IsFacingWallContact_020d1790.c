@@ -21,7 +21,11 @@ typedef struct {
 extern void *GetWorldMeshNamedEntry_0203625c(int index);
 extern BOOL func_ov001_020681e8(void *entry, u32 kind);
 extern u16 GetLinkedAngleOffset_020ceb7c(int entity);
+#if defined(__MWERKS__)
 extern int FixedPointAtan2_020062bc(int vertical, int horizontal);
+#else
+extern u16 FixedPointAtan2_020062bc(int vertical, int horizontal);
+#endif
 
 BOOL IsFacingWallContact_020d1790(int entity)
 {

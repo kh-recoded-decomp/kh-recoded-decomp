@@ -19,7 +19,7 @@ extern fx32 ScriptVm_ReadOperandFx32_02025df8(ScriptContext *context, ScriptOper
 extern ScriptOperand *ScriptVm_ResolveOperand_02025d08(ScriptContext *context, ScriptOperand *operand);
 extern int func_02025dac(ScriptContext *context, ScriptOperand *operand);
 extern int func_02023dbc(int dividend, int divisor);
-extern ActorNode *func_02036240(u16 actorId);
+extern ActorNode *func_02036240(int actorId);
 extern int func_02036564(int location, VecFx32 *out);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
@@ -48,7 +48,7 @@ void ResolveScriptTargetPosition_0208cdf4(ScriptContext *context, ScriptOperand 
         direction.x = data_0205356c[angleIndex];
         direction.y = 0;
         direction.z = data_0205356c[(0x400 - angleIndex) & 0xfff];
-        VEC_MultAdd_01ffa09c(distance, &direction, &func_02036240(actorId)->position, out);
+        VEC_MultAdd_01ffa09c(distance, &direction, &func_02036240((u16)actorId)->position, out);
         break;
     case 0:
         *out = offset;

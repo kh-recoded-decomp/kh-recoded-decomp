@@ -9,7 +9,7 @@ typedef struct {
 
 extern void RemoveAnimationFromRenderObject_02018850(void *renderObj, void *anim);
 extern void selectJointAnimationBlend_0202f2cc(AnimTrackSet *tracks, u16 trackIndex, void *blendTable, s16 blendIndex);
-extern int *func_01ffb2f8(AnimTrackSet *tracks, u16 trackIndex, int frame);
+extern int *func_01ffb2f8(AnimTrackSet *tracks, int trackIndex, int frame);
 
 void RebindAnimTracks_020aef64(AnimTrackSet *tracks, void *blendTable, int blendIndex)
 {
@@ -21,6 +21,6 @@ void RebindAnimTracks_020aef64(AnimTrackSet *tracks, void *blendTable, int blend
             tracks->anims[i] = NULL;
         }
         selectJointAnimationBlend_0202f2cc(tracks, i, blendTable, (s16)blendIndex);
-        func_01ffb2f8(tracks, i, 0);
+        func_01ffb2f8(tracks, (u16)i, 0);
     }
 }

@@ -28,7 +28,7 @@ typedef struct {
 
 extern void QueueOrSendGeometryCommand_01ffa37c(int command, const void *data, int words);
 extern void func_02019188(void);
-extern void setMaterialColorScale_01fff67c(u16 scale);
+extern void setMaterialColorScale_01fff67c(int scale);
 extern void func_01ffe1bc(void *transform);
 
 void DrawModelWithAttachment_020a9af0(DrawnModel *model)
@@ -45,7 +45,7 @@ void DrawModelWithAttachment_020a9af0(DrawnModel *model)
         QueueOrSendGeometryCommand_01ffa37c(0x1b, scale, 3);
         func_02019188();
         if (model->drawFlags & 0x40) {
-            setMaterialColorScale_01fff67c(model->colorScale);
+            setMaterialColorScale_01fff67c((u16)model->colorScale);
         }
         QueueOrSendGeometryCommand_01ffa37c(0x17, model->matrix, 0xc);
         func_01ffe1bc(model->transform);

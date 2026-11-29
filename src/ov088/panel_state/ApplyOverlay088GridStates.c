@@ -9,7 +9,7 @@ extern void func_ov027_020b97fc(void *grid, int mode);
 extern unsigned int func_ov001_02064574(int id, int bits);
 extern int func_ov027_020b90a4(void *grid, int id);
 extern void func_ov027_020b95e4(void *grid, int entry);
-extern void func_ov027_020b96a0(void *grid, int entry, unsigned short state);
+extern void func_ov027_020b96a0(void *grid, int entry, int state);
 void ApplyOverlay088GridStates(void *unusedContext) {
     void *grid = func_ov039_020bc1cc();
     Overlay088GridSettings settings = defaultGridSettings;
@@ -27,7 +27,7 @@ void ApplyOverlay088GridStates(void *unusedContext) {
             else enabled = 0;
             entry = func_ov027_020b90a4(grid, gridEntryIds[row][column]);
             func_ov027_020b95e4(grid, entry);
-            func_ov027_020b96a0(grid, entry, enabled);
+            func_ov027_020b96a0(grid, entry, (unsigned short)enabled);
         }
     }
 }

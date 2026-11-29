@@ -118,7 +118,7 @@ extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *d
 extern void ZeroBytes0x28_020ac0f8(void *obj);
 extern void ZeroAndSetField0xd4_020ac150(void *obj);
 extern BOOL StepHitScan_020ac164(int type, HitAttack *attack, HitOptions *options, HitScan *scan);
-extern void UpdateStageEventMessage_0206c528(u16 eventId);
+extern void UpdateStageEventMessage_0206c528(int eventId);
 extern BOOL func_ov070_020d8100(SceneObject *obj);
 
 void UpdateOv070BossProjectiles_020d829c(SceneOwner *owner, SceneObject *obj, fx32 delta)
@@ -211,7 +211,7 @@ void UpdateOv070BossProjectiles_020d829c(SceneOwner *owner, SceneObject *obj, fx
                     hit = TRUE;
                     break;
                 case 4:
-                    UpdateStageEventMessage_0206c528(scanPtr->eventId);
+                    UpdateStageEventMessage_0206c528((u16)scanPtr->eventId);
                     hit = TRUE;
                     break;
                 }

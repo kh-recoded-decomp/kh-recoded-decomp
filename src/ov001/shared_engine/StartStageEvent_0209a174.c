@@ -90,7 +90,7 @@ extern void InitStageEventHeader_020988d4(StageEventHeader *header, u16 type, u1
 extern void *LoadStageResource_0209a784(u32 id);
 extern int GetSessionModeOrZero_02098714(void);
 extern s16 LoadStageModelEntry_0209a8ac(u16 id, int variant, int type);
-extern int GetSessionRankValue_020979dc(u32 memberId);
+extern u8 GetSessionRankValue_020979dc(u32 memberId);
 extern void func_ov001_0209ab64(u32 memberId, int rank, int slot);
 
 void StartStageEvent_0209a174(u16 eventId, u16 param) {

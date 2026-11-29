@@ -15,7 +15,7 @@ extern const char *data_ov022_020b7bf8[];
 
 extern void ResetSubtitleLine_020a8a50(void *stream);
 extern void func_ov022_020a90f8(void *stream, void *layout);
-extern u32 func_0202b788(void);
+extern s16 func_0202b788(void);
 extern int Utf8ToUcs2_020512b4(const char *src, u16 *dst, int maxChars);
 extern void DrawTextAnchored_020015a0(void *window, int x, int y, int color, int flags, const void *text);
 extern void UploadDirtySubtitleTiles_020a914c(void *stream);

@@ -52,8 +52,8 @@ extern u8 *ActorRegistry_GetEntityByIndex(u32 id);
 extern void RebindAnimTracks(void *anim, int blendIndex, int frame);
 extern int GetFieldSessionState(void);
 extern BOOL IsKind6ObjectType1Or10(FieldObject *obj);
-extern void DropRequest_InitKind0(DropRequest *request, int dropIndex, int variant, u16 saveGroup, u8 saveIndex);
-extern void DropRequest_InitKind1(DropRequest *request, int dropIndex, int variant, u16 saveGroup, u8 saveIndex);
+extern void DropRequest_InitKind0(DropRequest *request, int dropIndex, int variant, u32 saveGroup, u32 saveIndex);
+extern void DropRequest_InitKind1(DropRequest *request, int dropIndex, int variant, u32 saveGroup, u32 saveIndex);
 extern void GrantEntryUnlockReward(FieldObject *obj, DropRequest *request);
 extern void SpawnSoundSlot(int owner, int kind, VecFx32 *position, int flags);
 
@@ -93,9 +93,9 @@ int FieldObject_TakeDamage(FieldObject *obj, HitInfo *hit)
         obj->link.onDefeat(obj);
     } else if (IsKind6ObjectType1Or10(obj)) {
         if (obj->kind == 10) {
-            DropRequest_InitKind0(&request, obj->link.drop.dropIndex, obj->link.drop.variant, obj->saveGroup, obj->saveIndex);
+            DropRequest_InitKind0(&request, obj->link.drop.dropIndex, obj->link.drop.variant, (u16)obj->saveGroup, (u8)obj->saveIndex);
         } else {
-            DropRequest_InitKind1(&request, obj->link.drop.dropIndex, obj->link.drop.variant, obj->saveGroup, obj->saveIndex);
+            DropRequest_InitKind1(&request, obj->link.drop.dropIndex, obj->link.drop.variant, (u16)obj->saveGroup, (u8)obj->saveIndex);
         }
         GrantEntryUnlockReward(obj, &request);
     }

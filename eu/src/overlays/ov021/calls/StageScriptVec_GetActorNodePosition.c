@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern u32 FindActorResourceIndexByName();
+extern u16 FindActorResourceIndexByName();
 extern u32 GetNodePosition();
 extern u32 ResolveStageActorRef();
 extern u32 ResolveTaggedValueRef();

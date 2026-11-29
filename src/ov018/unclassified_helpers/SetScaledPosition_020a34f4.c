@@ -6,7 +6,7 @@ typedef struct {
     VecFx32 position;
 } Obj;
 
-extern u8 GetCtxModeByte_02068084(void);
+extern s8 GetCtxModeByte_02068084(void);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void func_ov018_020a3530(Obj *obj, VecFx32 *position);

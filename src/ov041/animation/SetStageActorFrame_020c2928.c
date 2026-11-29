@@ -25,7 +25,14 @@ typedef struct {
 } StageWork;
 
 extern u8 *data_ov035_020bc4e0;
+#if defined(__MWERKS__)
 extern void func_01ffb2f8(void *anim, u16 index, int frame);
+#define func_01ffb2f8Narrow func_01ffb2f8
+#else
+extern void func_01ffb2f8(void *anim, int index, int frame);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_01ffb2f8Narrow(a0, a1, a2) func_01ffb2f8(a0, (u16)(a1), a2)
+#endif
 extern void SetAnimationFrameIfChanged_020c389c(StageActor *actor, int frame);
 
 void SetStageActorFrame_020c2928(StageActor *actor, int frame) {
@@ -36,9 +43,9 @@ void SetStageActorFrame_020c2928(StageActor *actor, int frame) {
     int i;
 
     for (i = 0; i < 5; i++) {
-        func_01ffb2f8(actor->anim, i, frame);
+        func_01ffb2f8Narrow(actor->anim, i, frame);
         if (actor->kind == 0xff) {
-            func_01ffb2f8(work->anim, i, frame);
+            func_01ffb2f8Narrow(work->anim, i, frame);
         }
     }
     SetAnimationFrameIfChanged_020c389c(actor, frame);
@@ -47,9 +54,9 @@ void SetStageActorFrame_020c2928(StageActor *actor, int frame) {
         index = slot - 5;
         if (index >= 0 && index < 4) {
             effect = work->effects[0];
-            func_01ffb2f8(effect->anim, 0, frame);
-            func_01ffb2f8(effect->anim, 1, frame);
-            func_01ffb2f8(effect->anim, 2, frame);
+            func_01ffb2f8Narrow(effect->anim, 0, frame);
+            func_01ffb2f8Narrow(effect->anim, 1, frame);
+            func_01ffb2f8Narrow(effect->anim, 2, frame);
         }
         break;
     case 0xfd:
@@ -60,13 +67,13 @@ void SetStageActorFrame_020c2928(StageActor *actor, int frame) {
         }
         if (index >= 0 && index < 8) {
             effect = work->effects[1];
-            func_01ffb2f8(effect->anim, 0, frame);
-            func_01ffb2f8(effect->anim, 1, frame);
-            func_01ffb2f8(effect->anim, 2, frame);
+            func_01ffb2f8Narrow(effect->anim, 0, frame);
+            func_01ffb2f8Narrow(effect->anim, 1, frame);
+            func_01ffb2f8Narrow(effect->anim, 2, frame);
         }
         break;
     case 0x16:
-        func_01ffb2f8(actor->child->anim, 0, frame);
+        func_01ffb2f8Narrow(actor->child->anim, 0, frame);
         break;
     }
     actor->flags |= 2;

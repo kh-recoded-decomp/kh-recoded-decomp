@@ -19,7 +19,7 @@ typedef struct SaveData {
 } SaveData;
 
 extern SaveData *data_0205fe0c;
-extern RecordEntry *GetActiveRecordEntryOrNull_02029548(u16 index);
+extern RecordEntry *GetActiveRecordEntryOrNull_02029548(int index);
 
 static inline BOOL IsHandleValid(u32 handle)
 {
@@ -39,12 +39,12 @@ BOOL SlotMenu_HasFullyRankedSlot_020c503c(void)
         BOOL ranked = FALSE;
         u16 first = data_0205fe0c->slotPairs[slot].first;
         u16 second = data_0205fe0c->slotPairs[slot].second;
-        if (IsHandleValid(first) && GetActiveRecordEntryOrNull_02029548(first - 0x200)->rank != 0) {
+        if (IsHandleValid(first) && GetActiveRecordEntryOrNull_02029548((u16)(first - 0x200))->rank != 0) {
             ranked = TRUE;
         }
         if (ranked) {
             ranked = FALSE;
-            if (IsHandleValid(second) && GetActiveRecordEntryOrNull_02029548(second - 0x200)->rank != 0) {
+            if (IsHandleValid(second) && GetActiveRecordEntryOrNull_02029548((u16)(second - 0x200))->rank != 0) {
                 ranked = TRUE;
             }
             if (ranked) {

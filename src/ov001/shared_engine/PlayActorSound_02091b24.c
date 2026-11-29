@@ -21,9 +21,9 @@ typedef struct SoundHandleEntry {
     u32 handle;
 } SoundHandleEntry;
 
-extern void func_ov001_02091600(SoundActor *actor, u16 nodeId, VecFx32 *position);
-extern void func_ov001_0209d080(u16 bank, u16 soundId, VecFx32 *position, u16 volume);
-extern u8 func_ov001_0209d0e8(u16 bank, u16 soundId, VecFx32 *position, u16 volume);
+extern void func_ov001_02091600(SoundActor *actor, u32 nodeId, VecFx32 *position);
+extern void func_ov001_0209d080(s32 bank, s32 soundId, VecFx32 *position, u32 volume);
+extern u8 func_ov001_0209d0e8(s32 bank, s32 soundId, VecFx32 *position, u32 volume);
 extern SoundHandleEntry *GetStageEntrySlot_0209c1fc(u32 id);
 extern void ReleaseSlotResource_0209d15c(u32 id);
 
@@ -51,15 +51,15 @@ void PlayActorSound_02091b24(SoundActor *actor, u16 bank, u16 soundId, u32 flags
         }
     }
     if (actor->soundNodeId != 0) {
-        func_ov001_02091600(actor, actor->soundNodeId, &position);
+        func_ov001_02091600(actor, (u16)actor->soundNodeId, &position);
     } else {
         position = actor->position;
     }
     if (flags & 1) {
-        func_ov001_0209d080(bank, soundId, &position, volume);
+        func_ov001_0209d080((u16)bank, (u16)soundId, &position, (u16)volume);
         return;
     }
-    handleId = func_ov001_0209d0e8(bank, soundId, &position, volume);
+    handleId = func_ov001_0209d0e8((u16)bank, (u16)soundId, &position, (u16)volume);
     if (handleId == 0) {
         return;
     }

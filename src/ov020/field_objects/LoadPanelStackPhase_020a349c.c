@@ -30,7 +30,7 @@ typedef struct {
     u8 collision[4];
 } Actor;
 
-extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u8 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
+extern void func_ov001_0208078c(void *model, u8 modelKind, u8 paletteId, u32 actorId, void *out, int mode, int x, int y, int z, int a, int b, int c);
 extern void func_020358b0(int index, u16 *counter, int arg, int count);
 extern Actor *func_02036240(u32 id);
 extern void func_ov001_020809d0(void *target, int value, int extra);
@@ -47,7 +47,7 @@ void LoadPanelStackPhase_020a349c(PanelStack *obj, int phase, u16 *counter, int 
     Actor *actor;
 
     if (phase == 2) {
-        func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, obj->actorId, buffer, 3, 0x1800, obj->stackCount * 0x1800, 0x1800, 0, 1, 0);
+        func_ov001_0208078c(obj->model, obj->def->modelKind, obj->paletteId, (u8)obj->actorId, buffer, 3, 0x1800, obj->stackCount * 0x1800, 0x1800, 0, 1, 0);
         func_020358b0(obj->actorId, counter, arg, 4);
         (*counter)++;
         actor = func_02036240(obj->actorId);

@@ -17,11 +17,11 @@ typedef float f32;
 extern StageEntryAction *GetEntryAction(StageEntry *entry);
 extern int GetEntryAnimationFrame(StageEntry *entry);
 extern void ReleaseEntryStatusItem(u8 entryIndex);
-extern int NextSharedRandom16Scaled(u16 range);
+extern int NextSharedRandom16Scaled(unsigned int range);
 extern void FillActionTargets(StageEntry *entry);
 extern void SetSceneEntryAnimation(StageEntry *entry, int animation, int blend, int reset);
 extern void GetEntryMoveEnds(StageEntry *entry, VecFx32 *start, VecFx32 *end, BOOL toTarget);
-extern void GetStageGridPosition(VecFx32 *position, u8 row, u8 column);
+extern void GetStageGridPosition(VecFx32 *position, int row, int column);
 extern void AimEntryPathModel(StageEntry *entry, const VecFx32 *start, const VecFx32 *end, BOOL reverse,
                               const fx32 *scale);
 extern void PlayStageSound(int seqArcNo, int index, BOOL checked);
@@ -97,7 +97,7 @@ void EntryActionTeamSlash(u8 entryIndex)
                 gStageEntryRenderCapturePrefix.teamLeader = 2;
                 break;
             case 3:
-                gStageEntryRenderCapturePrefix.teamLeader = NextSharedRandom16Scaled(2000) / 1000 + 1;
+                gStageEntryRenderCapturePrefix.teamLeader = NextSharedRandom16Scaled((u16)2000) / 1000 + 1;
                 break;
             }
             break;
@@ -138,7 +138,7 @@ void EntryActionTeamSlash(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->animation, 1, 0);
         GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 2, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)2, (u8)work->entries[entry->mainTarget].column);
         end.z -= FX32_ONE;
         end.x += 0x2800;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
@@ -157,7 +157,7 @@ void EntryActionTeamSlash(u8 entryIndex)
         SetSceneEntryAnimation(entry, (u8)(action->animation + 1), 1, 0);
         frame = GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 0, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)0, (u8)work->entries[entry->mainTarget].column);
         end.z += FX32_ONE;
         end.x -= 0x800;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
@@ -205,7 +205,7 @@ void EntryActionTeamSlash(u8 entryIndex)
         if (frame < 11 * FX32_ONE) {
             break;
         }
-        GetStageGridPosition(&position, 2, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&position, (u8)2, (u8)work->entries[entry->mainTarget].column);
         position.z -= FX32_ONE;
         position.x += 0x2800;
         position.x -= FX32_ONE;
@@ -265,7 +265,7 @@ void EntryActionTeamSlash(u8 entryIndex)
         SetSceneEntryAnimation(entry, action->animation, 1, 0);
         GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 2, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)2, (u8)work->entries[entry->mainTarget].column);
         end.z += FX32_ONE;
         end.x += 0x2800;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);
@@ -281,7 +281,7 @@ void EntryActionTeamSlash(u8 entryIndex)
         SetSceneEntryAnimation(entry, (u8)(action->animation + 1), 1, 0);
         frame = GetEntryAnimationFrame(entry);
         GetEntryMoveEnds(entry, &start, &end, TRUE);
-        GetStageGridPosition(&end, 0, work->entries[entry->mainTarget].column);
+        GetStageGridPosition(&end, (u8)0, (u8)work->entries[entry->mainTarget].column);
         end.z -= FX32_ONE;
         end.x -= 0x800;
         AimEntryPathModel(entry, &start, &end, TRUE, NULL);

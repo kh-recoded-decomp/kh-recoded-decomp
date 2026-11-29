@@ -43,7 +43,7 @@ typedef struct ScriptOperand {
     LayoutU8 undecodedPayload[6];
 } ScriptOperand;
 extern unsigned int ActorRegistry_GetEntityByIndex();
-extern unsigned int GetCtxModeByte();
+extern s8 GetCtxModeByte();
 extern unsigned int DrawTexturedGridQuads();
 
 void DrawGridObjectActorQuads(int work) {

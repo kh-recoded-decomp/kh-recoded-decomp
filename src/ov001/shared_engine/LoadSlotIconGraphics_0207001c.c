@@ -19,7 +19,7 @@ typedef struct HudGlobals {
 } HudGlobals;
 
 extern HudGlobals data_ov001_020a04a4;
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *pool, void *record);
 extern u32 func_ov001_020711ec(u32 index);
 extern void *func_0202c48c(u32 fileId, u32 heapId);
@@ -36,8 +36,8 @@ void LoadSlotIconGraphics_0207001c(int slot, int iconId)
     void *file;
     GraphicsView view;
 
-    TagTracker_InvokeCallback_020b8210(context->recordPool, FindActiveRecordById_020b8184(context->recordPool, slot + 8));
-    TagTracker_InvokeCallback_020b8210(context->recordPool, FindActiveRecordById_020b8184(context->recordPool, slot + 2));
+    TagTracker_InvokeCallback_020b8210(context->recordPool, FindActiveRecordById_020b8184(context->recordPool, (u16)(slot + 8)));
+    TagTracker_InvokeCallback_020b8210(context->recordPool, FindActiveRecordById_020b8184(context->recordPool, (u16)(slot + 2)));
     file = func_0202c48c(func_ov001_020711ec(iconId + 8), 0xe);
     func_0202b554(&view, file, -1, 0, 0);
     func_0200344c(view.character->pRawData, view.character->szByte);

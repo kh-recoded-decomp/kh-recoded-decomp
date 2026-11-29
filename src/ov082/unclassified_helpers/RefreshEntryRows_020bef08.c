@@ -40,10 +40,10 @@ extern void *func_ov039_020bc1cc(void);
 extern void *FindWidgetById_020b90a4(void *container, int id);
 extern IconPos *func_ov027_020b91a8(void *container, void *widget);
 extern EntryList *GetSlotEntry_020c5438(int slot);
-extern void func_ov082_020bf08c(Ov082State *state, int row, u8 entry, u8 mode);
+extern void func_ov082_020bf08c(Ov082State *state, int row, u8 entry, int mode);
 extern void func_0204f13c(void *container, int icon, IconPos *pos);
 extern BOOL AreSlotEntriesAllSeen_020c5964(int slot);
-extern void func_0204f204(void *container, int icon, u16 frame);
+extern void func_0204f204(void *container, int icon, int frame);
 extern void func_0204f2e4(void *container, int icon);
 extern void func_0204f378(void *container, int icon, BOOL visible);
 
@@ -64,15 +64,15 @@ void RefreshEntryRows_020bef08(Ov082State *state)
     for (row = 0, icon = 0; row < count; row++) {
         slot = row + state->list.topSlot;
         entry = source->visibleIndices[slot];
-        func_ov082_020bf08c(state, row, entry, GetSlotEntry_020c5438(slot)->kind == 2 ? 0 : 2);
+        func_ov082_020bf08c(state, row, entry, (u8)(GetSlotEntry_020c5438(slot)->kind == 2 ? 0 : 2));
         if (source->unseen[slot]) {
             pos = *base;
             pos.y = pos.y + ((row * state->list.rowHeight) << 12);
             func_0204f13c(container, source->unseenIcons[icon], &pos);
             if (!AreSlotEntriesAllSeen_020c5964(slot)) {
-                func_0204f204(container, source->unseenIcons[icon], 0);
+                func_0204f204(container, source->unseenIcons[icon], (u16)0);
             } else {
-                func_0204f204(container, source->unseenIcons[icon], 1);
+                func_0204f204(container, source->unseenIcons[icon], (u16)1);
             }
             func_0204f2e4(container, source->unseenIcons[icon]);
             func_0204f378(container, source->unseenIcons[icon], TRUE);

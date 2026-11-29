@@ -60,7 +60,7 @@ extern void BuildCollisionShape(void *shape, const VecFx32 *position,
                                 int kind, fx32 sizeX, fx32 sizeY,
                                 fx32 sizeZ, s32 angle, BOOL allocate,
                                 int mode);
-extern void AppendNodeToActiveList(u8 listId, int kind, u8 tag);
+extern void AppendNodeToActiveList(u32 listId, int kind, u8 tag);
 extern int GetEntryUnlockState(BOOL skipModeCheck, int flagOffset,
                                u32 entryId, u32 slot);
 extern BOOL IsDestroyed(LinkObject *self);
@@ -142,6 +142,6 @@ u8 SpawnLinkedObject(void *owner, int kind, u8 tag, u16 linkId, u8 linkSlot,
         entry->renderFlags |= 0x10;
     }
     entry->tag = tag;
-    AppendNodeToActiveList(parent->listId, kind, entry->tag);
+    AppendNodeToActiveList((u8)parent->listId, kind, entry->tag);
     return entry->tag;
 }

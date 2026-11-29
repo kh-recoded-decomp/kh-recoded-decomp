@@ -28,7 +28,7 @@ extern void *G2S_GetBG1ScrPtr_02006e68(void);
 extern void *G2S_GetBG2ScrPtr_02006f0c(void);
 extern void *G2S_GetBG3ScrPtr_02007004(void);
 extern void func_01ff8740(int value, void *dst, int size);
-extern void StartCurrentAreaEvents_020bc55c(int a, int b, int c, u16 area);
+extern void StartCurrentAreaEvents_020bc55c(int a, int b, int c, int area);
 extern void FlushBufferAndRunCallback_0200153c(void *layer);
 extern u16 *UpdateScreenWidgetLayer_020bc1e4(int layer);
 extern void FillBackgroundLayerRect_02001a60(void *layer, u16 *dst, int x, int y, u8 palette);
@@ -52,7 +52,7 @@ void CloseStatusScreen_020c1864(StatusScreen *screen, void *page)
     func_01ff8740(0, G2S_GetBG1ScrPtr_02006e68(), 0x800);
     func_01ff8740(0, G2S_GetBG2ScrPtr_02006f0c(), 0x800);
     func_01ff8740(0, G2S_GetBG3ScrPtr_02007004(), 0x800);
-    StartCurrentAreaEvents_020bc55c(0, 3, 0, screen->areaId);
+    StartCurrentAreaEvents_020bc55c(0, 3, 0, (u16)screen->areaId);
     FlushBufferAndRunCallback_0200153c(screen->layerA);
     FlushBufferAndRunCallback_0200153c(screen->layerB);
     FlushBufferAndRunCallback_0200153c(screen->layerC);

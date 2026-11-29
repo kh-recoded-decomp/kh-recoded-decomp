@@ -60,8 +60,8 @@ typedef struct {
 } HitQuery;
 
 extern void ZeroBytes0x28_020ac0f8(void *obj);
-extern void func_ov056_020d4240(HitOwner *owner, HitShape *shape, u8 paletteIndex, u8 colorIndex, s32 duration);
-extern void func_ov021_020ac104(HitQuery *query, s32 recordId, s32 unused, s8 team, void *filter, s32 flags);
+extern void func_ov056_020d4240(HitOwner *owner, HitShape *shape, s32 paletteIndex, u8 colorIndex, s32 duration);
+extern void func_ov021_020ac104(HitQuery *query, s32 recordId, s32 unused, s32 team, void *filter, s32 flags);
 extern void func_ov021_020ac33c(HitShape *shape, HitQuery *query);
 extern void StageRecord_SetCallback_02087d74(u32 id, u32 callback, u32 userData);
 extern void func_ov056_020d56e8(void);
@@ -86,10 +86,10 @@ BOOL TryAreaHitOnRecord_020d51ec(s32 recordId, VecFx32 *position, AreaHitSearch 
     }
     if (table->count < 8) {
         ZeroBytes0x28_020ac0f8(&shape);
-        func_ov056_020d4240(owner, &shape, table->paletteIndex, table->colorIndex, table->duration);
+        func_ov056_020d4240(owner, &shape, (u8)table->paletteIndex, table->colorIndex, table->duration);
         shape.unk_11 = 0;
         shape.unk_12 = 9;
-        func_ov021_020ac104(&query, recordId, -1, owner->team, tracker->unk_D4, 0);
+        func_ov021_020ac104(&query, recordId, -1, (s8)owner->team, tracker->unk_D4, 0);
         func_ov021_020ac33c(&shape, &query);
         if (query.unk_24 != (s32)0x80000000) {
             slot = &table->slots[table->count];

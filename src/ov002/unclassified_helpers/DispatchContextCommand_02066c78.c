@@ -39,7 +39,7 @@ extern u32 IsTierMaskBitSet_020677a0(u32 value);
 extern u32 IsSlotConfigFlagClear_02067814(u32 value);
 extern u32 IsContextSlotFlag19Set_020678a0(u32 value);
 extern u32 func_ov002_020679fc(int flagIndex);
-extern u32 GetContextConfigByte1ba2_02067a2c(void);
+extern u8 GetContextConfigByte1ba2_02067a2c(void);
 extern u32 GetContextConfigFlag1ad0_02067a40(void);
 
 u32 DispatchContextCommand_02066c78(u32 command, u32 value, u32 extra, void *buffer)

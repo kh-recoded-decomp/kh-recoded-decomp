@@ -63,7 +63,7 @@ struct Launcher {
 };
 
 extern LauncherInfo *GetBoundedEntryField_0206db5c(int index);
-extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, u16 angle, const VecFx32 *offset);
+extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern BOOL StepEffectAnimation_020aebd4(Launcher *unit, fx32 step);
 extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u32 flags);
 extern void RebindAnimTracks_020aef64(u16 *tracks, void *blendTable, int blendIndex);
@@ -108,7 +108,7 @@ void UpdateCarriedLauncher_020bc900(Launcher *unit, fx32 step)
     if (unit->mode != 3) {
         angle = info->facing - 0x8000;
         rotation = (u16)(angle + 0x8000);
-        RotateOffsetAroundY_020a9160(&rotated, &info->position, rotation, &unit->offset);
+        RotateOffsetAroundY_020a9160(&rotated, &info->position, (u16)rotation, &unit->offset);
         pos = rotated;
         *(VecFx32 *)&unit->position = *(VecFx32 *)&pos;
         unit->rotY = rotation;

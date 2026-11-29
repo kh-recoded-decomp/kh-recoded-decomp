@@ -33,7 +33,7 @@ struct BattleScene {
 
 extern void func_ov052_020cfdb4(BattleScene *scene, BattleEntry *entry, int arg);
 extern void func_ov052_020cff8c(BattleScene *scene, BattleEntry *entry);
-extern void func_ov052_020d1a68(CommandBuffer *buffer, BattleEntry *entry, int arg, BattleContext *context, u8 kind);
+extern void func_ov052_020d1a68(CommandBuffer *buffer, BattleEntry *entry, int arg, BattleContext *context, int kind);
 extern BOOL func_ov052_020d012c(BattleScene *scene, BattleEntry *entry, CommandBuffer *buffer);
 extern BOOL func_ov052_020d0294(BattleScene *scene, BattleEntry *entry, int arg);
 extern BOOL func_ov052_020d03b8(BattleScene *scene);
@@ -49,7 +49,7 @@ void PrepareEntryCommandAndSetMode_020d402c(BattleScene *scene)
 
     func_ov052_020cfdb4(scene, &entries[entryIndex], 0);
     func_ov052_020cff8c(scene, &entries[entryIndex]);
-    func_ov052_020d1a68(&buffer, &entries[entryIndex], 0, context, scene->commandKind);
+    func_ov052_020d1a68(&buffer, &entries[entryIndex], 0, context, (u8)scene->commandKind);
     scene->updateCallback = func_ov056_020d3078;
     if (func_ov052_020d012c(scene, &entries[entryIndex], &buffer)) {
         return;

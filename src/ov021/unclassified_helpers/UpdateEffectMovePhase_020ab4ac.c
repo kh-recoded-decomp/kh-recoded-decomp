@@ -26,7 +26,7 @@ typedef struct {
 
 extern VecFx32 func_ov021_020ab1f0(void *context, EffectObj *obj, int delta);
 extern HitResult func_ov021_020ab0c8(void *context, EffectObj *obj, VecFx32 *position, const VecFx32 *velocity);
-extern BOOL func_ov021_020ab41c(EffectObj *obj, int delta);
+extern s16 func_ov021_020ab41c(EffectObj *obj, int delta);
 extern void AdvanceToSecondPhase_020ab5f0(EffectObj *obj);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffa0f4(const VecFx32 *a, const VecFx32 *b);

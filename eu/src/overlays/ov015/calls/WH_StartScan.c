@@ -27,7 +27,7 @@ extern WirelessHelperState gWhState;
 extern WirelessScanParameters gWhScanExParam;
 
 extern void WH_ChangeSysState(int state);
-extern void MI_CpuFill8(void *destination, u8 value, u32 size);
+extern void MI_CpuFill8(void *destination, u32 value, u32 size);
 extern BOOL WH_StateInStartScan(void);
 
 BOOL WH_StartScan(WhScanCallback callback, const u16 *macAddress, u16 channel)
@@ -41,7 +41,7 @@ BOOL WH_StartScan(WhScanCallback callback, const u16 *macAddress, u16 channel)
         gWhScanExParam.bssid[1] = macAddress[1];
         gWhScanExParam.bssid[0] = macAddress[0];
     } else {
-        MI_CpuFill8(gWhScanExParam.bssid, 0xff, sizeof(gWhScanExParam.bssid));
+        MI_CpuFill8(gWhScanExParam.bssid, (u8)0xff, sizeof(gWhScanExParam.bssid));
     }
 
     gWhState.scanCallback = callback;

@@ -10,8 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32(void *vm, ScriptOperand *operand);
 extern void *GetFieldEntryPoolAtIndex(int tableIndex);
-extern void SpawnPanelBlock(void *table, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
-                                s8 sizeX, s8 sizeY, s8 sizeZ, fx32 param);
+extern void SpawnPanelBlock(void *table, int objectId, int slot, int packedLow, int packedHigh, VecFx32 *position, s8 sizeX, s8 sizeY, s8 sizeZ, fx32 param);
 
 int ScriptCmd_SpawnPanelBlock(void *vm, ScriptOperand *operands)
 {
@@ -33,7 +32,7 @@ int ScriptCmd_SpawnPanelBlock(void *vm, ScriptOperand *operands)
     sizeY = ScriptVm_ReadOperandInt(vm, operands + 9);
     sizeZ = ScriptVm_ReadOperandInt(vm, operands + 10);
 
-    SpawnPanelBlock(GetFieldEntryPoolAtIndex(tableIndex), objectId, slot, packed, (u16)(packed >> 16), &position,
+    SpawnPanelBlock(GetFieldEntryPoolAtIndex(tableIndex), (u16)objectId, slot, (u16)packed, (u8)((u16)(packed >> 16)), &position,
                         sizeX, sizeY, sizeZ, param);
     return 1;
 }

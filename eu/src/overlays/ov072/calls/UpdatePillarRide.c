@@ -173,7 +173,11 @@ extern void Camera_SetFollowSuspended(int suspended);
 extern void Camera_SetStateFlag18(int enabled);
 extern BOOL UpdateIdleTimeout(void);
 extern void Camera_RefreshTargetHeading(void);
+#if defined(__MWERKS__)
 extern u32 Camera_GetDriftHeading(void);
+#else
+extern u16 Camera_GetDriftHeading();
+#endif
 extern void ResetAnimationTrackState(MarkerRequest *request);
 extern int func_ov021_020a8cc0(MarkerRequest *request, int groupId);
 extern BOOL IsGroupMemberActive(int groupId, int handle);

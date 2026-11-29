@@ -48,7 +48,7 @@ extern void VEC_CrossProduct_01ff9ea8(const VecFx32 *a, const VecFx32 *b, VecFx3
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
 extern fx32 func_0203d4d0(const CollisionBox *box, const VecFx32 *axis);
-extern fx32 func_0203d568(const CollisionBox *box, const VecFx32 *axis, u8 axisIndex);
+extern fx32 func_0203d568(const CollisionBox *box, const VecFx32 *axis, int axisIndex);
 extern fx32 ScaleDotProductFraction_0203d658(const VecFx32 *a, fx32 scale, const VecFx32 *b);
 extern fx32 ComputeDirectionalExtent_0203d718(const CollisionCylinder *cylinder, const VecFx32 *dirA, s32 majorExtent, const VecFx32 *dirB);
 extern BOOL func_0203d854(fx32 extent, fx32 distance, const VecFx32 *axis, u8 featureId, PenetrationResult *result);
@@ -283,7 +283,7 @@ BOOL TestBoxAgainstCylinder_0203b704(BoxShapeRef *boxRef, CylinderShapeRef *cyli
             if (!func_0204b918(&box->axes[j], &axis, &normal, vertical)) {
                 func_01ff9f88(&normal, &normal);
                 fx32 radius = cylinder->radius;
-                if (!func_0203d854(radius + func_0203d568(box, &normal, j), VEC_DotProduct_01ff9e6c(&normal, &delta), &normal, 0, &result)) {
+                if (!func_0203d854(radius + func_0203d568(box, &normal, (u8)j), VEC_DotProduct_01ff9e6c(&normal, &delta), &normal, 0, &result)) {
                     return FALSE;
                 }
             }

@@ -93,7 +93,7 @@ typedef struct SNDExChannel {
     void * callback_data;
     struct SNDExChannel * nextLink;
 } SNDExChannel;
-void func_0200ea4c(int playerNo, int varNo, s16 var);
+void func_0200ea4c(int playerNo, int varNo, int var);
 struct SNDExChannel;
 typedef struct {
     void * prevObject;
@@ -180,7 +180,7 @@ BOOL func_0201d898 (NNSSndHandle * handle, int varNo, s16 var)
 
     if (!NNS_SndHandleIsValid(handle)) return FALSE;
 
-    func_0200ea4c(handle->player->playerNo, varNo, var);
+    func_0200ea4c(handle->player->playerNo, varNo, (s16)var);
 
     return TRUE;
 }

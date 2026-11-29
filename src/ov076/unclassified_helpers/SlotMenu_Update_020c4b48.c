@@ -14,7 +14,7 @@ typedef struct SlotMenu {
 } SlotMenu;
 
 extern BOOL IsGlobalPackedBitSet_02027304(int bitIndex);
-extern BOOL AdvanceAnimationTracks_0202ef24(void *animation, int step);
+extern u16 AdvanceAnimationTracks_0202ef24(void *animation, int step);
 extern void SceneNode_Draw_01ffb12c(void *animation);
 extern void SetStatusPageAndCursor_020c2ca4(int page, int index);
 extern void func_ov039_020bc03c(int value);

@@ -51,7 +51,7 @@ typedef struct ListPanel {
 } ListPanel;
 
 extern void func_ov073_020c2e48(ListPanel *panel, int depth, ListNode **saved);
-extern void func_ov073_020c2f90(ListPanel *panel, u16 value, int screen, u16 y, u16 width, u16 tile, u16 palette);
+extern void func_ov073_020c2f90(ListPanel *panel, int value, int screen, int y, int width, u16 tile, int palette);
 extern void RefreshListRowColors_020c2dc4(ListPanel *panel);
 
 BOOL ExpandListRow_020c32a8(ListPanel *panel, int row)
@@ -90,9 +90,9 @@ BOOL ExpandListRow_020c32a8(ListPanel *panel, int row)
             entry = &rows->entries[i];
             if ((entry->y - 2) / 16 > selDepth) {
                 if (panel->rowStates[i] == 3) {
-                    func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, 1, 0xb);
+                    func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, 1, (u16)0xb);
                 } else {
-                    func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, baseTile + i * 0x18, 0xc);
+                    func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, baseTile + i * 0x18, (u16)0xc);
                 }
             }
         }
@@ -100,7 +100,7 @@ BOOL ExpandListRow_020c32a8(ListPanel *panel, int row)
             if ((saved[i] = panel->path[i]) != NULL) {
                 int child = saved[i]->childRow;
                 entry = &rows->entries[child];
-                func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, baseTile + child * 0x18, 0xc);
+                func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, baseTile + child * 0x18, (u16)0xc);
             }
         }
         for (i = 0; i < nodes->count; i++) {
@@ -122,7 +122,7 @@ BOOL ExpandListRow_020c32a8(ListPanel *panel, int row)
                         } else {
                             tile = baseTile + i * 0x18;
                         }
-                        func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, tile, 0xb);
+                        func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, tile, (u16)0xb);
                     }
                 }
                 break;
@@ -133,7 +133,7 @@ BOOL ExpandListRow_020c32a8(ListPanel *panel, int row)
             if ((entry->y - 2) / 16 <= (rows->entries[panel->selectedIndex].y - 2) / 16 && panel->locked == 0) {
                 palette = 10;
             }
-            func_ov073_020c2f90(panel, entry->value, panel->screen, entry->y, entry->width, baseTile + child * 0x18, palette);
+            func_ov073_020c2f90(panel, (u16)entry->value, panel->screen, (u16)entry->y, (u16)entry->width, baseTile + child * 0x18, (u16)palette);
         }
         if (panel->onChange != NULL) {
             panel->onChange();

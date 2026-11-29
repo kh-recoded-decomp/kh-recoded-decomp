@@ -23,7 +23,7 @@ extern EntryGroup *FindEntryGroupById_020a8810(int groupId);
 extern int *func_01ffb2f8(void *state, int track, int frame);
 extern void func_ov021_020a8844(VecFx32 *out, EntrySlot *slot);
 extern int func_ov001_02063a38(void);
-extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u16 flags);
+extern u32 SpawnSoundSlot_0204da8c(u32 owner, u32 kind, VecFx32 *position, u32 flags);
 
 void RestartEntrySlot_020a8d54(int groupId, int index, int soundOwner, int soundKind)
 {
@@ -58,5 +58,5 @@ void RestartEntrySlot_020a8d54(int groupId, int index, int soundOwner, int sound
     if (func_ov001_02063a38() != 4 && slot->anchorMode != 0) {
         flags |= 5;
     }
-    slot->soundHandle = SpawnSoundSlot_0204da8c(soundOwner, soundKind, &anchor, flags);
+    slot->soundHandle = SpawnSoundSlot_0204da8c(soundOwner, soundKind, &anchor, (u16)flags);
 }

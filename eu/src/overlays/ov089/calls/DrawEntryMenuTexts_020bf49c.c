@@ -49,7 +49,7 @@ extern u16 gEntryCarouselTitleFormat[];
 
 extern u16 *UpdateScreenWidgetLayer(int widget);
 extern void SetScreenLayerDirty(int layerId);
-extern u32 GetLanguageIndex(void);
+extern s16 GetLanguageIndex(void);
 extern void LoadPackedFileView(void *view, const char *path, BOOL fromTail);
 extern NNSG2dFont *GetMenuFont10(void);
 extern u32 GetMenuFont10s(void);

@@ -19,7 +19,7 @@ typedef struct Actor {
 
 extern const s16 data_0205356c[];
 
-extern int func_ov059_020cd0e4(Actor *actor);
+extern u16 func_ov059_020cd0e4(Actor *actor);
 extern void func_ov059_020c8908(VecFx32 *out, Actor *actor, int jointIndex);
 extern void MTX_RotZ33_01ff9258(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);

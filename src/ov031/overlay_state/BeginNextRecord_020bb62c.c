@@ -42,7 +42,7 @@ extern void func_ov031_020bbce8(void);
 extern s32 func_ov001_02063a4c(void);
 extern void SetFields30And34_020bc008(u32 a, u32 b);
 extern void ResetCameraUp_020bca50(s32 angle);
-extern void StartSlotLayoutAnimation_0207d3d8(int slot, u16 step);
+extern void StartSlotLayoutAnimation_0207d3d8(int slot, int step);
 extern void func_ov001_0207d440(int value);
 
 static inline void ApplyRecordCue(RecordCue *cue)
@@ -80,7 +80,7 @@ void BeginNextRecord_020bb62c(void)
     }
     if (record->layoutStep != 0) {
         g_activeState_020bc800->layoutCounter++;
-        StartSlotLayoutAnimation_0207d3d8(3, g_activeState_020bc800->layoutCounter);
+        StartSlotLayoutAnimation_0207d3d8(3, (u16)g_activeState_020bc800->layoutCounter);
         func_ov001_0207d440(1);
     }
 }

@@ -236,7 +236,7 @@ extern void Ov105_SetCommandArg(WMApiid id, WMCallbackFunc callback);
 extern void DC_InvalidateRange(void *addr, u32 size);
 extern void DC_StoreRange(void *addr, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
+extern void MI_CpuFill8(void *dst, u32 data, u32 size);
 #define WMi_CheckState(state) Ov105_WMi_CheckStateEx(1, (state))
 #define WM_CHECK_RESULT(res) if ((res) != WM_ERRCODE_SUCCESS) { return (res); }
 #define WM_SIZE_MP_DATA_MAX 512

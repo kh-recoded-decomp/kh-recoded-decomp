@@ -43,7 +43,7 @@ extern void ClearChoiceHighlight_020701a8(Scene *scene);
 extern void ProjectWorldToScreenFacing_0206fc54(const VecFx32 *world, int *x, int *y);
 extern void SelectListNodeOrFirst_020019b8(void *self, void *target);
 extern void Text_UploadTileBuffer_02001520(void *window);
-extern void FillBackgroundLayerRect_02001a60(void *window, u16 *dst, u16 x, u16 y, u8 palette);
+extern void FillBackgroundLayerRect_02001a60(void *window, u16 *dst, int x, int y, u8 palette);
 extern u32 func_01ff80d4(void);
 
 void ShowChoiceBalloonAtWorldPos_020725dc(const VecFx32 *worldPos, int lineIndex)
@@ -105,7 +105,7 @@ void ShowChoiceBalloonAtWorldPos_020725dc(const VecFx32 *worldPos, int lineIndex
     scene->highlightX = (u32)left - 1;
     SelectListNodeOrFirst_020019b8(window, scene->choiceLines[lineIndex]);
     Text_UploadTileBuffer_02001520(window);
-    FillBackgroundLayerRect_02001a60(window, tilemap, left, top, 0xf);
+    FillBackgroundLayerRect_02001a60(window, tilemap, (u16)left, (u16)top, 0xf);
     *(tilemap + (top - 1) * 32 + (left - 1)) = 0xf120;
     *(tilemap + (top - 1) * 32 + (left + window->width)) = 0xf122;
     *(tilemap + (top + window->height) * 32 + (left - 1)) = 0xf126;

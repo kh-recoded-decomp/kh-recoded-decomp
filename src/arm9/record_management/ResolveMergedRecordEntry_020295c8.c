@@ -25,7 +25,7 @@ extern int AcquireRecordSlot_02051d3c(int slot, int param);
 extern BOOL ReleaseRecordSlot_02051dfc(s32 slot);
 extern void func_02051c80(void);
 extern void func_02051cdc(void);
-extern int func_020520b8(u8 first, u8 second);
+extern int func_020520b8(int first, int second);
 extern s64 func_02023fc8(int dividend, int divisor);
 
 BOOL ResolveMergedRecordEntry_020295c8(int index, RecordEntry *entry, u32 *outValue)
@@ -81,10 +81,10 @@ BOOL ResolveMergedRecordEntry_020295c8(int index, RecordEntry *entry, u32 *outVa
     AcquireRecordSlot_02051d3c(0, 1);
     AcquireRecordSlot_02051d3c(5, 1);
 
-    mergedCategory = func_020520b8(first->category, second->category);
+    mergedCategory = func_020520b8((u8)first->category, (u8)second->category);
     if (mergedCategory == -1)
     {
-        mergedCategory = func_020520b8(second->category, first->category);
+        mergedCategory = func_020520b8((u8)second->category, (u8)first->category);
     }
     if (mergedCategory == -1)
     {

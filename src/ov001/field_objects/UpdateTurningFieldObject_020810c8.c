@@ -32,7 +32,7 @@ typedef struct FieldState {
 } FieldState;
 
 extern FieldState *data_ov001_020a0460;
-extern BOOL FieldObject_GetSavedValue_0207f9a8(TurnObject *object);
+extern u16 FieldObject_GetSavedValue_0207f9a8(TurnObject *object);
 extern BOOL func_ov001_02063838(void);
 extern BOOL func_ov001_02064490(void);
 extern BOOL IsLeadActorWithinRadius_02080e30(TurnObject *object);

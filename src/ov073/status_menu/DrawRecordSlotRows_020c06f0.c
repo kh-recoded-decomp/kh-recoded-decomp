@@ -82,7 +82,7 @@ extern const char data_ov073_020c41b4[];
 extern void func_0204f378(void *widgets, int index, int visible);
 extern void func_0204f204(void *widgets, int index, int frame);
 extern void func_0204f13c(void *widgets, int index, CellPos *pos);
-extern void func_ov027_020b8284(void *pool, PanelElement *element, u8 mode);
+extern void func_ov027_020b8284(void *pool, PanelElement *element, int mode);
 extern void func_ov027_020b822c(void *pool, PanelElement *element, s16 x, s16 y);
 extern void func_ov027_020b91c8(void *widgets, void *widget, const CellPos *pos, int mode);
 extern NNSG2dFont *func_ov039_020bc994(void);
@@ -202,7 +202,7 @@ void DrawRecordSlotRows_020c06f0(StatusMenu *menu, RecordPage *page)
             highlight = TRUE;
         }
         func_0204f378(widgets, page->cellsA[i], 1);
-        func_ov027_020b8284(pool, page->cursor, selectedRecord == row ? 7 : 3);
+        func_ov027_020b8284(pool, page->cursor, (u8)(selectedRecord == row ? 7 : 3));
         func_ov027_020b822c(pool, page->cursor, page->cursor->x - highlight * 2, page->cursor->y + i * 2);
         if (page->dragging) {
             if (row == selected) {

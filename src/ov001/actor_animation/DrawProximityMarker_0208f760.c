@@ -31,7 +31,7 @@ typedef struct {
     fx32 range;
 } MarkerOwner;
 
-extern int FindStageObjectByOwner_020995c4(int kind, int owner);
+extern u16 FindStageObjectByOwner_020995c4(int kind, int owner);
 extern MarkerRecord *GetStageObjectRecord_0209c0a0(u32 id);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
 extern fx32 FixedPointMultiply12_02006450(fx32 a, fx32 b);

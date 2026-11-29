@@ -56,7 +56,7 @@ extern int func_ov021_020a8ca0(TrackState *request, int groupId);
 extern void StopAndClearSoundEmitter_020a8e14(int group, int member);
 extern GroupMember *GetGroupMemberData_020a8eec(int group, int member);
 extern BOOL IsGroupMemberActive_020a8d1c(int group, int member);
-extern BOOL GetStageEventTargetInfo_02087960(u16 id, EventTargetInfo *info);
+extern BOOL GetStageEventTargetInfo_02087960(u32 id, EventTargetInfo *info);
 extern int Anim_GetFrame_0202f4a0(void *anim, int track);
 extern int func_0202f4b8(void *anim, int track);
 
@@ -82,7 +82,7 @@ void UpdateTargetEffect_020a0f60(EffectOwner *owner, int step)
             StopAndClearSoundEmitter_020a8e14(owner->hitGroup, 0);
             func_ov021_020a8ca0(&request, owner->hitGroup);
         }
-        if (member->state != 2 && owner->targetId >= 0 && GetStageEventTargetInfo_02087960(owner->targetId, &info)) {
+        if (member->state != 2 && owner->targetId >= 0 && GetStageEventTargetInfo_02087960((u16)owner->targetId, &info)) {
             position = info.position;
             position.y += 0x800;
             member->position = position;

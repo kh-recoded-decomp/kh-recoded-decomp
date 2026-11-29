@@ -78,7 +78,7 @@ typedef struct TriggerActor {
     u16 unk_3A8;
 } TriggerActor;
 
-extern TriggerActor *func_ov001_0209c040(s16 groupId);
+extern TriggerActor *func_ov001_0209c040(int groupId);
 extern TriggerTarget *GetStageObjectHandle_0209c0c4(u32 id);
 extern TriggerParams *GetLargeTableEntry_0209c30c(u32 index);
 extern u32 func_ov001_0209c584(u32 mask);
@@ -95,7 +95,7 @@ extern u16 RunGroupScriptSlot_020925d8(TriggerActor *leader, int slot);
 
 int UpdateProximityTrigger_02093660(ProximityCommand *command)
 {
-    TriggerActor *actor = func_ov001_0209c040(command->groupId);
+    TriggerActor *actor = func_ov001_0209c040((s16)command->groupId);
     TriggerTarget *target = GetStageObjectHandle_0209c0c4(command->targetId);
     TriggerParams *params = GetLargeTableEntry_0209c30c(target->paramIndex);
     u32 wasOutOfRange = command->playerOutOfRange;

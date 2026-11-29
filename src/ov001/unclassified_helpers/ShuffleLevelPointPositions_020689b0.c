@@ -17,7 +17,14 @@ typedef struct LevelTableHolder {
 } LevelTableHolder;
 
 extern LevelTableHolder *data_ov001_020a0470;
+#if defined(__MWERKS__)
 extern u32 func_0202a9d0(u16 range);
+#define func_0202a9d0Narrow func_0202a9d0
+#else
+extern u32 func_0202a9d0(unsigned int range);
+/* The conversions the CodeWarrior prototype makes at each call. */
+#define func_0202a9d0Narrow(a0) func_0202a9d0((u16)(a0))
+#endif
 
 void ShuffleLevelPointPositions_020689b0(int count, const int *indices)
 {
@@ -35,7 +42,7 @@ void ShuffleLevelPointPositions_020689b0(int count, const int *indices)
     }
     for (pass = 0; pass < 4; pass++) {
         for (i = 0; i < count; i++) {
-            j = func_0202a9d0(count);
+            j = func_0202a9d0Narrow(count);
             if (j != i) {
                 swap = order[i];
                 order[i] = order[j];

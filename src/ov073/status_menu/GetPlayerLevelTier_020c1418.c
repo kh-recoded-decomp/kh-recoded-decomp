@@ -16,7 +16,11 @@ typedef struct TierThresholds {
 
 extern SaveData *data_0205fe0c;
 extern const TierThresholds data_ov073_020c4090;
+#if defined(__MWERKS__)
 extern u8 GetCtxModeByte_02068084(void);
+#else
+extern s8 GetCtxModeByte_02068084();
+#endif
 extern BOOL func_ov001_020645c8(int flagId);
 extern PlayerStats *func_020505a8(void);
 

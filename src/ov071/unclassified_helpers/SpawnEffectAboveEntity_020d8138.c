@@ -3,7 +3,7 @@
 #include "nitro/fx.h"
 
 extern const s16 data_0205356c[];
-extern int GetLinkedAngleOffset_020ceb7c(int entity);
+extern u16 GetLinkedAngleOffset_020ceb7c(int entity);
 extern VecFx32 *func_ov052_020ceb54(int entity);
 extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
 extern void MTX_MultVec33_01ff9404(const VecFx32 *vec, const MtxFx33 *mtx, VecFx32 *dst);

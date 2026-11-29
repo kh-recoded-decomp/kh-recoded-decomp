@@ -27,27 +27,27 @@ typedef struct {
 
 extern const RangeTable data_ov015_0207a1c8;
 
-extern unsigned int func_0202a9d0(u16 range);
+extern unsigned int func_0202a9d0(unsigned int range);
 extern RecordD *GetRecordTableDEntry_02052280(s32 index);
 extern u16 *CopyWideStringBounded_020663d0(u16 *dst, const u16 *src, int maxLength);
 extern void FillCategoryRecords_02069e8c(void *dest, void *preset);
 
 void GenerateRandomProfile_02072dd8(PlayerProfile *profile, BOOL fillSlots) {
     RangeTable ranges = data_ov015_0207a1c8;
-    int recordId = func_0202a9d0(0x32) + 0x32;
+    int recordId = func_0202a9d0((u16)0x32) + 0x32;
     RecordD *record = GetRecordTableDEntry_02052280(recordId);
     int i;
 
     CopyWideStringBounded_020663d0(profile->name, record->name, 10);
     CopyWideStringBounded_020663d0(profile->title, record->title, 0x1a);
-    if (func_0202a9d0(1000) < 10) {
+    if (func_0202a9d0((u16)1000) < 10) {
         profile->rare = 1;
     }
-    profile->classId = func_0202a9d0(6);
-    profile->level = func_0202a9d0(0x1e);
-    profile->rank = func_0202a9d0(ranges.values[profile->classId]);
-    profile->style = func_0202a9d0(6);
-    profile->emblem = func_0202a9d0(9);
+    profile->classId = func_0202a9d0((u16)6);
+    profile->level = func_0202a9d0((u16)0x1e);
+    profile->rank = func_0202a9d0((u16)ranges.values[profile->classId]);
+    profile->style = func_0202a9d0((u16)6);
+    profile->emblem = func_0202a9d0((u16)9);
     FillCategoryRecords_02069e8c(profile, NULL);
     profile->valid = 1;
     if (fillSlots) {

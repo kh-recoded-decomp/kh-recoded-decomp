@@ -17,7 +17,7 @@ typedef struct {
 
 extern SceneHolder data_ov001_020a04a4;
 extern const AnimIdTable data_ov001_0209dbdc;
-extern void *FindActiveRecordById_020b8184(void *pool, u16 recordId);
+extern void *FindActiveRecordById_020b8184(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback_020b8210(void *pool, void *record);
 extern void InvokeCallback40_020b8268(void *pool, void *record);
 
@@ -30,9 +30,9 @@ void SetSceneAnimState_02072fc4(int state)
     if (state != scene->animState) {
         scene->animState = state;
         if (state <= -1) {
-            InvokeCallback40_020b8268(pool, FindActiveRecordById_020b8184(pool, table.ids[0]));
+            InvokeCallback40_020b8268(pool, FindActiveRecordById_020b8184(pool, (u16)table.ids[0]));
             return;
         }
-        TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, table.ids[state]));
+        TagTracker_InvokeCallback_020b8210(pool, FindActiveRecordById_020b8184(pool, (u16)table.ids[state]));
     }
 }

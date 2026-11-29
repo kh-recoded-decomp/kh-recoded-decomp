@@ -17,7 +17,7 @@ extern BOOL IsGlobalBit0Set_020632ac(void);
 extern void PlaySoundEffect_0204d924(int bank, int id);
 extern void ChangeMenuState(int result);
 extern u16 *func_ov002_02062000(void);
-extern void func_ov027_020b8ca8(void *menu, u16 entry);
+extern void func_ov027_020b8ca8(void *menu, int entry);
 extern int func_ov027_020b90a4(void *menu, int index);
 extern void func_ov027_020b96e4(void *menu, int handle);
 extern void SetEntrySlotsVisible_020b9580(void *menu, int handle, int visible);
@@ -46,7 +46,7 @@ void UpdateSaveMenuState(void)
         }
         switch (data_ov002_0206c464->selection) {
         case 0:
-            func_ov027_020b8ca8(data_ov002_0206c464->menu, *func_ov002_02062000());
+            func_ov027_020b8ca8(data_ov002_0206c464->menu, (u16)(*func_ov002_02062000()));
             break;
         case 1:
             PlaySoundEffect_0204d924(2, 1);

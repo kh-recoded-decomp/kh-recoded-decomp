@@ -45,7 +45,7 @@ typedef struct ImageManager {
 } ImageManager;
 
 extern int FindFreeElementIndex(ImageManager *manager);
-extern void MI_CpuFill8(void *destination, u8 value, u32 size);
+extern void MI_CpuFill8(void *destination, u32 value, u32 size);
 extern void NNS_G2dInitImageProxy(ImageProxy *proxy);
 extern void NNS_G2dInitImagePaletteProxy(ImagePaletteProxy *proxy);
 extern void DispObj_LoadImage(ImageManager *manager, int fileId, ImageEntry *image);
@@ -59,7 +59,7 @@ int CreateImageEntry(ImageManager *manager, int fileId)
     int index = FindFreeElementIndex(manager);
     entry = &manager->entries[index];
 
-    MI_CpuFill8(entry, 0, sizeof(*entry));
+    MI_CpuFill8(entry, (u8)0, sizeof(*entry));
     entry->active = TRUE;
     NNS_G2dInitImageProxy(&entry->image);
     NNS_G2dInitImagePaletteProxy(&entry->palette);
