@@ -45,11 +45,74 @@ extern fx32 Square_0203f268(fx32 value);
 extern VecFx32 DivideVecFx32_0203f2b0(const VecFx32 *v, fx32 divisor);
 extern fx32 FX_DivQ27_0203f4d8(fx32 numer, fx32 denom);
 extern VecFx32 ScaleVecFx32_0203f4fc(const VecFx32 *v, fx32 scale);
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern VecFx32 ComputeNormalizedCross_0203f548(const VecFx32 *v);
+#define ComputeNormalizedCross_0203f548Value ComputeNormalizedCross_0203f548
+#else
+extern void ComputeNormalizedCross_0203f548(VecFx32 *out, const VecFx32 *v);
+static inline VecFx32 ComputeNormalizedCross_0203f548Value(const VecFx32 *v)
+{
+    VecFx32 out;
+
+    ComputeNormalizedCross_0203f548(&out, v);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 NormalizeVec_0203f580(const VecFx32 *src);
+#define NormalizeVec_0203f580Value NormalizeVec_0203f580
+#else
+extern void NormalizeVec_0203f580(VecFx32 *out, const VecFx32 *src);
+static inline VecFx32 NormalizeVec_0203f580Value(const VecFx32 *src)
+{
+    VecFx32 out;
+
+    NormalizeVec_0203f580(&out, src);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 GetSegmentDirection_0203f950(const CollisionCylinder *cylinder);
+#define GetSegmentDirection_0203f950Value GetSegmentDirection_0203f950
+#else
+extern void GetSegmentDirection_0203f950(VecFx32 *out, const CollisionCylinder *cylinder);
+static inline VecFx32 GetSegmentDirection_0203f950Value(const CollisionCylinder *cylinder)
+{
+    VecFx32 out;
+
+    GetSegmentDirection_0203f950(&out, cylinder);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 AddVecFx32Into_0203f980(const VecFx32 *a, const VecFx32 *b);
+#define AddVecFx32Into_0203f980Value AddVecFx32Into_0203f980
+#else
+extern void AddVecFx32Into_0203f980(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 AddVecFx32Into_0203f980Value(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    AddVecFx32Into_0203f980(&out, a, b);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 NegateVecFx32Into_0203f9b0(const VecFx32 *src);
+#define NegateVecFx32Into_0203f9b0Value NegateVecFx32Into_0203f9b0
+#else
+extern void NegateVecFx32Into_0203f9b0(VecFx32 *out, const VecFx32 *src);
+static inline VecFx32 NegateVecFx32Into_0203f9b0Value(const VecFx32 *src)
+{
+    VecFx32 out;
+
+    NegateVecFx32Into_0203f9b0(&out, src);
+    return out;
+}
+#endif
 extern s32 Min_0203f9e0(s32 a, s32 b);
 extern fx32 Hypot_0203f9ec(fx32 a, fx32 b);
 extern fx32 NormalizeVec2Fx32_0204a3e4(Vec2Fx32 *vec);
@@ -66,7 +129,7 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
 #endif
     CollisionSphere *sphere = sphereRef->sphere;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
-    VecFx32 axis = GetSegmentDirection_0203f950(cylinder);
+    VecFx32 axis = GetSegmentDirection_0203f950Value(cylinder);
     fx32 length = func_01ffaff4(&axis, &axis);
     fx32 dotCenter = VEC_DotProduct_01ff9e6c(&axis, &sphere->center);
     fx32 dotStart = VEC_DotProduct_01ff9e6c(&axis, &cylinder->start);
@@ -78,10 +141,10 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
         return FALSE;
     }
 #if defined(__MWERKS__)
-    toCenter = AddVecFx32Into_0203f980(&cylinder->start, &ScaleVecFx32_0203f4fc(&axis, dotCenter - dotStart));
+    toCenter = AddVecFx32Into_0203f980Value(&cylinder->start, &ScaleVecFx32_0203f4fc(&axis, dotCenter - dotStart));
 #else
     portResult0 = ScaleVecFx32_0203f4fc(&axis, dotCenter - dotStart);
-    toCenter = AddVecFx32Into_0203f980(&cylinder->start, &portResult0);
+    toCenter = AddVecFx32Into_0203f980Value(&cylinder->start, &portResult0);
 #endif
     VEC_Subtract_01ff9e3c(&toCenter, &sphere->center, &toCenter);
     sqDistance = Vec_DotSelf_0203f258(&toCenter);
@@ -100,7 +163,7 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
                 }
             } else {
                 hit->depth = radiusSum;
-                hit->normal = ComputeNormalizedCross_0203f548(&axis);
+                hit->normal = ComputeNormalizedCross_0203f548Value(&axis);
             }
             hit->kind = 3;
             hit->time = FX_DivQ27_0203f4d8(dotCenter - dotStart, length);
@@ -123,7 +186,7 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
                         hit->normal = axis;
                         hit->time = 0x8000000;
                     } else {
-                        hit->normal = NegateVecFx32Into_0203f9b0(&axis);
+                        hit->normal = NegateVecFx32Into_0203f9b0Value(&axis);
                         hit->time = 0;
                     }
                     hit->kind = 0;
@@ -153,9 +216,9 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
                             edge.y = capDistance;
                             NormalizeVec2Fx32_0204a3e4(&edge);
 #if defined(__MWERKS__)
-                            hit->normal = ScaleVecFx32_0203f4fc(&NormalizeVec_0203f580(&toCenter), -edge.x);
+                            hit->normal = ScaleVecFx32_0203f4fc(&NormalizeVec_0203f580Value(&toCenter), -edge.x);
 #else
-                            portResult1 = NormalizeVec_0203f580(&toCenter);
+                            portResult1 = NormalizeVec_0203f580Value(&toCenter);
                             hit->normal = ScaleVecFx32_0203f4fc(&portResult1, -edge.x);
 #endif
                             if (distEnd < distStart) {
@@ -183,7 +246,7 @@ BOOL TestSphereAgainstCylinder_0203f658(SphereShapeRef *sphereRef, CylinderShape
                             if (distEnd < distStart) {
                                 hit->normal = axis;
                             } else {
-                                hit->normal = NegateVecFx32Into_0203f9b0(&axis);
+                                hit->normal = NegateVecFx32Into_0203f9b0Value(&axis);
                             }
                         } else {
                             return TRUE;

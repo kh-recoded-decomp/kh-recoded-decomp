@@ -32,7 +32,22 @@ typedef struct SweepResult {
     u8 pad_33;
 } SweepResult;
 
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern SweepResult func_02047cec(void);
+#define func_02047cecValue func_02047cec
+#else
+extern void func_02047cec(SweepResult *out);
+static inline SweepResult func_02047cecValue(void)
+{
+    SweepResult out;
+
+    func_02047cec(&out);
+    return out;
+}
+#endif
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern fx32 GetProjectedInterval_0203d774(CollisionPolygon *shape, const VecFx32 *axis, fx32 *center);
 extern BOOL SweepIntervalOnAxis_0204774c(fx32 extent, fx32 distance, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
@@ -49,7 +64,7 @@ static inline VecFx32 NormalizedVec(const VecFx32 *vec)
 
 BOOL SweepPolygonAgainstPolygon_02048e18(CollisionPolygon **refA, CollisionPolygon **refB, void *contact, u32 flags, const VecFx32 *velocity)
 {
-    SweepResult result = func_02047cec();
+    SweepResult result = func_02047cecValue();
     CollisionPolygon *polygons[2];
     CollisionPolygon *polyA;
     CollisionPolygon *polyB;

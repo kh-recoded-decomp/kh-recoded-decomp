@@ -133,7 +133,22 @@ extern int UpdatePatrolIdle_02083e70(PatrolObject *object);
 extern void FieldObject_AdvanceRandomVariant_020846a4(PatrolObject *object);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void ScaleVecHighShift_0204a640(VecFx32 *vec, s32 scale);
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern CollisionShape MakeSphereShape_0203ad14(Sphere *sphere, const VecFx32 *center, fx32 radius);
+#define MakeSphereShape_0203ad14Value MakeSphereShape_0203ad14
+#else
+extern void MakeSphereShape_0203ad14(CollisionShape *out, Sphere *sphere, const VecFx32 *center, fx32 radius);
+static inline CollisionShape MakeSphereShape_0203ad14Value(Sphere *sphere, const VecFx32 *center, fx32 radius)
+{
+    CollisionShape out;
+
+    MakeSphereShape_0203ad14(&out, sphere, center, radius);
+    return out;
+}
+#endif
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, QueryFilter *filter);
 extern SweepHit *SweepWorldCollision_020364a0(CollisionQuery *query);
@@ -244,7 +259,7 @@ static inline void SetSweepDeltaValue(SweptShape *sweep, VecFx32 delta)
 
 static inline CollisionShape BuildSphere(Sphere *sphere, const VecFx32 *center, fx32 radius)
 {
-    return MakeSphereShape_0203ad14(sphere, center, radius);
+    return MakeSphereShape_0203ad14Value(sphere, center, radius);
 }
 
 int UpdatePatrolMove_02083f9c(PatrolObject *object)
@@ -346,7 +361,7 @@ int UpdatePatrolMove_02083f9c(PatrolObject *object)
                 }
                 if (!zero) {
                     delta = ScaledCopy(&object->heading, 0x3000);
-                    shape.shape = MakeSphereShape_0203ad14(&selfSphere, &object->position, 0x800);
+                    shape.shape = MakeSphereShape_0203ad14Value(&selfSphere, &object->position, 0x800);
                     shape.delta = delta;
                     OffsetBoxByDelta_0203ac70(&shape.shape.bounds, &shape.sweptBounds, &shape.delta);
                     moverShape = shape;

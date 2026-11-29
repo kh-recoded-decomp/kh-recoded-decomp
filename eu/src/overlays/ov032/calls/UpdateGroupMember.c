@@ -54,7 +54,22 @@ extern void SpawnSoundSlot(int bank, int soundId, VecFx32 *position, int flags);
 extern void AdvanceGroupSettleCounter(GroupObject *object);
 extern BOOL PushGroupFromPlayer(GroupObject *object);
 extern int GetRemainingRowSpan(GroupObject *object);
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern VecFx32 StepTowardGroundTarget(GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position);
+#define StepTowardGroundTargetValue StepTowardGroundTarget
+#else
+extern void StepTowardGroundTarget(VecFx32 *out, GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position);
+static inline VecFx32 StepTowardGroundTargetValue(GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position)
+{
+    VecFx32 out;
+
+    StepTowardGroundTarget(&out, object, group, work, offset, position);
+    return out;
+}
+#endif
 extern BOOL SnapPositionToGround(VecFx32 *position, VecFx32 *velocity, VecFx32 *out, fx32 radius);
 extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void SteerMemberToFormationSlot(GroupObject *object, s32 *mask);
@@ -108,7 +123,7 @@ int UpdateGroupMember(GroupObject *object)
             }
         } else {
             VecFx32 offset = group->memberOffsets[GetRemainingRowSpan(object)];
-            work->moveDelta = StepTowardGroundTarget(object, group, work, &offset, &object->position);
+            work->moveDelta = StepTowardGroundTargetValue(object, group, work, &offset, &object->position);
         }
         break;
     case 9:

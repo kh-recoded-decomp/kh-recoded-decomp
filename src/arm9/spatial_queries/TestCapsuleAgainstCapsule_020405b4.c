@@ -29,13 +29,88 @@ typedef struct Vec2Fx32 {
 extern BOOL func_02040ca4(CollisionBody *bodyA, CollisionBody *bodyB, CollisionHit *hit, u32 flags);
 extern BOOL IsWithinDelta16_02040acc(fx32 a, fx32 b);
 extern BOOL IsNotWithinDelta16_02040c8c(int a, int b);
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern VecFx32 SubtractVecFx32Into_0203f4a8(const VecFx32 *a, const VecFx32 *b);
+#define SubtractVecFx32Into_0203f4a8Value SubtractVecFx32Into_0203f4a8
+#else
+extern void SubtractVecFx32Into_0203f4a8(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 SubtractVecFx32Into_0203f4a8Value(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    SubtractVecFx32Into_0203f4a8(&out, a, b);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 ComputeVectorRejection_02040aec(const VecFx32 *v, const VecFx32 *axis);
+#define ComputeVectorRejection_02040aecValue ComputeVectorRejection_02040aec
+#else
+extern void ComputeVectorRejection_02040aec(VecFx32 *out, const VecFx32 *v, const VecFx32 *axis);
+static inline VecFx32 ComputeVectorRejection_02040aecValue(const VecFx32 *v, const VecFx32 *axis)
+{
+    VecFx32 out;
+
+    ComputeVectorRejection_02040aec(&out, v, axis);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 ComputeCrossProduct_02040500(const VecFx32 *a, const VecFx32 *b);
+#define ComputeCrossProduct_02040500Value ComputeCrossProduct_02040500
+#else
+extern void ComputeCrossProduct_02040500(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 ComputeCrossProduct_02040500Value(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    ComputeCrossProduct_02040500(&out, a, b);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 CrossNormalized_0203fffc(const VecFx32 *a, const VecFx32 *b);
+#define CrossNormalized_0203fffcValue CrossNormalized_0203fffc
+#else
+extern void CrossNormalized_0203fffc(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 CrossNormalized_0203fffcValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    CrossNormalized_0203fffc(&out, a, b);
+    return out;
+}
+#endif
 extern VecFx32 ScaleVecFx32_0203f4fc(const VecFx32 *v, fx32 scale);
+#if defined(__MWERKS__)
 extern VecFx32 MultAddVecFx32Out_02040c58(fx32 scale, const VecFx32 *v, const VecFx32 *add);
+#define MultAddVecFx32Out_02040c58Value MultAddVecFx32Out_02040c58
+#else
+extern void MultAddVecFx32Out_02040c58(VecFx32 *out, fx32 scale, const VecFx32 *v, const VecFx32 *add);
+static inline VecFx32 MultAddVecFx32Out_02040c58Value(fx32 scale, const VecFx32 *v, const VecFx32 *add)
+{
+    VecFx32 out;
+
+    MultAddVecFx32Out_02040c58(&out, scale, v, add);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 ApplySignToVecFx32_02040c0c(const VecFx32 *v, int sign);
+#define ApplySignToVecFx32_02040c0cValue ApplySignToVecFx32_02040c0c
+#else
+extern void ApplySignToVecFx32_02040c0c(VecFx32 *out, const VecFx32 *v, int sign);
+static inline VecFx32 ApplySignToVecFx32_02040c0cValue(const VecFx32 *v, int sign)
+{
+    VecFx32 out;
+
+    ApplySignToVecFx32_02040c0c(&out, v, sign);
+    return out;
+}
+#endif
 extern fx32 func_01ffaff4(VecFx32 *src, VecFx32 *dst);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void NegateVecFx32_0204aa40(VecFx32 *vec);
@@ -97,17 +172,17 @@ fallback:
 
         lenB = capB->length;
         if (IsWithinDelta16_02040acc(capA->length, lenA)) {
-            dirA = SubtractVecFx32Into_0203f4a8(&capA->base, &capB->base);
-            dirA = ComputeVectorRejection_02040aec(&dirA, &dirB);
+            dirA = SubtractVecFx32Into_0203f4a8Value(&capA->base, &capB->base);
+            dirA = ComputeVectorRejection_02040aecValue(&dirA, &dirB);
             func_01ffaff4(&dirA, &dirA);
         } else {
             lenA = capA->length;
         }
         if (AbsDotProduct_0204a96c(&dirA, &dirB) < 0xff0) {
-            normal = CrossNormalized_0203fffc(&dirB, &dirA);
+            normal = CrossNormalized_0203fffcValue(&dirB, &dirA);
         } else {
-            normal = SubtractVecFx32Into_0203f4a8(&capA->base, &capB->base);
-            normal = ComputeVectorRejection_02040aec(&normal, &dirB);
+            normal = SubtractVecFx32Into_0203f4a8Value(&capA->base, &capB->base);
+            normal = ComputeVectorRejection_02040aecValue(&normal, &dirB);
             func_01ffaff4(&normal, &normal);
         }
         dist = VEC_DotProduct_01ff9e6c(&normal, &capA->base) - VEC_DotProduct_01ff9e6c(&normal, &capB->base);
@@ -116,8 +191,8 @@ fallback:
             return FALSE;
         }
         {
-            VecFx32 side = ComputeCrossProduct_02040500(&normal, &dirB);
-            VecFx32 relPos = SubtractVecFx32Into_0203f4a8(&capA->base, &capB->base);
+            VecFx32 side = ComputeCrossProduct_02040500Value(&normal, &dirB);
+            VecFx32 relPos = SubtractVecFx32Into_0203f4a8Value(&capA->base, &capB->base);
             Vec2Fx32 p = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&relPos, &dirB), VEC_DotProduct_01ff9e6c(&relPos, &side));
             Vec2Fx32 d = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&dirA, &dirB), VEC_DotProduct_01ff9e6c(&dirA, &side));
             BOOL crosses;
@@ -152,11 +227,11 @@ fallback:
                 if (depth < edge) {
                     hit->depth = depth;
                     if (crosses) {
-                        hit->normal = ApplySignToVecFx32_02040c0c(&normal, Sign_0203f240(dist));
+                        hit->normal = ApplySignToVecFx32_02040c0cValue(&normal, Sign_0203f240(dist));
                         hit->kind = 0;
                     } else {
                         hit->normal = ScaleVecFx32_0203f4fc(&normal, dist);
-                        hit->normal = MultAddVecFx32Out_02040c58(q.y, &side, &hit->normal);
+                        hit->normal = MultAddVecFx32Out_02040c58Value(q.y, &side, &hit->normal);
                         func_01ff9f88(&hit->normal, &hit->normal);
                         hit->kind = 2;
                         if (flags & 1) {
@@ -165,7 +240,7 @@ fallback:
                     }
                 } else {
                     hit->depth = edge;
-                    hit->normal = ApplySignToVecFx32_02040c0c(&dirB, Sign_0203f240(q.x - lenB / 2));
+                    hit->normal = ApplySignToVecFx32_02040c0cValue(&dirB, Sign_0203f240(q.x - lenB / 2));
                     hit->kind = 0;
                     if (flags & 1) {
                         NegateVecFx32_0204aa40(&hit->normal);
@@ -188,14 +263,14 @@ fallback:
                             if (hit != NULL) {
                                 if (crosses) {
                                     hit->depth = capB->radius - absDist;
-                                    hit->normal = ApplySignToVecFx32_02040c0c(&normal, Sign_0203f240(dist));
+                                    hit->normal = ApplySignToVecFx32_02040c0cValue(&normal, Sign_0203f240(dist));
                                     hit->kind = 0;
                                 } else {
                                     Vec2Fx32 q = ScaleAddVec2Fx32_02040b44(lenA, &d, &p);
 
                                     hit->depth = capB->radius - FX_Div_0203f9ec(q.y, dist);
                                     hit->normal = ScaleVecFx32_0203f4fc(&normal, dist);
-                                    hit->normal = MultAddVecFx32Out_02040c58(q.y, &side, &hit->normal);
+                                    hit->normal = MultAddVecFx32Out_02040c58Value(q.y, &side, &hit->normal);
                                     func_01ff9f88(&hit->normal, &hit->normal);
                                     hit->kind = 2;
                                 }
@@ -222,7 +297,7 @@ fallback:
                         if (hit != NULL) {
                             dirX = d.x;
                             hit->depth = FixedPointMultiply12(lenA, Abs_0203f228(dirX)) - Abs_0203f228(px);
-                            hit->normal = ApplySignToVecFx32_02040c0c(&dirB, -Sign_0203f240(dirX));
+                            hit->normal = ApplySignToVecFx32_02040c0cValue(&dirB, -Sign_0203f240(dirX));
                             hit->kind = 0;
                             if (flags & 1) {
                                 NegateVecFx32_0204aa40(&hit->normal);

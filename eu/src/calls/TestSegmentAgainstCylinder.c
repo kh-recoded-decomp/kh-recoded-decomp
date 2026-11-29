@@ -27,17 +27,128 @@ extern fx32 VEC_Mag(const VecFx32 *v);
 extern fx32 VEC_NormalizeLength(VecFx32 *src, VecFx32 *dst);
 extern fx32 ComputeDirectionalExtent(const CollisionCylinder *cylinder, const VecFx32 *dirA, s32 majorExtent, const VecFx32 *dirB);
 extern void WritePenetrationContact(const PenetrationResult *result, void *contact, u32 flags);
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern VecFx32 SubtractVecFx32Into(const VecFx32 *a, const VecFx32 *b);
+#define SubtractVecFx32IntoValue SubtractVecFx32Into
+#else
+extern void SubtractVecFx32Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 SubtractVecFx32IntoValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    SubtractVecFx32Into(&out, a, b);
+    return out;
+}
+#endif
 extern BOOL IsNearOrigin(const VecFx32 *vec);
+#if defined(__MWERKS__)
 extern VecFx32 NormalizeVectorInto(const VecFx32 *src);
+#define NormalizeVectorIntoValue NormalizeVectorInto
+#else
+extern void NormalizeVectorInto(VecFx32 *out, const VecFx32 *src);
+static inline VecFx32 NormalizeVectorIntoValue(const VecFx32 *src)
+{
+    VecFx32 out;
+
+    NormalizeVectorInto(&out, src);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 AddVecFx32Into(const VecFx32 *a, const VecFx32 *b);
+#define AddVecFx32IntoValue AddVecFx32Into
+#else
+extern void AddVecFx32Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 AddVecFx32IntoValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    AddVecFx32Into(&out, a, b);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 NegateVecFx32Into(const VecFx32 *src);
+#define NegateVecFx32IntoValue NegateVecFx32Into
+#else
+extern void NegateVecFx32Into(VecFx32 *out, const VecFx32 *src);
+static inline VecFx32 NegateVecFx32IntoValue(const VecFx32 *src)
+{
+    VecFx32 out;
+
+    NegateVecFx32Into(&out, src);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern PenetrationResult InitMaxDistanceHit(void);
+#define InitMaxDistanceHitValue InitMaxDistanceHit
+#else
+extern void InitMaxDistanceHit(PenetrationResult *out);
+static inline PenetrationResult InitMaxDistanceHitValue(void)
+{
+    PenetrationResult out;
+
+    InitMaxDistanceHit(&out);
+    return out;
+}
+#endif
 extern BOOL TestSignedSeparatingAxis(fx32 extent, const VecFx32 *delta, const VecFx32 *axis, u8 featureId, PenetrationResult *result);
+#if defined(__MWERKS__)
 extern VecFx32 GetSegmentHalfDelta(const CollisionCylinder *cylinder);
+#define GetSegmentHalfDeltaValue GetSegmentHalfDelta
+#else
+extern void GetSegmentHalfDelta(VecFx32 *out, const CollisionCylinder *cylinder);
+static inline VecFx32 GetSegmentHalfDeltaValue(const CollisionCylinder *cylinder)
+{
+    VecFx32 out;
+
+    GetSegmentHalfDelta(&out, cylinder);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 ComputeCrossProduct(const VecFx32 *a, const VecFx32 *b);
+#define ComputeCrossProductValue ComputeCrossProduct
+#else
+extern void ComputeCrossProduct(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 ComputeCrossProductValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    ComputeCrossProduct(&out, a, b);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 ComputeVectorRejection(const VecFx32 *v, const VecFx32 *axis);
+#define ComputeVectorRejectionValue ComputeVectorRejection
+#else
+extern void ComputeVectorRejection(VecFx32 *out, const VecFx32 *v, const VecFx32 *axis);
+static inline VecFx32 ComputeVectorRejectionValue(const VecFx32 *v, const VecFx32 *axis)
+{
+    VecFx32 out;
+
+    ComputeVectorRejection(&out, v, axis);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 GetSegmentHalfDirection(const CollisionCylinder *cylinder);
+#define GetSegmentHalfDirectionValue GetSegmentHalfDirection
+#else
+extern void GetSegmentHalfDirection(VecFx32 *out, const CollisionCylinder *cylinder);
+static inline VecFx32 GetSegmentHalfDirectionValue(const CollisionCylinder *cylinder)
+{
+    VecFx32 out;
+
+    GetSegmentHalfDirection(&out, cylinder);
+    return out;
+}
+#endif
 extern void SetCollisionTestVectorComponents(VecFx32 *out, fx32 x, fx32 y, fx32 z);
 extern fx32 AbsDotProduct(const VecFx32 *a, const VecFx32 *b);
 extern void GetPerpendicularVector(VecFx32 *out, const VecFx32 *v);
@@ -55,23 +166,23 @@ BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *
     CollisionCylinder *segment = segmentRef->cylinder;
     CollisionCylinder *cylinder = cylinderRef->cylinder;
     BOOL isCapsule = cylinderRef->kind == 3;
-    PenetrationResult result = InitMaxDistanceHit();
+    PenetrationResult result = InitMaxDistanceHitValue();
     VecFx32 segmentCenter = AverageVecs(2, &segment->start, &segment->end);
     VecFx32 cylinderCenter = AverageVecs(2, &cylinder->start, &cylinder->end);
-    VecFx32 delta = SubtractVecFx32Into(&segmentCenter, &cylinderCenter);
+    VecFx32 delta = SubtractVecFx32IntoValue(&segmentCenter, &cylinderCenter);
     VecFx32 normal;
-    VecFx32 segmentHalf = GetSegmentHalfDelta(segment);
-    VecFx32 cylinderHalf = GetSegmentHalfDirection(cylinder);
-    VecFx32 cross = ComputeCrossProduct(&segmentHalf, &cylinderHalf);
+    VecFx32 segmentHalf = GetSegmentHalfDeltaValue(segment);
+    VecFx32 cylinderHalf = GetSegmentHalfDirectionValue(cylinder);
+    VecFx32 cross = ComputeCrossProductValue(&segmentHalf, &cylinderHalf);
     BOOL parallel = IsNearOrigin(&cross);
     u8 i;
 
     if (parallel) {
 #if defined(__MWERKS__)
-        normal = ComputeVectorRejection(&delta, &NormalizeVectorInto(&segmentHalf));
+        normal = ComputeVectorRejectionValue(&delta, &NormalizeVectorIntoValue(&segmentHalf));
 #else
-        portResult0 = NormalizeVectorInto(&segmentHalf);
-        normal = ComputeVectorRejection(&delta, &portResult0);
+        portResult0 = NormalizeVectorIntoValue(&segmentHalf);
+        normal = ComputeVectorRejectionValue(&delta, &portResult0);
 #endif
         if (IsNearOrigin(&normal)) {
             GetPerpendicularVector(&normal, &segmentHalf);
@@ -101,22 +212,22 @@ BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *
                 VecFx32 *otherHalf = halves[(u8)(i ^ 1)];
                 fx32 extent;
 #if defined(__MWERKS__)
-                VecFx32 toNear = ComputeVectorRejection(&AddVecFx32Into(&delta, &NegateVecFx32Into(otherHalf)), axis);
+                VecFx32 toNear = ComputeVectorRejectionValue(&AddVecFx32IntoValue(&delta, &NegateVecFx32IntoValue(otherHalf)), axis);
 #else
-                portResult1 = NegateVecFx32Into(otherHalf);
-                portResult2 = AddVecFx32Into(&delta, &portResult1);
-                VecFx32 toNear = ComputeVectorRejection(&portResult2, axis);
+                portResult1 = NegateVecFx32IntoValue(otherHalf);
+                portResult2 = AddVecFx32IntoValue(&delta, &portResult1);
+                VecFx32 toNear = ComputeVectorRejectionValue(&portResult2, axis);
 #endif
 #if defined(__MWERKS__)
-                VecFx32 toFar = ComputeVectorRejection(&AddVecFx32Into(&delta, otherHalf), axis);
+                VecFx32 toFar = ComputeVectorRejectionValue(&AddVecFx32IntoValue(&delta, otherHalf), axis);
 #else
-                portResult3 = AddVecFx32Into(&delta, otherHalf);
-                VecFx32 toFar = ComputeVectorRejection(&portResult3, axis);
+                portResult3 = AddVecFx32IntoValue(&delta, otherHalf);
+                VecFx32 toFar = ComputeVectorRejectionValue(&portResult3, axis);
 #endif
                 if (VEC_Mag(&toNear) < VEC_Mag(&toFar)) {
-                    normal = NormalizeVectorInto(&toNear);
+                    normal = NormalizeVectorIntoValue(&toNear);
                 } else {
-                    normal = NormalizeVectorInto(&toFar);
+                    normal = NormalizeVectorIntoValue(&toFar);
                 }
                 extent = cylinder->radius;
                 extent += AbsDotProduct(&segmentHalf, &normal);
@@ -131,11 +242,11 @@ BOOL TestSegmentAgainstCylinder(CylinderShapeRef *segmentRef, CylinderShapeRef *
                 u8 k;
                 for (k = 0; k < 2; k++) {
                     VecFx32 cylinderPoint = k == 0 ? cylinder->start : cylinder->end;
-                    VecFx32 diff = SubtractVecFx32Into(&segmentPoint, &cylinderPoint);
+                    VecFx32 diff = SubtractVecFx32IntoValue(&segmentPoint, &cylinderPoint);
                     if (IsNearOrigin(&diff)) {
                         SetCollisionTestVectorComponents(&normal, 0x1000, 0, 0);
                     } else {
-                        normal = NormalizeVectorInto(&diff);
+                        normal = NormalizeVectorIntoValue(&diff);
                     }
                     {
                         fx32 segmentExtent = AbsDotProduct(&segmentHalf, &normal);

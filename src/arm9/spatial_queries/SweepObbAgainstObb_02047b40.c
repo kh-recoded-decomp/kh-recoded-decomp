@@ -22,8 +22,35 @@ typedef struct SweepResult {
     u8 pad_33;
 } SweepResult;
 
+/* These functions write their result through a pointer (`void f(T *out, ...)`). CodeWarrior calls them in
+   the structure-result form, whose temporaries give the ROM's stack layout; other compilers call the
+   out-pointer form through the static inline `...Value` helpers. */
+#if defined(__MWERKS__)
 extern SweepResult func_02047cec(void);
+#define func_02047cecValue func_02047cec
+#else
+extern void func_02047cec(SweepResult *out);
+static inline SweepResult func_02047cecValue(void)
+{
+    SweepResult out;
+
+    func_02047cec(&out);
+    return out;
+}
+#endif
+#if defined(__MWERKS__)
 extern VecFx32 SubtractVecFx32Out_02047d2c(const VecFx32 *a, const VecFx32 *b);
+#define SubtractVecFx32Out_02047d2cValue SubtractVecFx32Out_02047d2c
+#else
+extern void SubtractVecFx32Out_02047d2c(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+static inline VecFx32 SubtractVecFx32Out_02047d2cValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 out;
+
+    SubtractVecFx32Out_02047d2c(&out, a, b);
+    return out;
+}
+#endif
 extern fx32 func_0203d4d0(const OrientedBox *box, const VecFx32 *axis);
 extern BOOL func_02047d5c(fx32 extent, const VecFx32 *diff, const VecFx32 *axis, u8 feature, const VecFx32 *velocity, SweepResult *result, s64 *outTime);
 extern BOOL func_0204a9e4(const VecFx32 *a, const VecFx32 *b, VecFx32 *cross);
@@ -35,9 +62,9 @@ extern BOOL func_0204792c(SweepResult *result, void *contact, u32 flags, const V
 
 BOOL SweepObbAgainstObb_02047b40(OrientedBox **boxARef, OrientedBox **boxBRef, void *contact, u32 flags, const VecFx32 *velocity)
 {
-    SweepResult result = func_02047cec();
+    SweepResult result = func_02047cecValue();
     VecFx32 axis;
-    VecFx32 diff = SubtractVecFx32Out_02047d2c(&(*boxARef)->center, &(*boxBRef)->center);
+    VecFx32 diff = SubtractVecFx32Out_02047d2cValue(&(*boxARef)->center, &(*boxBRef)->center);
     OrientedBox *boxes[2];
     s8 i;
     s8 j;
