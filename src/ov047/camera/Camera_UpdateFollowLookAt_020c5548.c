@@ -149,6 +149,9 @@ static inline VecFx32 ScaledVec(const VecFx32 *vec, fx32 scale)
     return result;
 }
 
+#if defined(__MWERKS__)
+/* Returns the address of its own local: CodeWarrior inlines it, so `result` lives on in the caller's
+   frame, which is where the ROM keeps it. Other compilers take the value into named storage. */
 static inline VecFx32 *NormalizedCrossPtr(const VecFx32 *a, const VecFx32 *b)
 {
     VecFx32 input;
@@ -160,6 +163,17 @@ static inline VecFx32 *NormalizedCrossPtr(const VecFx32 *a, const VecFx32 *b)
     VEC_NormalizeUnchecked_01ff9f88(&input, &result);
     return &result;
 }
+#else
+static inline VecFx32 NormalizedCross(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 cross;
+    VecFx32 result;
+
+    VEC_CrossProduct_01ff9ea8(a, b, &cross);
+    VEC_NormalizeUnchecked_01ff9f88(&cross, &result);
+    return result;
+}
+#endif
 
 static inline VecFx32 ProjectOnto(const VecFx32 *vec, const VecFx32 *axis, VecFx32 *axisOut)
 {
@@ -226,6 +240,9 @@ static inline FxPair MakePair(fx32 x, fx32 y)
 
 void Camera_UpdateFollowLookAt_020c5548(CameraTracking *tracking, CameraManager *camera, BOOL reset)
 {
+#if !defined(__MWERKS__)
+    VecFx32 surfaceCross;
+#endif
     BOOL moved = FALSE;
     VecFx32 delta;
     VecFx32 dir;
@@ -307,7 +324,12 @@ void Camera_UpdateFollowLookAt_020c5548(CameraTracking *tracking, CameraManager 
                 }
                 if (tracking->constraintMode != 0) {
                     if (tracking->constraintMode != 1 && AbsDotProduct_0204a96c(&tracking->surfaceNormal, &tracking->surfaceAxis) < 0xff0) {
+#if defined(__MWERKS__)
                         offset = ProjectOnto(&offset, NormalizedCrossPtr(&tracking->surfaceNormal, &tracking->surfaceAxis), &normal);
+#else
+                        surfaceCross = NormalizedCross(&tracking->surfaceNormal, &tracking->surfaceAxis);
+                        offset = ProjectOnto(&offset, &surfaceCross, &normal);
+#endif
                     } else {
                         offset = Reject(&offset, tracking->surfaceNormal, VEC_DotProduct_01ff9e6c(&offset, &tracking->surfaceNormal));
                     }

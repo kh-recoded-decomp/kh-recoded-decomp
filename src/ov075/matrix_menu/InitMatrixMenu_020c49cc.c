@@ -285,9 +285,20 @@ typedef struct {
     u16 cells[32];
 } ScreenRow;
 
-/* Unused extra parameters double as scratch locals. */
+#if defined(__MWERKS__)
+/* The menu passes only `menu`. CodeWarrior gives these scratch values the registers and the argument
+   word the unused parameters arrive in, as the ROM does; under a stack-argument ABI they would be the
+   caller's frame, so other compilers get locals. */
 BOOL InitMatrixMenu_020c49cc(MatrixMenu *menu, void *archiveA, u16 line, u16 *src, u16 *dst)
 {
+#else
+BOOL InitMatrixMenu_020c49cc(MatrixMenu *menu)
+{
+    void *archiveA;
+    u16 line;
+    u16 *src;
+    u16 *dst;
+#endif
     MatrixProgress *progress = &data_0205fe0c->progress;
     BOOL pending;
     BgGraphicsData screenData;

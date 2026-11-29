@@ -268,6 +268,9 @@ static inline VecFx32 SubtractScaled(const VecFx32 *vec, const VecFx32 *axis, fx
     return rejection;
 }
 
+#if defined(__MWERKS__)
+/* These two return the address of their own local: CodeWarrior inlines them, so `saved` lives on in
+   the caller's frame, which is where the ROM keeps it. Other compilers get the value instead. */
 static inline const VecFx32 *NormalizedCross(const VecFx32 *a, const VecFx32 *b)
 {
     VecFx32 saved;
@@ -294,6 +297,16 @@ static inline const VecFx32 *SubtractScaledRef(const VecFx32 *vec, const VecFx32
     saved = rejection;
     return &saved;
 }
+#else
+static inline VecFx32 NormalizedCrossValue(const VecFx32 *a, const VecFx32 *b)
+{
+    VecFx32 cross;
+    VecFx32 unit;
+    VEC_CrossProduct_01ff9ea8(a, b, &cross);
+    VEC_Normalize_01ff9f88(&cross, &unit);
+    return unit;
+}
+#endif
 
 static inline Vec2Fx32 ScalePair(Vec2Fx32 pair, fx32 scale)
 {
@@ -337,6 +350,8 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
     VecFx32 portResult0;
     VecFx32 portResult1;
     VecFx32 portResult2;
+    VecFx32 portResult3;
+    VecFx32 portResult4;
 #endif
     CollisionBox *box = *boxRef;
     BOOL isCapsule = cylinderRef->kind == 3;
@@ -590,7 +605,12 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
                         fx32 proj;
                         fx32 ratio;
                         fx32 complement;
+#if defined(__MWERKS__)
                         perpRef = NormalizedCross(&axis, &dir);
+#else
+                        portResult3 = NormalizedCrossValue(&axis, &dir);
+                        perpRef = &portResult3;
+#endif
                         perp = *perpRef;
                         cornerSign = Sign(VEC_DotProduct_01ff9e6c(&perp, &corner));
                         proj = VEC_DotProduct_01ff9e6c(&toCorner, &perp);
@@ -618,7 +638,12 @@ BOOL SweepBoxAgainstCylinder_020434d0(CollisionBox **boxRef, CylinderShapeRef *c
 #endif
                     tip = *tipRef;
                     tipDot = VEC_DotProduct_01ff9e6c(&tip, &dir);
+#if defined(__MWERKS__)
                     tipRelRef = SubtractScaledRef(&tip, dirRef, tipDot);
+#else
+                    portResult4 = SubtractScaled(&tip, dirRef, tipDot);
+                    tipRelRef = &portResult4;
+#endif
                     tipRel = *tipRelRef;
                     mag = VEC_Mag_01ff9f28(&tipRel);
                     if (mag < 0x10) {

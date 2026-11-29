@@ -1,5 +1,14 @@
 #include "src/overlays/ov085/ShopOwnedEntries.h"
 
+#if defined(__MWERKS__)
+#define CATEGORY_BIT(category) (1UL << (category))
+#else
+/* ARM shifts by the register's low byte, and 32 or more gives 0; C leaves such a shift undefined.
+   The three unused records at the end of table A read a category of 0x006f0043, which the ROM
+   never lists. */
+#define CATEGORY_BIT(category) (((category) & 0xff) < 32 ? 1UL << ((category) & 0xff) : 0)
+#endif
+
 extern void qsort(void *base, u32 count, u32 size,
                   int (*compare)(const void *, const void *));
 
@@ -13,10 +22,10 @@ u16 FilterOwnedEntries(OwnedItemMenu *menu, const u32 *categories, u32 categoryC
     u32 index;
 
     for (index = 0; index < categoryCount; index++) {
-        categoryMask |= 1UL << categories[index];
+        categoryMask |= CATEGORY_BIT(categories[index]);
     }
     for (index = 0; index < menu->ownedCount; index++, entry++) {
-        if ((1UL << entry->item->categoryInfo->category) & categoryMask) {
+        if (CATEGORY_BIT(entry->item->categoryInfo->category) & categoryMask) {
             /* The cursor advances by one pointer-sized output slot. */
             *(OwnedItemEntry **)output = entry;
             output += sizeof(OwnedItemEntry *);
