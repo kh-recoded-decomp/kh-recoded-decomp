@@ -1,3 +1,3 @@
 #include "src/overlays/ov001/FieldGraphicsTables.h"
 
-const VecFx32 gScreenFadeBaseScale = {524288, 393216, 4194304};
+const VecFx32 gScreenFadeBaseScale = {1048576, 786432, 4096};

@@ -2200,8 +2200,8 @@ gResourceSlotLoadOrder kind:data(word[21]) addr:0x0209e3c8
 gFieldConstant0800 kind:data(word) addr:0x0209e41c
 gScreenFadeColors kind:data(short[3]) addr:0x0209e420
 gScreenFadeCameraUp kind:data(word[3]) addr:0x0209e428
-gScreenFadeBaseScale kind:data(word[3]) addr:0x0209e434
-gScreenFadeBaseTranslation kind:data(word[3]) addr:0x0209e440
+gScreenFadeBaseTranslation kind:data(word[3]) addr:0x0209e434
+gScreenFadeBaseScale kind:data(word[3]) addr:0x0209e440
 gScreenFadeCameraPosition kind:data(word[3]) addr:0x0209e44c
 gFaceTargetDefaultOperand kind:data(word[2]) addr:0x0209e458
 gNodeRotationCorrectionQuaternion kind:data(word[4]) addr:0x0209e460

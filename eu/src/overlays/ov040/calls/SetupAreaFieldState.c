@@ -38,7 +38,7 @@
 #define func_ov001_02087e34 CallIfSessionActive
 #define func_ov001_02087f00 ResetStageEntries
 #define GetBoundedEntryField_0206db5c GetBoundedEntryField
-#define func_ov031_020bb054 UpdateSceneScroll
+#define func_ov031_020bb054 LoadMovieCounter
 #define func_ov021_020a75d8 SetActorHealthClamped
 #define func_ov040_020bc81c RefreshAreaEventObjectAndLayerState
 #define func_ov001_02087ed0 ForwardToActiveService_02087ef8

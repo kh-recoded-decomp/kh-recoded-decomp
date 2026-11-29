@@ -194,7 +194,7 @@ extern void DrawPlayTimeDigits_020be470(void *cells, int first, int value, void 
 extern BOOL ResolveMergedRecordEntry(int index, MergedRecord *entry, u32 *outValue);
 extern SlotPair0Entry *GetRecordSlotPair0Entry(s32 index);
 extern SlotPair1Entry *GetRecordSlotPair1Entry(s32 index);
-extern void SetupStageParams(s16 *count, void *container, int refresh);
+extern void SetupScrollList(s16 *count, void *container, int refresh);
 extern void GetRecordProgressInfo(StatusMenu *menu, int recordId, int count, ProgressEntry *info);
 extern void WriteGlobalPackedBits(u32 bitOffset, u32 bitCount, u32 value);
 extern void qsort(void *base, int count, int size, int (*compare)(const void *, const void *));
@@ -349,7 +349,7 @@ void RefreshStatusMenuData(SaveData *save, StatPreview *preview)
             }
             if (menu->page == 1) {
                 menu->listCount = records->count;
-                SetupStageParams(&menu->listCount, menu->container, 1);
+                SetupScrollList(&menu->listCount, menu->container, 1);
             }
             if (records->entries[gSaveIoStateDataTail->selectedRecord].iconId == 0) {
                 for (i = 0; i < menu->listCount; i++) {
@@ -535,7 +535,7 @@ void RefreshStatusMenuData(SaveData *save, StatPreview *preview)
             qsort(progress->entries, count, sizeof(ProgressEntry), CompareStatusProgressEntryId);
             if (menu->page == 2) {
                 menu->listCount = progress->count;
-                SetupStageParams(&menu->listCount, menu->container, 1);
+                SetupScrollList(&menu->listCount, menu->container, 1);
             }
         }
         if (preview == NULL || (preview->flags & 8)) {

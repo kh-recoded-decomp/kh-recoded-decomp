@@ -1,5 +1,5 @@
 #define UpdateFallingBlock_020a58e0 UpdateFallingBlock
-#define func_ov042_020bd6ec FollowChainLeader
+#define func_ov042_020bd6ec GetCameraFollowFlags
 #define func_ov042_020bd290 func_ov042_020bd2b0
 #define func_ov042_020bd2b0 Camera_GetGoalPosition
 #define func_ov042_020bd590 GetCameraFrustumBounds

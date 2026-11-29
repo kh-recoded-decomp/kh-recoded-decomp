@@ -17,7 +17,7 @@
 #define func_ov027_020ba2a8 GetPackedFileEntry
 #define func_ov039_020bc18c GetPrimaryMenuElement
 #define func_ov039_020bc318 LoadMainBgAndTriggerTags
-#define func_ov039_020bc414 IsPxiFifoTagSet_020bc434
+#define func_ov039_020bc414 LoadSlotBgCharacters
 #define func_ov039_020bc914 GetMenuSelection
 #define func_ov039_020bcb20 FormatSaveLocationLabel
 

@@ -1,5 +1,5 @@
 #define OpenStatusPageView_020bfefc OpenStatusPageView
-#define SetupScrollList_020bdf10 SetupStageParams
+#define SetupScrollList_020bdf10 SetupScrollList
 #define SetStatusElementVisible_020beb5c SetStatusElementVisible
 #define func_ov027_020ba2a8 GetPackedFileEntry
 #define OS_SNPrintf_0202e080 OS_SNPrintf_0202e094

@@ -8,7 +8,7 @@
 #define func_ov076_020c8ef0 SlotMenu_DrawHintTextThunk
 #define func_ov039_020bc1bc GetMenuWork
 #define func_ov034_020bde84 InitScrollListWidgets
-#define ScriptCmd_ResetScreenLayer_020be0c4 ScriptCmd_ResetScreenLayer
+#define ScriptCmd_ResetScreenLayer_020be0c4 UpdateScrollListInput
 #define SetStateFlagBits_020bc688 SetStateFlagBits
 #define IsGlobalPackedBitSet_02027304 IsGlobalPackedBitSet
 #define SlotMenu_BuildSlotMasks_020c4260 SlotMenu_BuildSlotMasks

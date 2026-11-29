@@ -9378,11 +9378,11 @@ src/overlays/ov001/data/tables/gScoreTallyPosition.c:
 
 src/overlays/ov001/data/tables/gScreenFadeBaseScale.c:
     complete
-    .rodata     start:0x0209e434 end:0x0209e440
+    .rodata     start:0x0209e440 end:0x0209e44c
 
 src/overlays/ov001/data/tables/gScreenFadeBaseTranslation.c:
     complete
-    .rodata     start:0x0209e440 end:0x0209e44c
+    .rodata     start:0x0209e434 end:0x0209e440
 
 src/overlays/ov001/data/tables/gScreenFadeCameraPosition.c:
     complete

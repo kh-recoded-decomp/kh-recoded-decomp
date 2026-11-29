@@ -20,6 +20,6 @@
 #define func_ov042_020bd584 GetCameraFrustumExtent
 #define func_ov042_020bd59c SetCameraFrustumExtent
 #define func_ov042_020bd5e0 SetCameraParameterBc
-#define func_ov042_020bd6ec FollowChainLeader
+#define func_ov042_020bd6ec GetCameraFollowFlags
 #define func_ov042_020bd7a8 SetCameraHorizontalFollowBounds
 #include "src/ov030/movie/UpdateCameraTriggers_020baccc.c"

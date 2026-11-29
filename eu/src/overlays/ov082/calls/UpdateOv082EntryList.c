@@ -28,9 +28,9 @@ extern void *GetMenuWidgetContainer(void);
 extern void DrawEntryRowFrames(Ov082State *state);
 extern EntryList *GetSlotEntry(int slot);
 extern InputRepeat *GetMenuInputState(void);
-extern void ScriptCmd_ResetScreenLayer(ScrollList *list, void *layout);
+extern void UpdateScrollListInput(ScrollList *list, void *layout);
 extern void StepEntryListCursor(Ov082State *state);
-extern void SlotMenu_RefreshViewState3Thunk(void);
+extern void ResetListCursor(void);
 extern void RefreshEntryRows(Ov082State *state);
 
 void UpdateOv082EntryList(Ov082State *state)
@@ -48,12 +48,12 @@ void UpdateOv082EntryList(Ov082State *state)
         && !(gPadPressedStorage & 0x40)) {
         GetMenuInputState()->flags &= ~0x60;
     }
-    ScriptCmd_ResetScreenLayer(&state->list, layout);
+    UpdateScrollListInput(&state->list, layout);
     StepEntryListCursor(state);
     if (state->list.slotIndex == previous) {
         return;
     }
     state->needsRedraw = 1;
-    SlotMenu_RefreshViewState3Thunk();
+    ResetListCursor();
     RefreshEntryRows(state);
 }

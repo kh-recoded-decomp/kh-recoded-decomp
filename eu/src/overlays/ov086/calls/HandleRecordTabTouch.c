@@ -1,7 +1,7 @@
 #define HandleRecordTabTouch_020c1674 HandleRecordTabTouch
 #define func_ov087_020c7c18 IsCurrentRecordPageUnavailable
 #define IsStatePhaseActive_020bca60 IsStatePhaseActive
-#define GetCameraToTargetDistance_020bca30 GetCameraToTargetDistance
+#define GetCameraToTargetDistance_020bca30 IsStatePhase4
 #define CopySourceBlock_020b9f7c CopySourceBlock
 #define PlaySoundEffect_0204d924 PlaySoundEffect
 #define func_ov086_020c080c RefreshRecordPageLayout

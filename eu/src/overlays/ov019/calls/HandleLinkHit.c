@@ -13,6 +13,6 @@
 #define RollRewardOrbDrop_020665bc RollRewardOrbDrop
 #define RefreshLeadLinkFlags_020a21e0 RefreshLeadLinkFlags
 #define SpawnSoundSlot_0204da8c SpawnSoundSlot
-#define EnterState12WithHalfRate_020bb1ac EnterState12WithHalfRate_020bb1cc
+#define EnterState12WithHalfRate_020bb1ac OnGroupEventFinished
 #define AddSessionCounter_02063a80 AddSessionCounter
 #include "src/ov019/unclassified_helpers/HandleLinkHit_020a2774.c"

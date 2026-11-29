@@ -78,8 +78,8 @@ static inline void SendVertex16(fx16 x, fx16 y, fx16 z)
 void DrawScreenFadeQuad_020885a4(void)
 {
     FadeState *state = data_ov001_020a04e0;
-    VecFx32 scale;
     VecFx32 translation;
+    VecFx32 scale;
     VecFx32 camPos;
     VecFx32 target;
     VecFx32 camUp;
@@ -88,15 +88,15 @@ void DrawScreenFadeQuad_020885a4(void)
     if (state->colorIndex == -1 || state->alpha == 0) {
         return;
     }
-    scale = data_ov001_0209e40c;
-    translation = data_ov001_0209e418;
+    translation = data_ov001_0209e40c;
+    scale = data_ov001_0209e418;
     camPos = data_ov001_0209e424;
     target = data_02053438;
     camUp = data_ov001_0209e400;
     SetOrthoProjection(0, 0xc0000, 0, 0x100000, 0, 0x3000, 0x400000);
     SetLookAt(&camPos, &camUp, &target);
-    func_0201931c(&translation);
-    func_020192ec(&scale);
+    func_0201931c(&scale);
+    func_020192ec(&translation);
     func_01ff90ec(&rotation);
     SetBaseRotation(&rotation);
     FlushGeometryState_02019230();

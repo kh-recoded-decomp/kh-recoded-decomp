@@ -1,5 +1,5 @@
 #define UpdateMovingFieldObject_020a3610 UpdateMovingFieldObject
-#define func_ov042_020bd6ec FollowChainLeader
+#define func_ov042_020bd6ec GetCameraFollowFlags
 #define func_ov042_020bd290 Camera_GetGoalPosition
 #define func_ov042_020bd590 GetCameraFrustumBounds
 #define SetFieldObjectHidden_020a3c78 SetFieldObjectHidden_020a3c98

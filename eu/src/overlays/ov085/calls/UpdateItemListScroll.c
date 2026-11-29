@@ -24,7 +24,7 @@ typedef struct ItemListMenu {
 } ItemListMenu;
 
 extern int GetFieldCa4a(void);
-extern BOOL ScriptCmd_ResetScreenLayer(ScrollList *list, void *cells);
+extern BOOL UpdateScrollListInput(ScrollList *list, void *cells);
 extern WidgetPos *GetWidgetPosition(void *cells, int *widget);
 extern void SetWidgetPosition(void *cells, int *widget, WidgetPos *pos, int mode);
 extern void RedrawShopMenu(ItemListMenu *menu);
@@ -32,7 +32,7 @@ extern void RedrawShopMenu(ItemListMenu *menu);
 void UpdateItemListScroll(ItemListMenu *menu)
 {
     GetFieldCa4a();
-    if ((menu->mode == 0 && menu->list.count != 0 && ScriptCmd_ResetScreenLayer(&menu->list, menu->cells))
+    if ((menu->mode == 0 && menu->list.count != 0 && UpdateScrollListInput(&menu->list, menu->cells))
         || menu->dirty != 0) {
         WidgetPos pos = *GetWidgetPosition(menu->cells, menu->scrollBar);
 

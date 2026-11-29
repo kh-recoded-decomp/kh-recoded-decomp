@@ -4,7 +4,7 @@
 #define AddClampedHealth_020a75ec AddClampedHealth
 #define FieldMenu_FocusEntryById_02078800 FieldMenu_FocusEntryById
 #define FixedPointMultiply12 FX_Mul
-#define GetCameraToTargetDistance_020bca30 IsStatePhase4
+#define GetCameraToTargetDistance_020bca30 GetCameraToTargetDistance
 #define Obj_SetPosition_0203569c Obj_SetPosition
 #define data_02053438 gZeroVecFx32
 #define func_ov021_020af5f4 GetActiveSubModeCameraWork

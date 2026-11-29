@@ -43,7 +43,7 @@ extern void StartAreaMusic(void);
 extern void DrawCarriedActor(void);
 extern void SetPanelModelAngle(void);
 extern void ChangeCarriedActorState(void);
-extern void RefreshScrollListLayout(void);
+extern void ApplyHealReward(void);
 extern void LoadOverlay053EntityResources(void);
 extern void UpdateModelBlinkEffect(void);
 extern void Entity_HandleSpecialAction(void);
@@ -70,7 +70,7 @@ void InitOverlay053Entity(Entity *entity, u8 kind)
         entity->angleCallback = SetPanelModelAngle;
         entity->specialCallback = ChangeCarriedActorState;
     } else if (GetFieldSessionState() == 6) {
-        entity->rewardCallback = RefreshScrollListLayout;
+        entity->rewardCallback = ApplyHealReward;
     }
     entity->actionCallback = LoadOverlay053EntityResources;
     entity->thinkCallback = UpdateModelBlinkEffect;

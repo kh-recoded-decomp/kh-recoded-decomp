@@ -12,7 +12,7 @@
 #define SetContainerElementVisible_020ccce8 SetContainerElementVisible
 #define MenuPanel_ApplyCategoryFilter_020c9c14 MenuPanel_ApplyCategoryFilter
 #define func_ov027_020b96a0 SetWidgetAnimationFrame
-#define SetupScrollList_020bdf10 SetupStageParams
+#define SetupScrollList_020bdf10 SetupScrollList
 #define RefreshScrollListLayout_020be138 RefreshScrollListLayout
 #define InvokeForChannelOrBoth_0200110c InvokeForChannelOrBoth
 #define func_ov076_020c9d98 ItemPicker_DrawRows_020c9db8

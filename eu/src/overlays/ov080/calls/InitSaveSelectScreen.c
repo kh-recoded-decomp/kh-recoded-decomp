@@ -8,7 +8,7 @@
 #define G2_GetBG0ScrPtr_02006de0 G2_GetBG0ScrPtr
 #define func_01ff8740 MIi_CpuClearFast
 #define LoadSlotBgImage_020bc26c LoadSlotBgImage
-#define func_ov039_020bc414 IsPxiFifoTagSet_020bc434
+#define func_ov039_020bc414 LoadSlotBgCharacters
 #define SetScreenLayerDirty_020bc104 SetScreenLayerDirty
 #define GetBgDataFromArchive_0202b554 GetBgDataFromArchive
 #define GX_LoadBG2Char_02007a90 GX_LoadBG2Char

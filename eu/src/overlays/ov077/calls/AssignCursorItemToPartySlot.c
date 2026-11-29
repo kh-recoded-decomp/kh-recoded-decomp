@@ -5,7 +5,7 @@
 #define TrackMaxParamValue_020c4260 TrackMaxParamValue
 #define SetParamHalf18_02050630 SetParamHalf18
 #define SetParamWord20_02050640 SetParamWord20
-#define OpenStatusRecordList_020c2a04 MatchesEitherSlotId
+#define OpenStatusRecordList_020c2a04 OpenStatusRecordList
 #define SetSharedListEntries_020c2c24 SetSharedListEntries
 #define SetSharedListBusy_020c2c44 SetSharedListBusy
 #define SyncSharedListScroll_020c2ac8 SyncSharedListScroll

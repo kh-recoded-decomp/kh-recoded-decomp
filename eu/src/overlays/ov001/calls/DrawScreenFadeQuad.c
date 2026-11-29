@@ -13,8 +13,8 @@
 #define data_0205ab54 NNS_G3dGlb_camTarget
 #define data_ov001_0209e3f8 gScreenFadeColors
 #define data_ov001_0209e400 gScreenFadeCameraUp
-#define data_ov001_0209e40c gScreenFadeBaseScale
-#define data_ov001_0209e418 gScreenFadeBaseTranslation
+#define data_ov001_0209e40c gScreenFadeBaseTranslation
+#define data_ov001_0209e418 gScreenFadeBaseScale
 #define data_ov001_0209e424 gScreenFadeCameraPosition
 #define data_ov001_020a04e0 gActorSceneManager
 #define func_01ff87c4 MI_Copy36B

@@ -9743,22 +9743,22 @@
       "section": ".rodata",
       "start": "0x0209e434",
       "end": "0x0209e440",
-      "source": "src/overlays/ov001/data/tables/gScreenFadeBaseScale.c",
+      "source": "src/overlays/ov001/data/tables/gScreenFadeBaseTranslation.c",
       "compiler": "mwccarm-3.0-139",
-      "name": "gScreenFadeBaseScale",
+      "name": "gScreenFadeBaseTranslation",
       "origin": "EU original DATA",
-      "behavior": "Base scale passed by DrawScreenFadeQuad."
+      "behavior": "Base translation passed by DrawScreenFadeQuad."
     },
     {
       "module": "ov001",
       "section": ".rodata",
       "start": "0x0209e440",
       "end": "0x0209e44c",
-      "source": "src/overlays/ov001/data/tables/gScreenFadeBaseTranslation.c",
+      "source": "src/overlays/ov001/data/tables/gScreenFadeBaseScale.c",
       "compiler": "mwccarm-3.0-139",
-      "name": "gScreenFadeBaseTranslation",
+      "name": "gScreenFadeBaseScale",
       "origin": "EU original DATA",
-      "behavior": "Base translation passed by DrawScreenFadeQuad."
+      "behavior": "Base scale passed by DrawScreenFadeQuad."
     },
     {
       "module": "ov001",

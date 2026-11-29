@@ -14,7 +14,7 @@ typedef struct EventTargetWork {
 } EventTargetWork;
 
 extern int VEC_Distance(const void *a, const void *b);
-extern int ScriptCmd_ResetScreenLayer(unsigned int value, int layerId, int channel);
+extern int IsRewardSlotUnclaimed(unsigned int value, int layerId, int channel);
 extern void ConfigureChannelSlot(int channel, int mode, int value);
 extern int GetManagedActorCount(void);
 extern unsigned int GetBoundedEntryField(int index);
@@ -37,7 +37,7 @@ void UpdateEventTargetMode(EventTargetWork *work)
     if (work->config->distanceLimit < result) {
         return;
     }
-    result = ScriptCmd_ResetScreenLayer(GetBoundedEntryField(0), work->layerId, work->channel);
+    result = IsRewardSlotUnclaimed(GetBoundedEntryField(0), work->layerId, work->channel);
     if (result != 0) {
         ConfigureChannelSlot(0, 2, 0);
         return;

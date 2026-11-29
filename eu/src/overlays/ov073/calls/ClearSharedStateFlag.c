@@ -9,8 +9,7 @@ typedef struct MenuSharedState {
     BOOL active;
 } MenuSharedState;
 
-#define SetScreenBrightness HasPanelScriptSkipTarget
-
+#define SetScreenBrightness SetScreenBrightness
 extern void ShowStatusPageContents(MenuSharedState *state);
 extern void SetStatusElementVisible(int elementId, BOOL visible);
 extern void SetScreenBrightness(int brightness);

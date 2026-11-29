@@ -10,7 +10,7 @@
 #define SetGlobalPackedBit_02027320 SetGlobalPackedBit
 #define SetNavigationElementsVisible_020ccd30 SetNavigationElementsVisible
 #define SetStateFlagBits_020bc688 SetStateFlagBits
-#define SetupStageParams_020bdf10 SetupStageParams
+#define SetupStageParams_020bdf10 SetupScrollList
 #define SlotMenu_CanCombineSlotPair_020c44c0 SlotMenu_CanCombineSlotPair
 #define SlotMenu_CheckPointLimit_020c544c SlotMenu_CheckPointLimit
 #define SlotMenu_EnterSlotView_020c4f34 SlotMenu_EnterSlotView
