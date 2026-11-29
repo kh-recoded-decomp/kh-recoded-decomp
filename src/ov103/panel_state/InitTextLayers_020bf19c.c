@@ -39,7 +39,7 @@ extern int func_02001458(Font *font, const char *path);
 extern void LoadPackedFileView_020ba25c(void *view, const char *path, BOOL fromTail);
 extern BOOL InitTextLayerDefault_02001494(TextLayer *layer, int bg, Font *font, TextFrame *frame);
 
-void InitTextLayers_020bf19c(Ov103State *state)
+u32 InitTextLayers_020bf19c(Ov103State *state)
 {
     int i;
     int size;
@@ -94,5 +94,5 @@ void InitTextLayers_020bf19c(Ov103State *state)
     next->palette = 0xf;
     next->field_0c = 0;
     next->lineSpacing = 2;
-    InitTextLayerDefault_02001494(&state->layers[2], 5, &state->font, next);
+    return InitTextLayerDefault_02001494(&state->layers[2], 5, &state->font, next);
 }

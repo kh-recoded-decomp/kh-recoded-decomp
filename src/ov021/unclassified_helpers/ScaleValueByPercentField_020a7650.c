@@ -1,3 +1,5 @@
+#include "nitro/fx_types.h"
+
 #include "nitro/types.h"
 
 extern s32 func_02023dbc(s32 numerator, s32 denominator);
@@ -9,8 +11,8 @@ typedef struct {
 } BigObject;
 
 /* Result is computed but unused. */
-void ScaleValueByPercentField_020a7650(BigObject *obj, s32 value)
+fx32 ScaleValueByPercentField_020a7650(BigObject *obj, s32 value)
 {
     s32 fraction = func_02023dbc((u32)*(u16 *)(obj->unk_1d4 + 4) << 0xc, 100);
-    FixedPointMultiply12(fraction, value);
+    return FixedPointMultiply12(fraction, value);
 }

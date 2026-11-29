@@ -44,7 +44,7 @@ static inline void SetVec(VecFx32 *vec, fx32 x, fx32 y, fx32 z)
     vec->z = z;
 }
 
-void Camera_RestoreSavedTracking_020c6d34(void)
+u32 Camera_RestoreSavedTracking_020c6d34(void)
 {
     CameraManager *camera = g_cameraManager_020c34e0;
     CameraTracking *tracking = (CameraTracking *)camera->controllerData;
@@ -62,5 +62,5 @@ void Camera_RestoreSavedTracking_020c6d34(void)
     tracking->savedTarget = tracking->target;
     camera->stateFlags &= ~0x4000000;
     tracking->unk_128 = -1;
-    Camera_UpdateTracking_020c631c(TRUE);
+    return Camera_UpdateTracking_020c631c(TRUE);
 }

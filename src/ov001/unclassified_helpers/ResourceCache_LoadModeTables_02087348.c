@@ -24,7 +24,7 @@ extern u16 *ModeTable_GetId_0205215c(int mode, int index);
 extern ModeTriple *ModeTable_GetTriple_020521ac(int mode, int index);
 extern void *NNSi_FndAllocFromDefaultHeap_0202a178(u32 size);
 
-void ResourceCache_LoadModeTables_02087348(void)
+unsigned int ResourceCache_LoadModeTables_02087348(void)
 {
     int idCount;
     int i;
@@ -56,5 +56,5 @@ void ResourceCache_LoadModeTables_02087348(void)
         entry->second = source->second;
         entry->third = source->third;
     }
-    ReleaseRecordSlot_02051dfc(6);
+    return ReleaseRecordSlot_02051dfc(6);
 }

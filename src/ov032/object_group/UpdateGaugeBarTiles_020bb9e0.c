@@ -13,7 +13,7 @@ extern void MIi_CpuCopyFast_01ff878c(const void *src, void *dst, u32 size);
 extern void DrawTileColumnPattern_020bb98c(u8 *tiles, u16 x, int pattern);
 extern int GFXi_EnqueueCommand_02014090(int command, int offset, void *data, int size);
 
-void UpdateGaugeBarTiles_020bb9e0(GaugeBar *bar)
+u32 UpdateGaugeBarTiles_020bb9e0(GaugeBar *bar)
 {
     int x;
 
@@ -46,5 +46,5 @@ void UpdateGaugeBarTiles_020bb9e0(GaugeBar *bar)
     for (; x < 0x57; x++) {
         DrawTileColumnPattern_020bb98c(bar->tiles, x, 1);
     }
-    GFXi_EnqueueCommand_02014090(7, 0x50a0, bar->tiles, 0x160);
+    return GFXi_EnqueueCommand_02014090(7, 0x50a0, bar->tiles, 0x160);
 }

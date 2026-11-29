@@ -6,9 +6,9 @@ typedef struct {
 } MenuScene;
 
 extern MenuScene *g_menuScene_020c3720;
-extern void SetPackedBit(u32 *bitWords, int bitIndex);
+extern unsigned int SetPackedBit(u32 *bitWords, int bitIndex);
 
-void SetEntryFlag_020c1718(int flagSet, int entryIndex)
+unsigned int SetEntryFlag_020c1718(int flagSet, int entryIndex)
 {
-    SetPackedBit(&g_menuScene_020c3720->entryFlags[flagSet], entryIndex);
+    return SetPackedBit(&g_menuScene_020c3720->entryFlags[flagSet], entryIndex);
 }

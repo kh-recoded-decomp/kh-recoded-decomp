@@ -48,10 +48,10 @@ extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
 extern int Math_AsinIdx_0202aaa8(fx32 value);
 extern void ResetFieldCamera_0208ae68(void);
 extern void *Msg_OpenContainerAndReadHeader_0202cc6c(const char *name, u32 mode, BOOL allocFromEnd);
-extern void func_0202a5ac(void *loader, void *callback);
+extern u32 func_0202a5ac(void *loader, void *callback);
 extern void func_ov001_0208b780(void);
 
-void InitFieldCameraFromPreset_0208bd38(void)
+u32 InitFieldCameraFromPreset_0208bd38(void)
 {
     FieldCamera *camera = data_ov001_020a04f4;
     CameraPreset preset;
@@ -81,6 +81,6 @@ void InitFieldCameraFromPreset_0208bd38(void)
     camera->pendingId = -1;
     camera->message = Msg_OpenContainerAndReadHeader_0202cc6c(data_ov001_0209f318, 0xd, FALSE);
     camera->loading = 1;
-    func_0202a5ac(camera->loader, func_ov001_0208b780);
+    return func_0202a5ac(camera->loader, func_ov001_0208b780);
 }
 

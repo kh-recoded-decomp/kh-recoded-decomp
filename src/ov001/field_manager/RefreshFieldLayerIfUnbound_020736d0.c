@@ -11,9 +11,9 @@ typedef struct FieldManagerHandle {
 } FieldManagerHandle;
 
 extern FieldManagerHandle data_ov001_020a04a4;
-extern int UpdateWidgetLayerDefault_020b9df0(FieldManager *manager, int layer);
+extern void *UpdateWidgetLayerDefault_020b9df0(FieldManager *manager, int layer);
 
-void RefreshFieldLayerIfUnbound_020736d0(int layer)
+void *RefreshFieldLayerIfUnbound_020736d0(int layer)
 {
     void *screen = NULL;
 
@@ -29,6 +29,7 @@ void RefreshFieldLayerIfUnbound_020736d0(int layer)
         break;
     }
     if (screen == NULL) {
-        UpdateWidgetLayerDefault_020b9df0(data_ov001_020a04a4.manager, layer);
+        screen = UpdateWidgetLayerDefault_020b9df0(data_ov001_020a04a4.manager, layer);
     }
+    return screen;
 }

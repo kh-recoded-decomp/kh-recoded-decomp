@@ -11,9 +11,9 @@ typedef struct FieldManagerHandle {
 } FieldManagerHandle;
 
 extern FieldManagerHandle data_ov001_020a04a4;
-extern void func_020cf150(void *state);
+extern int func_020cf150(void *state);
 
-void InvokeFieldModeOp150_02072e08(void)
+int InvokeFieldModeOp150_02072e08(void)
 {
-    func_020cf150(data_ov001_020a04a4.manager->modeState);
+    return func_020cf150(data_ov001_020a04a4.manager->modeState);
 }

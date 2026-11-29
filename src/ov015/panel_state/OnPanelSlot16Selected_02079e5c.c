@@ -16,12 +16,12 @@ extern void func_ov027_020b984c(void *panel, int value);
 extern void func_ov015_020779a4(int a, int b);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 
-void OnPanelSlot16Selected_02079e5c(void)
+unsigned int OnPanelSlot16Selected_02079e5c(void)
 {
     func_ov027_020b96e4(data_ov015_020812e0->panel, func_ov027_020b90a4(data_ov015_020812e0->panel, 0x10));
     func_ov027_020b9874(data_ov015_020812e0->panel, 0);
     func_ov027_020b984c(data_ov015_020812e0->panel, 0);
     data_ov015_020812e0->mode = 4;
     func_ov015_020779a4(0x24, 0x22);
-    PlaySoundEffect_0204d924(2, 1);
+    return PlaySoundEffect_0204d924(2, 1);
 }

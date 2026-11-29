@@ -10,10 +10,10 @@ typedef struct CollisionQueryInfo {
 
 extern void *func_020351b8(void *scene, CollisionQueryInfo *info);
 
-void QueryCollisionSegment_01ffceb4(void *scene, const void *start, const void *end) {
+void *QueryCollisionSegment_01ffceb4(void *scene, const void *start, const void *end) {
     CollisionQueryInfo info;
     info.start = start;
     info.end = end;
     info.enabled = 1;
-    func_020351b8(scene, &info);
+    return func_020351b8(scene, &info);
 }

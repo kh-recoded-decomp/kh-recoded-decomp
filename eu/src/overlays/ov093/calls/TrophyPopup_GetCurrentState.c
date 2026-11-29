@@ -3,6 +3,6 @@
 extern u32 gTrophyPopupWorkStorage;
 extern u32 TrophyPopup_GetState();
 
-void TrophyPopup_GetCurrentState(void) {
-  TrophyPopup_GetState(gTrophyPopupWorkStorage + 44);
+BOOL TrophyPopup_GetCurrentState(void) {
+  return TrophyPopup_GetState(gTrophyPopupWorkStorage + 44);
 }

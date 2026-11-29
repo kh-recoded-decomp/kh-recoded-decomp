@@ -19,7 +19,7 @@ typedef struct RecordPool RecordPool;
 
 extern Record *FindFreeRecordSlot_020b78ec(RecordPool *pool);
 
-void AddRecordFromTemplate_020b7ecc(RecordPool *pool, const Record *source, u16 id, int userData)
+Record *AddRecordFromTemplate_020b7ecc(RecordPool *pool, const Record *source, u16 id, int userData)
 {
     Record *record = FindFreeRecordSlot_020b78ec(pool);
 
@@ -33,4 +33,5 @@ void AddRecordFromTemplate_020b7ecc(RecordPool *pool, const Record *source, u16 
     record->userData = userData;
     record->attr = source->attr;
     record->isActive = 1;
+    return record;
 }

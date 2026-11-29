@@ -23,7 +23,7 @@ extern BOOL DestroyFndObjectList_020014f0(void *container);
 extern void FreePointerIfSet_020ba294(void *ptr);
 extern BOOL FreeResourceBufferAndProbeHeap_02001474(void *resource);
 
-void ReleaseScreenResources_020bf9a8(ScreenWork *work) {
+u32 ReleaseScreenResources_020bf9a8(ScreenWork *work) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -34,5 +34,5 @@ void ReleaseScreenResources_020bf9a8(ScreenWork *work) {
     for (i = 0; i < 2; i++) {
         FreePointerIfSet_020ba294(&work->buffers[i]);
     }
-    FreeResourceBufferAndProbeHeap_02001474(work->resource);
+    return FreeResourceBufferAndProbeHeap_02001474(work->resource);
 }

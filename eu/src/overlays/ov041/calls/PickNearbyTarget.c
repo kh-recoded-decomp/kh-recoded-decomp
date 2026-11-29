@@ -4,7 +4,7 @@
 extern int PickTargetInRange(StageEntry *entry, int range);
 
 /* Picks a random opposing entry at most two rows away. */
-void PickNearbyTarget(StageEntry *entry)
+int PickNearbyTarget(StageEntry *entry)
 {
-    PickTargetInRange(entry, 2);
+    return PickTargetInRange(entry, 2);
 }

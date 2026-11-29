@@ -12,9 +12,9 @@ extern void CallVirtualHandlerSlot1_02001574(void *object, int arg);
 extern void FlushBufferAndRunCallback_0200153c(void *object);
 extern void DestroyFndObjectList_020014f0(void *object);
 extern void FreePointerIfSet_020ba294(void *slot);
-extern void FreeResourceBufferAndProbeHeap_02001474(void *buffer);
+extern unsigned int FreeResourceBufferAndProbeHeap_02001474(void *buffer);
 
-void FreeViewerResources_020bf79c(u8 *work) {
+unsigned int FreeViewerResources_020bf79c(u8 *work) {
   int index;
   int slot;
 
@@ -27,5 +27,5 @@ void FreeViewerResources_020bf79c(u8 *work) {
   for (slot = 0; slot < 2; slot++) {
     FreePointerIfSet_020ba294((HandleBuffer *)(work + 0xcee0) + slot);
   }
-  FreeResourceBufferAndProbeHeap_02001474(work + 0x310);
+  return FreeResourceBufferAndProbeHeap_02001474(work + 0x310);
 }

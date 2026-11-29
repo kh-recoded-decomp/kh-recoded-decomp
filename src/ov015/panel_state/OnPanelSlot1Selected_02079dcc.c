@@ -22,7 +22,7 @@ extern void SetSlotAnimSequence_0204f24c(void *owner, int slot, int sequence);
 extern void func_ov015_020779a4(int a, int b);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 
-void OnPanelSlot1Selected_02079dcc(void)
+unsigned int OnPanelSlot1Selected_02079dcc(void)
 {
     PanelEntry *entry = func_ov027_020b90a4(data_ov015_020812e0->panel, 1);
 
@@ -33,5 +33,5 @@ void OnPanelSlot1Selected_02079dcc(void)
     func_ov027_020b984c(data_ov015_020812e0->panel, 0);
     data_ov015_020812e0->mode = 6;
     func_ov015_020779a4(0x24, 0x1f);
-    PlaySoundEffect_0204d924(2, 1);
+    return PlaySoundEffect_0204d924(2, 1);
 }

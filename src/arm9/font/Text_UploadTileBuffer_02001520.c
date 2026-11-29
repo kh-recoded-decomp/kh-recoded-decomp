@@ -17,8 +17,8 @@ typedef struct {
     u8 rowCount;
 } TextSurface;
 
-void Text_UploadTileBuffer_02001520(TextSurface *surface)
+u32 Text_UploadTileBuffer_02001520(TextSurface *surface)
 {
-    GFXi_EnqueueCommand_02014090(surface->tileBuffer, surface->rowCount * surface->rowSize,
+    return GFXi_EnqueueCommand_02014090(surface->tileBuffer, surface->rowCount * surface->rowSize,
                                  surface->target->vramOffset, surface->uploadParam);
 }

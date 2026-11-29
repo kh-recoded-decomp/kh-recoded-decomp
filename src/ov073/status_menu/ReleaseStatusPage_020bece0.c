@@ -26,7 +26,7 @@ extern void ReleaseResourceWithBuffers_0205206c(void **resourceHandle, int unuse
 extern void FreeAllocatedBuffers_020b9a60(void *owner);
 extern BOOL ReleaseRecordSlot_02051dfc(s32 slot);
 
-void ReleaseStatusPage_020bece0(void *menu, StatusPage *page)
+unsigned int ReleaseStatusPage_020bece0(void *menu, StatusPage *page)
 {
     if (page->bgOffsetHookActive) {
         NotifyBothOrOne_02001154(1, data_ov073_020c4188, 0);
@@ -39,5 +39,5 @@ void ReleaseStatusPage_020bece0(void *menu, StatusPage *page)
     ReleaseResourceWithBuffers_0205206c(&page->resource, 0xe);
     FreeAllocatedBuffers_020b9a60(page->buffers);
     page->unk_170 = 0;
-    ReleaseRecordSlot_02051dfc(1);
+    return ReleaseRecordSlot_02051dfc(1);
 }

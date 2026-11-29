@@ -6,9 +6,9 @@ typedef struct {
 } CardThreadState;
 
 extern CardThreadState g_cardThreadState_0205fe00;
-extern void SetPackedBit(int *bitWords, int bitIndex);
+extern u32 SetPackedBit(int *bitWords, int bitIndex);
 
-void SetGlobalPackedBit_02027320(int bitIndex)
+u32 SetGlobalPackedBit_02027320(int bitIndex)
 {
-    SetPackedBit(g_cardThreadState_0205fe00.bits, bitIndex);
+    return SetPackedBit(g_cardThreadState_0205fe00.bits, bitIndex);
 }

@@ -3,10 +3,10 @@
 #include "nitro/pxi.h"
 #include "nnsys/snd.h"
 
-extern void StrmCallback(NNSSndStrm * stream, NNSSndStrmCallbackStatus status);
-extern void StrmCallback (NNSSndStrm * stream, NNSSndStrmCallbackStatus status);
+extern int StrmCallback(NNSSndStrm * stream, NNSSndStrmCallbackStatus status);
+extern int StrmCallback (NNSSndStrm * stream, NNSSndStrmCallbackStatus status);
 
-void AlarmCallback_02011834 (void * arg)
+int AlarmCallback_02011834 (void * arg)
 {
-    StrmCallback((NNSSndStrm *)arg, NNS_SND_STRM_CALLBACK_INTERVAL);
+    return StrmCallback((NNSSndStrm *)arg, NNS_SND_STRM_CALLBACK_INTERVAL);
 }

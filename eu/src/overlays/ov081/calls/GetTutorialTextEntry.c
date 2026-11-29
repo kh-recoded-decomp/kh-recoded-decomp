@@ -1,6 +1,6 @@
-extern void GetPackedFileEntry();
+extern void *GetPackedFileEntry();
 extern int gTutorialMenuGlobalStorage;
 
-void GetTutorialTextEntry(int arg0) {
-    GetPackedFileEntry(gTutorialMenuGlobalStorage + 8, arg0);
+void *GetTutorialTextEntry(int arg0) {
+    return GetPackedFileEntry(gTutorialMenuGlobalStorage + 8, arg0);
 }

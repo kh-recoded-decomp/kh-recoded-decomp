@@ -29,7 +29,7 @@ extern void DispatchByPartType_0202b4c0(int bgIndex, u16 *header, Ov038ImageReso
                                         int mask, int flags);
 extern int Gfx_EnqueueTableCmdAt14_0202b448(int tableIndex, Ov038ImageResource *image, int offset, u32 size);
 
-void LoadOv038Graphics_020bae5c(void)
+u32 LoadOv038Graphics_020bae5c(void)
 {
     Ov038Context *context = g_ov038Context_020bd144;
 
@@ -45,5 +45,5 @@ void LoadOv038Graphics_020bae5c(void)
 
     context->slots[2].file = func_0202c478(((context->sourceBuffers[1] + 0x8000) & 0xfffffc) << 7 | 0x80000000, 0xe);
     func_0202b554(&context->slots[2].view, context->slots[2].file, 0, 0, 0);
-    Gfx_EnqueueTableCmdAt14_0202b448(4, context->slots[2].view.image, 0, context->slots[2].view.image->size);
+    return Gfx_EnqueueTableCmdAt14_0202b448(4, context->slots[2].view.image, 0, context->slots[2].view.image->size);
 }

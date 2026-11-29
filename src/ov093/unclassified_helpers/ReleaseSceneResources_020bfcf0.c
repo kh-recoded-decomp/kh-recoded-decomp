@@ -21,9 +21,9 @@ extern void CallVirtualHandlerSlot1_02001574(void *context, int arg);
 extern void FlushBufferAndRunCallback_0200153c(void *context);
 extern void DestroyFndObjectList_020014f0(void *context);
 extern void FreePointerIfSet_020ba294(void **ptr);
-extern void FreeResourceBufferAndProbeHeap_02001474(void *buffer);
+extern u32 FreeResourceBufferAndProbeHeap_02001474(void *buffer);
 
-void ReleaseSceneResources_020bfcf0(SceneWork *work)
+u32 ReleaseSceneResources_020bfcf0(SceneWork *work)
 {
     int i;
 
@@ -35,5 +35,5 @@ void ReleaseSceneResources_020bfcf0(SceneWork *work)
     for (i = 0; i < 4; i++) {
         FreePointerIfSet_020ba294(&work->buffers[i].buffer);
     }
-    FreeResourceBufferAndProbeHeap_02001474(work->resourceBuffer);
+    return FreeResourceBufferAndProbeHeap_02001474(work->resourceBuffer);
 }

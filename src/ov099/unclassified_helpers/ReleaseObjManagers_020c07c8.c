@@ -12,7 +12,7 @@ typedef struct {
 extern void Slot_UnlinkAll_0204f104(void *manager);
 extern int Obj_Release_0204eff8(void *manager);
 
-void ReleaseObjManagers_020c07c8(SceneWork *work)
+unsigned int ReleaseObjManagers_020c07c8(SceneWork *work)
 {
     ObjManager *manager;
 
@@ -21,5 +21,5 @@ void ReleaseObjManagers_020c07c8(SceneWork *work)
     Obj_Release_0204eff8(manager);
     manager = &work->objManagers[0];
     Slot_UnlinkAll_0204f104(manager);
-    Obj_Release_0204eff8(manager);
+    return Obj_Release_0204eff8(manager);
 }

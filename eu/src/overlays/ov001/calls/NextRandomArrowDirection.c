@@ -2,7 +2,7 @@
 
 extern u32 NextSharedRandom16Scaled();
 
-void NextRandomArrowDirection(void) {
+u32 NextRandomArrowDirection(void) {
   NextSharedRandom16Scaled(10);
-  NextSharedRandom16Scaled(4);
+  return NextSharedRandom16Scaled(4);
 }

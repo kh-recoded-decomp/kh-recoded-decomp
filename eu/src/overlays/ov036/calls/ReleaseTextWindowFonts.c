@@ -3,7 +3,7 @@
 extern u32 gTextWindowResourceTable;
 extern u32 FreeResourceBufferAndProbeHeap();
 
-void ReleaseTextWindowFonts(void) {
+u32 ReleaseTextWindowFonts(void) {
   FreeResourceBufferAndProbeHeap(gTextWindowResourceTable + 0x68a8);
-  FreeResourceBufferAndProbeHeap(gTextWindowResourceTable + 0x644c);
+  return FreeResourceBufferAndProbeHeap(gTextWindowResourceTable + 0x644c);
 }

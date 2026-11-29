@@ -8,8 +8,8 @@ typedef struct {
 extern void Slot_UnlinkAll_0204f104(void *pool);
 extern int Obj_Release_0204eff8(void *object);
 
-void ReleaseSlotPool_020c01ac(SlotPoolOwner *owner)
+u32 ReleaseSlotPool_020c01ac(SlotPoolOwner *owner)
 {
     Slot_UnlinkAll_0204f104(owner->slotPool);
-    Obj_Release_0204eff8(owner->slotPool);
+    return Obj_Release_0204eff8(owner->slotPool);
 }

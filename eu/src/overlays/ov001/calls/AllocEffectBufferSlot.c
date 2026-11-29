@@ -24,7 +24,7 @@ extern EffectManager *gFieldEntryPoolManager;
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int alignment);
 
-void AllocEffectBufferSlot(EffectEntry *entry, u32 size)
+void *AllocEffectBufferSlot(EffectEntry *entry, u32 size)
 {
     BufferSlot *slots = gFieldEntryPoolManager->slots;
     BufferSlot *slot = &slots[entry->slotIndex];
@@ -32,5 +32,5 @@ void AllocEffectBufferSlot(EffectEntry *entry, u32 size)
     slot->kind = entry->kind;
     slot->resourceId = entry->resourceId;
     slot->size = size;
-    slot->buffer = NNS_FndAllocFromDefaultExpHeapEx(size, -4);
+    return slot->buffer = NNS_FndAllocFromDefaultExpHeapEx(size, -4);
 }
