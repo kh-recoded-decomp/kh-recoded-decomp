@@ -16,7 +16,7 @@ int IsPointWithinActiveCameraView(void *point,int planes) {
     result = IsPointInViewBounds(point,planes);
     return result;
   case 2:
-    result = IsPointInViewDepth();
+    result = IsPointInViewDepth(point,planes);
     return result;
   case 3:
     result = IsWithinPlaneSet_0203ebdc(point,planes);

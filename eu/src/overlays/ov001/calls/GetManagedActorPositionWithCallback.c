@@ -13,7 +13,7 @@ int GetManagedActorPositionWithCallback(int index) {
     return 0;
   }
   if (*(code **)(entry + 0x224) != (code *)0x0) {
-    result = (**(code **)(entry + 0x224))();
+    result = (**(code **)(entry + 0x224))(entry);
     return result;
   }
   return entry + 0xbc;

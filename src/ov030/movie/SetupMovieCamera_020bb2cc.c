@@ -2,7 +2,7 @@
 #include "nitro/fx_types.h"
 
 extern int func_ov042_020bd4bc(void);
-extern void func_ov042_020be548(void);
+extern void func_ov042_020be548(const VecFx32 *direction);
 extern void func_ov042_020bd394(int value);
 extern void func_ov042_020bd334(fx32 distance);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
@@ -13,7 +13,7 @@ extern void func_ov042_020bd600(int value);
 extern void func_ov042_020bd59c(int extent);
 extern int func_ov042_020bd0fc(int first, int second);
 
-void SetupMovieCamera_020bb2cc(VecFx32 *focus, int angle, fx32 distance, int extent, BOOL resetSource, int tilt)
+void SetupMovieCamera_020bb2cc(VecFx32 *focus, int angle, fx32 distance, int extent, const VecFx32 *direction, int tilt)
 {
     VecFx32 goal;
     VecFx32 offset;
@@ -21,8 +21,8 @@ void SetupMovieCamera_020bb2cc(VecFx32 *focus, int angle, fx32 distance, int ext
     VecFx32 sum;
 
     func_ov042_020bd4bc();
-    if (resetSource) {
-        func_ov042_020be548();
+    if (direction != NULL) {
+        func_ov042_020be548(direction);
     }
     func_ov042_020bd394(angle);
     func_ov042_020bd334(distance);

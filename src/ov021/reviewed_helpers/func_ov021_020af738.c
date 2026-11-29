@@ -16,7 +16,7 @@ int func_ov021_020af738(void *point,int planes) {
     result = func_0203eab0(point,planes);
     return result;
   case 2:
-    result = func_ov043_020bd1ec();
+    result = func_ov043_020bd1ec(point,planes);
     return result;
   case 3:
     result = IsWithinPlaneSet_0203e958(point,planes);

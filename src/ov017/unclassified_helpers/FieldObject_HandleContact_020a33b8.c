@@ -80,7 +80,7 @@ typedef struct PushSystem {
 
 extern const VecFx32 data_02053438;
 
-extern FieldObject *func_ov001_0208635c(FieldManager *manager);
+extern FieldObject *func_ov001_0208635c(FieldManager *manager, int index);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
 extern PushSystem *GetBoundedEntryField_0206db5c(int index);
@@ -114,7 +114,7 @@ void FieldObject_HandleContact_020a33b8(void *arg0, void *arg1, VecFx32 *directi
     manager = object->manager;
     if ((object->trigger != NULL && object->trigger->kind == 3) || object->linkId != -1) {
         if (object->linkId != -1) {
-            linked = func_ov001_0208635c(manager);
+            linked = func_ov001_0208635c(manager, object->linkId);
             if (linked->trigger == NULL || linked->trigger->kind != 3) {
                 normal = data_02053438;
             } else {
