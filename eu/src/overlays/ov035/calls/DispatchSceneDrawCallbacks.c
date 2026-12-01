@@ -3,7 +3,16 @@
 extern unsigned int gMovieContextState;
 extern unsigned int DrawVisibleSceneSlots(void);
 extern unsigned int RunFlaggedEventCallbacks(void);
+/* FieldScene_DrawHookNoop returns the value it is given. Here its result is unused, and the ROM
+   calls it with r0 still holding the flag the caller has just tested (0x10): CodeWarrior
+   keeps the bare call, other compilers pass the flag. */
+#if defined(__MWERKS__)
 extern unsigned int FieldScene_DrawHookNoop(void);
+#define FieldScene_DrawHookNoopNoArg() FieldScene_DrawHookNoop()
+#else
+extern unsigned int FieldScene_DrawHookNoop(unsigned int value);
+#define FieldScene_DrawHookNoopNoArg() FieldScene_DrawHookNoop(0x10)
+#endif
 extern unsigned int UpdateActorSlotsAndBillboards(void);
 extern unsigned int func_020bd2a4(void);
 extern unsigned int GetManagedActorCount(void);
@@ -38,7 +47,7 @@ void DispatchSceneDrawCallbacks(void)
         UpdateActorSlotsAndBillboards();
     }
     if ((*(u16 *)(work + 0x22) & 0x10) != 0) {
-        FieldScene_DrawHookNoop();
+        FieldScene_DrawHookNoopNoArg();
     }
     blocked = GetOverlay41PhaseActiveFlag();
     if (blocked != 0) {

@@ -6,7 +6,16 @@ extern unsigned int PopVramState();
 extern unsigned int ReleaseMovieResources();
 extern unsigned int ReleaseSeqArcHeapLevel();
 extern unsigned int SuspendTaskAndSetFlag();
+/* AreaSceneCleanupNoOp returns the value it is given. Here its result is unused, and the ROM
+   calls it with whatever r0 holds after the previous call: CodeWarrior keeps the bare
+   call, other compilers pass 0. */
+#if defined(__MWERKS__)
 extern unsigned int AreaSceneCleanupNoOp();
+#define AreaSceneCleanupNoOpNoArg() AreaSceneCleanupNoOp()
+#else
+extern u32 AreaSceneCleanupNoOp(u32 value);
+#define AreaSceneCleanupNoOpNoArg() AreaSceneCleanupNoOp(0)
+#endif
 extern unsigned int StoreToGlobalPtr4Field28();
 extern unsigned int ActorRegistry_ClearCollisionResult();
 extern unsigned int ShutdownSceneContext();
@@ -18,7 +27,7 @@ extern unsigned int FreeMovieSlotBuffers();
 extern unsigned int FreeAreaMaterialFadeWork();
 
 unsigned int AreaSceneState_ReleaseResourcesAndExit(void) {
-  AreaSceneCleanupNoOp();
+  AreaSceneCleanupNoOpNoArg();
   FreeMovieSlotBuffers();
   FreeMovieCharacterBuffers();
   ReleaseMovieResources();

@@ -13,7 +13,7 @@ typedef struct {
 extern const LayerIdSet4 data_ov039_020be740;
 extern const LayerLoaderSet4 data_ov039_020be7ec;
 extern int data_ov039_020bea00;
-extern void PXI_Init_020b9d48(int layers, int id);
+extern u32 PXI_Init_020b9d48(int pool, u32 key);
 extern int UpdateWidgetLayerDefault_020b9df0(int layers, int id);
 
 void LoadBgLayerSet4_020bac24(void)

@@ -9,7 +9,7 @@ typedef struct ScriptOperand {
 typedef struct ScriptContext ScriptContext;
 
 extern int ScriptVm_ReadOperandInt(ScriptContext *context, ScriptOperand *operand);
-extern void *GetScriptInventoryEntryCount(void);
+extern u16 GetScriptInventoryEntryCount(int index);
 extern void WriteSessionPackedBits(int bitOffset, u32 bitCount, u32 value);
 
 BOOL ScriptCmd_StoreFifoReady(ScriptContext *context, ScriptOperand *operands)
@@ -19,8 +19,7 @@ BOOL ScriptCmd_StoreFifoReady(ScriptContext *context, ScriptOperand *operands)
     u8 bitCount = (u16)(field >> 16);
     BOOL ready;
 
-    ScriptVm_ReadOperandInt(context, &operands[1]);
-    if (GetScriptInventoryEntryCount() != NULL) {
+    if (GetScriptInventoryEntryCount(ScriptVm_ReadOperandInt(context, &operands[1])) != 0) {
         ready = TRUE;
     } else {
         ready = FALSE;

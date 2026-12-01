@@ -6,7 +6,7 @@ typedef struct ActorManager {
 } ActorManager;
 
 extern ActorManager *g_actorManager_020a04e0;
-extern s32 func_ov001_0208a334(void);
+extern BOOL func_ov001_0208a334(void *actor);
 extern void func_ov001_0208a114(void *actor);
 
 void func_ov001_02088568(void)
@@ -17,7 +17,7 @@ void func_ov001_02088568(void)
     index = 0;
     do {
         if (g_actorManager_020a04e0->actorSlots[index] != 0 &&
-            (hasFlag = func_ov001_0208a334(), hasFlag != 0)) {
+            (hasFlag = func_ov001_0208a334(g_actorManager_020a04e0->actorSlots[index]), hasFlag != 0)) {
             func_ov001_0208a114(g_actorManager_020a04e0->actorSlots[index]);
         }
         index = index + 1;

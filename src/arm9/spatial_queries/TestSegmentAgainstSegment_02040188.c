@@ -117,7 +117,19 @@ static inline VecFx32 ComputeCrossProduct_02040500Value(const VecFx32 *a, const 
     return out;
 }
 #endif
+#if defined(__MWERKS__)
 extern Vec2Fx32 MakeVec2Fx32_02040530(fx32 x, fx32 y);
+#define MakeVec2Fx32_02040530Value MakeVec2Fx32_02040530
+#else
+extern Vec2Fx32 *MakeVec2Fx32_02040530(Vec2Fx32 *out, fx32 x, fx32 y);
+static inline Vec2Fx32 MakeVec2Fx32_02040530Value(fx32 x, fx32 y)
+{
+    Vec2Fx32 out;
+
+    MakeVec2Fx32_02040530(&out, x, y);
+    return out;
+}
+#endif
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern fx32 FX_Div_01ff9c84(fx32 numerator, fx32 denominator);
 extern fx32 FX_DivQ27_0203f4d8(fx32 numer, fx32 denom);
@@ -190,8 +202,8 @@ BOOL TestSegmentAgainstSegment_02040188(SegmentShapeRef *refA, SegmentShapeRef *
         {
             VecFx32 side = ComputeCrossProduct_02040500Value(&normal, &dirA);
             VecFx32 offset = SubtractVecFx32Into_0203f4a8Value(&segB->start, &segA->start);
-            Vec2Fx32 start = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&offset, &dirA), VEC_DotProduct_01ff9e6c(&offset, &side));
-            Vec2Fx32 dir = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&dirB, &dirA), VEC_DotProduct_01ff9e6c(&dirB, &side));
+            Vec2Fx32 start = MakeVec2Fx32_02040530Value(VEC_DotProduct_01ff9e6c(&offset, &dirA), VEC_DotProduct_01ff9e6c(&offset, &side));
+            Vec2Fx32 dir = MakeVec2Fx32_02040530Value(VEC_DotProduct_01ff9e6c(&dirB, &dirA), VEC_DotProduct_01ff9e6c(&dirB, &side));
             fx32 t = FX_Div_01ff9c84(start.y, -dir.y);
             fx32 along;
 

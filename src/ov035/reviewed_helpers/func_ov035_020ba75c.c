@@ -3,7 +3,16 @@
 extern unsigned int data_ov035_020bc4e0;
 extern unsigned int DrawVisibleSceneSlots_02067d48();
 extern unsigned int RunFlaggedEventCallbacks_0206daa8();
+/* _fp_init_020876ac returns the value it is given. Here its result is unused, and the ROM
+   calls it with r0 still holding the flag the caller has just tested (0x10): CodeWarrior
+   keeps the bare call, other compilers pass the flag. */
+#if defined(__MWERKS__)
 extern unsigned int _fp_init_020876ac();
+#define _fp_init_020876acNoArg() _fp_init_020876ac()
+#else
+extern unsigned int _fp_init_020876ac(unsigned int value);
+#define _fp_init_020876acNoArg() _fp_init_020876ac(0x10)
+#endif
 extern unsigned int func_02035dd0();
 extern unsigned int func_020bd284();
 extern unsigned int func_ov001_0206dc38();
@@ -36,7 +45,7 @@ void func_ov035_020ba75c(void) {
     func_02035dd0();
   }
   if ((*(u16 *)(work + 0x22) & 0x10) != 0) {
-    _fp_init_020876ac();
+    _fp_init_020876acNoArg();
   }
   blocked = func_ov035_020bae74();
   if (blocked != 0) {

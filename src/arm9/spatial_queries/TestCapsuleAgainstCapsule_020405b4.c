@@ -111,12 +111,24 @@ static inline VecFx32 ApplySignToVecFx32_02040c0cValue(const VecFx32 *v, int sig
     return out;
 }
 #endif
+#if defined(__MWERKS__)
+extern Vec2Fx32 MakeVec2Fx32_02040530(fx32 x, fx32 y);
+#define MakeVec2Fx32_02040530Value MakeVec2Fx32_02040530
+#else
+extern Vec2Fx32 *MakeVec2Fx32_02040530(Vec2Fx32 *out, fx32 x, fx32 y);
+static inline Vec2Fx32 MakeVec2Fx32_02040530Value(fx32 x, fx32 y)
+{
+    Vec2Fx32 out;
+
+    MakeVec2Fx32_02040530(&out, x, y);
+    return out;
+}
+#endif
 extern fx32 func_01ffaff4(VecFx32 *src, VecFx32 *dst);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void NegateVecFx32_0204aa40(VecFx32 *vec);
 extern fx32 AbsDotProduct_0204a96c(const VecFx32 *a, const VecFx32 *b);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
-extern Vec2Fx32 MakeVec2Fx32_02040530(fx32 x, fx32 y);
 extern Vec2Fx32 ScaleAddVec2Fx32_02040b44(int scale, const Vec2Fx32 *dir, const Vec2Fx32 *origin);
 extern int Abs_0203f228(int value);
 extern int Sign_0203f240(fx32 value);
@@ -193,8 +205,8 @@ fallback:
         {
             VecFx32 side = ComputeCrossProduct_02040500Value(&normal, &dirB);
             VecFx32 relPos = SubtractVecFx32Into_0203f4a8Value(&capA->base, &capB->base);
-            Vec2Fx32 p = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&relPos, &dirB), VEC_DotProduct_01ff9e6c(&relPos, &side));
-            Vec2Fx32 d = MakeVec2Fx32_02040530(VEC_DotProduct_01ff9e6c(&dirA, &dirB), VEC_DotProduct_01ff9e6c(&dirA, &side));
+            Vec2Fx32 p = MakeVec2Fx32_02040530Value(VEC_DotProduct_01ff9e6c(&relPos, &dirB), VEC_DotProduct_01ff9e6c(&relPos, &side));
+            Vec2Fx32 d = MakeVec2Fx32_02040530Value(VEC_DotProduct_01ff9e6c(&dirA, &dirB), VEC_DotProduct_01ff9e6c(&dirA, &side));
             BOOL crosses;
 
             halfWidth = FX_Sqrt_01ff9cfc((fx32)(Square_0203f268(capB->radius) - Square_0203f268(dist)));
