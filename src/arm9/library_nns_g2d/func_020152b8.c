@@ -43,7 +43,9 @@ typedef struct NNSG2dImagePaletteProxy {
     BOOL bExtendedPlt;
     NNSG2dVRamLocation vramLocation;
 } NNSG2dImagePaletteProxy;
+#if defined(__MWERKS__)
 extern void InitializeVRamLocation_(NNSG2dVRamLocation * pVramLocation);
+#endif
 static inline void InitializeVRamLocation_ (NNSG2dVRamLocation * pVramLocation)
 {
     int i;

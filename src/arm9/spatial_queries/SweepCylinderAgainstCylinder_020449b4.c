@@ -227,7 +227,12 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
     fx32 halfLengthA;
 
     if (parallel) {
+#if defined(__MWERKS__)
         GetUnitRejectionFromAxis_0204aea8(&axis, &delta, &Normalized(&halfA));
+#else
+        VecFx32 rvalue0 = Normalized(&halfA);
+        GetUnitRejectionFromAxis_0204aea8(&axis, &delta, &rvalue0);
+#endif
         VEC_NormalizeUnchecked_01ff9f88(&axis, &axis);
     } else {
         VEC_NormalizeUnchecked_01ff9f88(&cross, &axis);
@@ -257,9 +262,20 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
 
             if (AreVecsWithinRange16_0204a8f4(&side, &data_02053438)) {
                 const VecFx32 *otherHalf = halves[other];
+#if defined(__MWERKS__)
                 const VecFx32 *nearEnd = &VecAdd(&delta, &Negated(*otherHalf));
+#else
+                VecFx32 rvalue1 = Negated(*otherHalf);
+                VecFx32 rvalue2 = VecAdd(&delta, &rvalue1);
+                const VecFx32 *nearEnd = &rvalue2;
+#endif
                 VecFx32 rejA = RejectFromAxis(nearEnd, axisI, VEC_DotProduct_01ff9e6c(nearEnd, axisI));
+#if defined(__MWERKS__)
                 const VecFx32 *farEnd = &VecAdd(&delta, otherHalf);
+#else
+                VecFx32 rvalue3 = VecAdd(&delta, otherHalf);
+                const VecFx32 *farEnd = &rvalue3;
+#endif
                 VecFx32 rejB = RejectFromAxis(farEnd, axisI, VEC_DotProduct_01ff9e6c(farEnd, axisI));
 
                 if (VEC_Mag_01ff9f28(&rejA) < VEC_Mag_01ff9f28(&rejB)) {
@@ -268,7 +284,12 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
                     axis = Normalized(&rejB);
                 }
             } else {
+#if defined(__MWERKS__)
                 const VecFx32 *unitSide = &Normalized(&side);
+#else
+                VecFx32 rvalue4 = Normalized(&side);
+                const VecFx32 *unitSide = &rvalue4;
+#endif
                 VecFx32 normal = *unitSide;
                 VecFx32 perp = Cross(&normal, axisI);
                 dist = VEC_DotProduct_01ff9e6c(&normal, &delta);

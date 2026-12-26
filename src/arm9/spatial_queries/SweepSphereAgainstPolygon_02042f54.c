@@ -160,7 +160,12 @@ BOOL SweepSphereAgainstPolygon_02042f54(Sphere **sphereRef, CollisionPolygon **p
     if (verticalOnly && flatPolygon) {
         useVertical = TRUE;
     }
+#if defined(__MWERKS__)
     dirRef = &NormalizedDirection(velocity, verticalOnly);
+#else
+    VecFx32 rvalue0 = NormalizedDirection(velocity, verticalOnly);
+    dirRef = &rvalue0;
+#endif
     dir = *dirRef;
     edgeCount = polygon->edgeCount;
     for (i = 0; i < edgeCount; i++) {

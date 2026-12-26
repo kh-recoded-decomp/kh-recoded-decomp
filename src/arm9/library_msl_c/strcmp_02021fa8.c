@@ -37,8 +37,18 @@ int strcmp_02021fa8(const char *str1, const char *str2)
         goto adjust;
 
     while (l1 == r1) {
+#if defined(__MWERKS__)
         l1 = *(++((int *)left));
+#else
+        left += sizeof(int);
+        l1 = *(int *)left;
+#endif
+#if defined(__MWERKS__)
         r1 = *(++((int *)right));
+#else
+        right += sizeof(int);
+        r1 = *(int *)right;
+#endif
         x = l1 + K2;
         if (x & K1)
             goto adjust;
