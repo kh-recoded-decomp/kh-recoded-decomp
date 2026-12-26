@@ -43,8 +43,8 @@ void ShutdownScreenWork_020bd990(void) {
     data_ov035_020bc4e0->savedX = GetBoundedEntryField_0206db5c(0)->placement->savedX;
     data_ov035_020bc4e0->savedY = GetBoundedEntryField_0206db5c(0)->placement->savedY;
     if (func_ov035_020bafb4() >= 0) {
-        func_ov035_020bafb4();
 #if defined(__MWERKS__)
+        func_ov035_020bafb4();
         func_ov019_020a3640(func_ov001_02087214());
 #else /* the index is still in r0 on the DS */
         func_ov019_020a3640(func_ov001_02087214(func_ov035_020bafb4()));
