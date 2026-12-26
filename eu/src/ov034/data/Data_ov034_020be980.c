@@ -4,6 +4,13 @@
 
 extern u8 data_ov001_020a0101[];
 
+#if !defined(__MWERKS__)
+/* These four bytes are small numbers of the table, not an address: they only
+   look like the address the symbol has on the DS, which it need not have
+   in another build. */
+#define data_ov001_020a0101 ((u8 *)0x020A0101)
+#endif
+
 void *gResultsMemberBonusValues[30] = {
     (void *)0x09010608,
     (void *)data_ov001_020a0101,

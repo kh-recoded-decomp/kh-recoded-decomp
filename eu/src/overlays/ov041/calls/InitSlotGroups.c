@@ -20,6 +20,9 @@ extern void ClearFast(int value, void *dst, u32 size);
 extern void SetSlotKeyAndRebind(void *slot, void *key, int flag);
 extern void ReleaseSharedRecordSlot(void *info);
 extern void RegisterSessionCallback(int callback);
+#if !defined(__MWERKS__)
+extern void UpdateStageMarkers(void);
+#endif
 
 typedef struct SlotGroup {
     u8 *slots;
@@ -66,5 +69,9 @@ void InitSlotGroups(void)
         groupIndex++;
     } while (groupIndex < 4);
     ReleaseSharedRecordSlot(info);
+#if defined(__MWERKS__)
     RegisterSessionCallback(0x20bdb75);
+#else
+    RegisterSessionCallback((u32)UpdateStageMarkers);
+#endif
 }

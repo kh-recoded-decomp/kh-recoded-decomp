@@ -1,3 +1,4 @@
+#define StepFadeInTween_02066ce0 StepFadeInTween
 #define func_ov001_02066cb4 FinishFadeTween
 #define NNSi_FndGetCurrentRootHeap_0202a764 GetRunningTaskWork
 #define func_ov001_02066da4 SubScene9_StartFade

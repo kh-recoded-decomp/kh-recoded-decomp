@@ -14,7 +14,13 @@ extern unsigned int FieldScene_DrawHookNoop(unsigned int value);
 #define FieldScene_DrawHookNoopNoArg() FieldScene_DrawHookNoop(0x10)
 #endif
 extern unsigned int UpdateActorSlotsAndBillboards(void);
+#if defined(__MWERKS__)
 extern unsigned int func_020bd2a4(void);
+#else
+/* The address is overlay 41's; only called while its phase flag is set. */
+extern void DrawStageItems(void);
+#define func_020bd2a4 DrawStageItems
+#endif
 extern unsigned int GetManagedActorCount(void);
 extern unsigned int UpdateActiveSubModeCamera(int);
 extern unsigned int GetOverlay41PhaseActiveFlag(void);

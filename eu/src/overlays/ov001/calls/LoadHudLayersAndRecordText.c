@@ -65,7 +65,13 @@ extern int CountAssignedFieldSlots(void);
 extern void *FindActiveRecordById(void *pool, u32 recordId);
 extern void TagTracker_InvokeCallback(void *pool, void *record);
 extern void BuildSlotLabelWindows(HudContext *context);
+#if defined(__MWERKS__)
 extern void func_020cf02c(void *object, int arg);
+#else
+/* The address is overlay 41's, loaded whenever these layers are asked for. */
+extern void CreateStageCaption(void *caption);
+#define func_020cf02c(object, arg) CreateStageCaption(object)
+#endif
 extern void AcquireRecordManager(void);
 extern void ReleaseRecordManager(void);
 extern int AcquireRecordSlot(int slot, int param);
