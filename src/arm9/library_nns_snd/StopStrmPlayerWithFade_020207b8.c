@@ -15,6 +15,9 @@ typedef struct StrmPlayer {
     BOOL playFlag : 1;
     BOOL unk_bit2 : 1;
     BOOL stopFlag : 1;
+#if !defined(__MWERKS__)
+    BOOL : 0; /* CodeWarrior gives the bit-fields above their whole BOOL */
+#endif
     u8 pad_11c[0x158 - 0x11c];
     int fadeCounter;
 } StrmPlayer;

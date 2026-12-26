@@ -6,6 +6,9 @@ typedef struct Tween {
     u8 unknown_00[0x18];
     u32 unknownFlags : 2;
     u32 finished : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 unknown_1c[0x0c];
 } Tween;
 

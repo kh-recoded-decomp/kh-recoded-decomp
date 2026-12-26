@@ -4,6 +4,9 @@ typedef struct {
     u8 pad_00[0x2c];
     s32 activeFlag : 1;
     s32 startFlag : 1;
+#if !defined(__MWERKS__)
+    s32 : 0; /* CodeWarrior gives the bit-fields above their whole s32 */
+#endif
     u8 pad_30[0x48 - 0x30];
     u32 alarmNo;
     u32 chBitMask;

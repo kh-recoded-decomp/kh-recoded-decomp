@@ -5,6 +5,9 @@ typedef struct {
     u32 bit0 : 1;
     u32 frozen : 1;
     u32 reset : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_0c[6];
     u16 timer;
     u8 pad_14[0x1cc];

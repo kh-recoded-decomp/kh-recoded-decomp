@@ -7,6 +7,9 @@ typedef struct {
     s32 queuedCount;
     u8 pad_048[0x8];
     u32 isDirty : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_054[0x72];
     u16 idLow;
     u16 idHigh;

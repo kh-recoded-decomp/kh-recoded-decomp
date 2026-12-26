@@ -2,6 +2,9 @@
 
 typedef struct {
     u32 baseIndex : 9;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_04[4];
     u32 bits : 3;
     u32 scattering : 1;

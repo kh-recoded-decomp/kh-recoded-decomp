@@ -11,6 +11,9 @@ typedef struct FieldState {
     u8 pad_000[0x214];
     u32 lowFlags : 13;
     u32 selectionLocked : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_218[0x3c];
     u8 selection;
     u8 pad_255[0x25a7];

@@ -25,6 +25,9 @@ typedef struct Session {
     u8 pad_020c[0x214 - 0x20c];
     u32 unk_214_0 : 3;
     u32 locked : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_0218[0x220 - 0x218];
     Checkpoint checkpoint;
     u8 pad_1f10[0x2748 - 0x1f10];

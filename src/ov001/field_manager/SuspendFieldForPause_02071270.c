@@ -18,6 +18,9 @@ typedef struct {
     u32 isPaused : 1;
     u32 unk_480_5 : 4;
     u32 showSlotRecords : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_484[0xD0];
     TickTween tickerTween;
     u8 pad_570[0x6C];

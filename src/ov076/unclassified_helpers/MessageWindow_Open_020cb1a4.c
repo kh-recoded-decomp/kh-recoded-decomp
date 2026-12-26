@@ -13,6 +13,9 @@ typedef struct MessageWindow {
     u32 finished : 1;
     u32 unk_9C38_1 : 1;
     u32 animating : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u16 boxWidth;
     u8 pad_9C3E[2];
     u16 scrollLine;

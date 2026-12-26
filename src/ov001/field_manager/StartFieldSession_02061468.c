@@ -65,6 +65,9 @@ typedef struct FieldSession {
     u32 flag15 : 1;
     u32 difficulty : 2;
     u32 started : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_218[4];
     int param;
     u8 pad_220[0x24a - 0x220];

@@ -104,6 +104,9 @@ typedef struct CameraManager {
     s32 pathActive;
     u8 buffers[0x128 - 0xf8];
     s32 climbing : 1;
+#if !defined(__MWERKS__)
+    s32 : 0; /* CodeWarrior gives the bit-fields above their whole s32 */
+#endif
     u8 pad_12c[0x13c - 0x12c];
     FollowControl follow;
 } CameraManager;

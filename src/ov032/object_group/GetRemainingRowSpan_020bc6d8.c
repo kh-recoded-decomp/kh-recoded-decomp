@@ -2,6 +2,9 @@
 
 typedef struct {
     u32 position : 9;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_04[0x1dc];
 } RowEntry;
 

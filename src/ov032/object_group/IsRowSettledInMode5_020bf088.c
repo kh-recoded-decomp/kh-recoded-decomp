@@ -6,6 +6,9 @@ typedef struct {
     u32 targetPhase : 5;
     u32 high : 4;
     u32 mode : 4;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_08[0x1d8];
 } RowEntry;
 
