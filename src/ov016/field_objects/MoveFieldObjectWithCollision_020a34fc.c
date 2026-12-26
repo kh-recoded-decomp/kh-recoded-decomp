@@ -87,9 +87,21 @@ void MoveFieldObjectWithCollision_020a34fc(FieldObject *object, BOOL keepVelocit
 {
     QueryWorkspace workspace;
     CollisionQuery query;
+#if defined(__MWERKS__)
     s32 swept[6];
     VecFx32 sweepDelta;
     CollisionShape shape;
+#else
+    /* The sweep reads the delta and the swept box right after the shape, as the ROM's frame has them. */
+    struct {
+        CollisionShape shape;
+        VecFx32 delta;
+        s32 box[6];
+    } sweep;
+#define swept sweep.box
+#define sweepDelta sweep.delta
+#define shape sweep.shape
+#endif
     VecFx32 carrier;
     VecFx32 move;
     VecFx32 velocity;

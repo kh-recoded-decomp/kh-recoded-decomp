@@ -4,7 +4,11 @@ extern int func_02004938(void);
 extern void func_0200494c(int state);
 #endif
 extern void func_02002af8(void *queue);
+#if defined(__MWERKS__)
 extern void func_0200a200(void *file);
+#else
+extern void func_0200a200(void *file, int result);
+#endif
 extern int func_0200a67c(void *archive, int arg);
 extern void func_0200a828(void *command);
 
@@ -24,7 +28,11 @@ void CompleteFileTransfer_0200b178(void *context, int result)
         return;
     }
 
+#if defined(__MWERKS__)
     func_0200a200(file);
+#else /* the result is still in r1 on the DS */
+    func_0200a200(file, result);
+#endif
     next = (void *)func_0200a67c(context, 1);
     if (next == 0) {
         return;

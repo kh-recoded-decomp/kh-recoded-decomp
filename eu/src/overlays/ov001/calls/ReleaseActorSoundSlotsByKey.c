@@ -11,7 +11,11 @@ void ReleaseActorSoundSlotsByKey(int owner,u32 firstId,u32 secondId) {
   index = 0;
   do {
     slot = (u8 *)(owner + 0x3b4 + index * 2);
+#if defined(__MWERKS__)
     if ((((slot[1] != '\0') && (entry = (u16 *)GetStageEntrySlot(), entry != (u16 *)0x0)
+#else /* the number is still in r0 on the DS */
+    if ((((slot[1] != '\0') && (entry = (u16 *)GetStageEntrySlot(slot[1]), entry != (u16 *)0x0)
+#endif
          ) && (*(int *)(entry + 2) != 0)) &&
        (((firstId == 0xffff && (secondId == 0xffff)) ||
         ((*entry == firstId && (entry[1] == secondId)))))) {

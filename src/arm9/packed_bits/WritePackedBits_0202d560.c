@@ -10,7 +10,13 @@ void WritePackedBits_0202d560(u32 *base, u32 bitOffset, u32 bitCount, u32 value)
             n = 0x20 - bitOffset;
             mask = (n == 0x20) ? 0xffffffff : (1u << n) - 1;
             bitCount -= n;
+#if defined(__MWERKS__)
             *base = (*base & ~mask) | (mask & (value >> bitCount));
+#else
+            /* Runs longer than a word are cleared with this: the ARM shift
+               by 32 or more gives 0, which C does not promise. */
+            *base = (*base & ~mask) | (bitCount < 32 ? mask & (value >> bitCount) : 0);
+#endif
             base++;
             bitOffset = 0;
         } while ((int)bitCount > 0x20);

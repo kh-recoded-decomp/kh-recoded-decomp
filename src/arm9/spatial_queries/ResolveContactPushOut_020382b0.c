@@ -194,7 +194,11 @@ void ResolveContactPushOut_020382b0(void *world, s32 unused, Mover *mover, Hit *
     VecFx32 axisVec;
     VecFx32 bestAxisVec;
     VecFx32 otherNormal;
+#if defined(__MWERKS__)
     u8 history[4];
+#else
+    u8 history[6]; /* one per pass of the loop; the ROM's last two land on a spent temporary */
+#endif
     u8 count;
     u8 j;
     CollObject *object;

@@ -25,7 +25,11 @@ extern void SetContextConfigFlag1ad0_02067a5c(u32 value);
 extern void func_ov002_020679ac(u32 value, u32 extra);
 extern void func_ov002_02067974(u32 value, u32 extra, void *buffer);
 
+#if defined(__MWERKS__)
 extern void LoadStoredPlayerCard_020671f4(void *buffer);
+#else
+extern void LoadStoredPlayerCard_020671f4(void *buffer, int index);
+#endif
 extern u32 GetContextSlotCount_020672f4(void);
 extern u32 IsContextSlotFlagSet_02067310(u32 value);
 extern void ExportSlotConfigFlags_02067334(u32 value);
@@ -126,7 +130,11 @@ u32 DispatchContextCommand_02066c78(u32 command, u32 value, u32 extra, void *buf
     } else {
         switch (command) {
         case 0:
+#if defined(__MWERKS__)
             LoadStoredPlayerCard_020671f4(buffer);
+#else /* the index is still in r1 on the DS */
+            LoadStoredPlayerCard_020671f4(buffer, value);
+#endif
             break;
         case 1:
             return GetContextSlotCount_020672f4();
