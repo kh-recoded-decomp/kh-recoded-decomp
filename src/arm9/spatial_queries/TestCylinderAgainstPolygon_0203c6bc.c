@@ -338,7 +338,12 @@ BOOL TestCylinderAgainstPolygon_0203c6bc(CylinderShapeRef *cylinderRef, Collisio
                         }
                     } else if (!isParallel && VEC_DotProduct_01ff9e6c(&axis, &edge->direction) != 0) {
                         fx32 cosine;
+#if defined(__MWERKS__)
                         const VecFx32 *cross = &CrossVec(&normal, &polygon->edges[i].direction);
+#else
+                        VecFx32 rvalue0 = CrossVec(&normal, &polygon->edges[i].direction);
+                        const VecFx32 *cross = &rvalue0;
+#endif
                         binormal = *cross;
                         rimLocal = MakeVec2(VEC_DotProduct_01ff9e6c(&rejection[nearest], &binormal), VEC_DotProduct_01ff9e6c(&rejection[nearest], &normal));
                         cosine = AbsDotProduct_0204a96c(&polygon->edges[i].direction, &axis);

@@ -304,8 +304,18 @@ BOOL TestBoxAgainstCylinder_0203b704(BoxShapeRef *boxRef, CylinderShapeRef *cyli
                 VecFx32 edgeDirection = GetEdgeDirection(box, axisA, axisB, edge);
                 VecFx32 edgeOffset = GetEdgeOffset(box, axisA, axisB, edge);
                 VecFx32 edgePoint = AddVec(&box->center, &edgeOffset);
+#if defined(__MWERKS__)
                 VecFx32 toStart = func_0204bc78(&SubtractVec(&edgePoint, &cylinder->start), &box->axes[k], flatAxis);
+#else
+                VecFx32 rvalue0 = SubtractVec(&edgePoint, &cylinder->start);
+                VecFx32 toStart = func_0204bc78(&rvalue0, &box->axes[k], flatAxis);
+#endif
+#if defined(__MWERKS__)
                 VecFx32 toEnd = func_0204bc78(&SubtractVec(&edgePoint, &cylinder->end), &box->axes[k], flatAxis);
+#else
+                VecFx32 rvalue1 = SubtractVec(&edgePoint, &cylinder->end);
+                VecFx32 toEnd = func_0204bc78(&rvalue1, &box->axes[k], flatAxis);
+#endif
                 s32 endSide = VEC_DotProduct_01ff9e6c(&toEnd, &axis) >= 0 ? 1 : -1;
                 s32 startSide = VEC_DotProduct_01ff9e6c(&toStart, &axis) >= 0 ? 1 : -1;
                 if (startSide == endSide) {

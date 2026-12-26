@@ -51,7 +51,11 @@ void NNS_GfdResetFrmTexVramState_0201391c (void)
     int i;
     u16 numSlot = data_0205a8c0.numSlot;
 
+#if defined(__MWERKS__)
     const numRegion = (numSlot > 1) ? numSlot + 1 : numSlot + 0;
+#else
+    const int numRegion = (numSlot > 1) ? numSlot + 1 : numSlot + 0;
+#endif
 
     for (i = 0; i < NNS_GFD_NUM_TEX_VRAM_REGION; i++) {
         if ( i < numRegion ) {

@@ -32,11 +32,25 @@ char *strcpy_02021e60(char *dst, const char *src)
     t &= K1;
     if (t)
         goto bytecopy;
+#if defined(__MWERKS__)
     --((int *)(destb));
+#else
+    destb -= sizeof(int);
+#endif
 
     do {
+#if defined(__MWERKS__)
         *(++((int *)(destb))) = w;
+#else
+        destb += sizeof(int);
+        *(int *)destb = w;
+#endif
+#if defined(__MWERKS__)
         w = *(++((int *)(fromb)));
+#else
+        fromb += sizeof(int);
+        w = *(int *)fromb;
+#endif
 
         t = w + K2;
         t &= ~w;
@@ -46,7 +60,11 @@ char *strcpy_02021e60(char *dst, const char *src)
     } while (1);
 
 adjust:
+#if defined(__MWERKS__)
     ++((int *)(destb));
+#else
+    destb += sizeof(int);
+#endif
 bytecopy:
     if ((*destb = *fromb) == 0)
         return dst;

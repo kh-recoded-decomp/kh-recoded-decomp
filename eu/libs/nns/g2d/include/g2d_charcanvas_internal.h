@@ -40,9 +40,13 @@ extern const NNSiG2dObjectSize sMaxObjectSizeTable[4][4];
 static inline int NNSi_G2dIntegerLog2(u32 value)
 {
     int leadingZeros = (int)value;
+#if defined(__MWERKS__)
     asm {
         clz leadingZeros, leadingZeros
     }
+#else
+    leadingZeros = value ? __builtin_clz(value) : 32;
+#endif
     return 31 - leadingZeros;
 }
 

@@ -1,3 +1,4 @@
+#define OSi_VBlankInterruptHandler_01ff8000 OSi_VBlankInterruptHandler
 #define InitVBlankInterrupt_020010cc InitVBlankInterrupt
 #define data_020569cc gVBlankCallbackState
 #define func_01ff8830 MI_CpuFill8
