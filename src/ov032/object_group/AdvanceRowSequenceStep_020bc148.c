@@ -4,6 +4,9 @@ typedef struct {
     u8 pad_00[8];
     u32 low : 16;
     u32 step : 6;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_0c[0x1d4];
 } RowEntry;
 

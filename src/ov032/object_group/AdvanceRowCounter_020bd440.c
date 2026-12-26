@@ -4,6 +4,9 @@ typedef struct {
     u8 pad_00[4];
     u32 low : 16;
     u32 state : 8;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_08[8];
     u16 counter;
     u8 pad_12[0x1ce];

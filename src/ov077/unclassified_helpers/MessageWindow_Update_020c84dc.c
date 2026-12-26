@@ -47,6 +47,9 @@ typedef struct {
     BOOL active : 1;
     BOOL selectedYes : 1;
     BOOL pressed : 1;
+#if !defined(__MWERKS__)
+    BOOL : 0; /* CodeWarrior gives the bit-fields above their whole BOOL */
+#endif
     u8 pad_9c3c[8];
     DialogCallback callbacks[3];
     SoundPair sounds[2];

@@ -13,6 +13,9 @@ typedef struct {
     u32 messageId;
     u8 pad_9c0c[0x9c38 - 0x9c0c];
     u32 active : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u16 highlightColor;
     u16 pad_9c3e;
     u16 scroll;

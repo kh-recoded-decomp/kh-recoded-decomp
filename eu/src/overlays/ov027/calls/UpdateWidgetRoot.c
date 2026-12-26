@@ -6,6 +6,9 @@ typedef struct WidgetRoot {
     u32 fadeUnk0 : 1;
     u32 fadeUnk1 : 1;
     u32 fadeFinished : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_646c[0x8];
     u16 allowedDirs;
     u8 pad_6476[0x2];

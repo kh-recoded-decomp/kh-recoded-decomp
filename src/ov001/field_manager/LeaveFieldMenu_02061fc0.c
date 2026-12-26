@@ -21,6 +21,9 @@ typedef struct SessionState {
     u32 skipRefresh : 1;
     u32 flag8 : 4;
     u32 flag12 : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_218[0x34];
     s16 loadedEntry;
     u8 pad_24e[0x1cbe];

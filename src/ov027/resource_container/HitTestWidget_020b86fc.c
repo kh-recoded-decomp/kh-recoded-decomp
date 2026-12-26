@@ -11,6 +11,9 @@ typedef struct Widget {
     u8 pad_00[0x94];
     u32 disabled : 1;
     u32 focusable : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_98[0x10];
     void (*onTouch)(struct Widget *widget);
 } Widget;

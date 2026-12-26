@@ -13,6 +13,9 @@ typedef struct FieldSession {
     u8 pad_0000[0x214];
     u32 unk0 : 7;
     u32 bgmLocked : 1;
+#if !defined(__MWERKS__)
+    u32 : 0; /* CodeWarrior gives the bit-fields above their whole u32 */
+#endif
     u8 pad_0218[0x25e0];
     BgmState bgm;
 } FieldSession;

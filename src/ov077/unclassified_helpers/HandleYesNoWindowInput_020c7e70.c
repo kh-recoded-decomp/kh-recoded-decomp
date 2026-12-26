@@ -19,6 +19,9 @@ typedef struct MessageWindow {
     BOOL finished : 1;
     BOOL cursorYes : 1;
     BOOL pressed : 1;
+#if !defined(__MWERKS__)
+    BOOL : 0; /* CodeWarrior gives the bit-fields above their whole BOOL */
+#endif
     u8 pad_9c3c[0x9c54 - 0x9c3c];
     ChoiceCallback onChoice;
     void *choiceArg;

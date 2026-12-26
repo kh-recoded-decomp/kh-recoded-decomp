@@ -26,6 +26,9 @@ typedef struct {
     VecFx32 pos;
     u16 reserved0 : 1;
     u16 useEntryPos : 1;
+#if !defined(__MWERKS__)
+    u16 : 0; /* CodeWarrior gives the bit-fields above their whole u16 */
+#endif
     u8 pad_1a[4];
     s8 effectIndex;
 } SlotEntry;
