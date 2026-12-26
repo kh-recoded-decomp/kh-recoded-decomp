@@ -9,10 +9,11 @@ extern void func_0201d53c(int seqArcNo, int index, int fadeFrame);
 
 #if defined(__MWERKS__)
 void StopSeqArcOrDefault_0204d960(int seqArcNo)
+{
 #else /* the other two stay in their registers on the DS */
 void StopSeqArcOrDefault_0204d960(int seqArcNo, int index, int fadeFrame)
-#endif
 {
+#endif
     if (seqArcNo == 0) {
         seqArcNo = *(int *)(g_soundWork_0206084c + 0xa4);
     }
