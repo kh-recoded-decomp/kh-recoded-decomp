@@ -37,6 +37,11 @@ void InitRandomFromEntropy_02029ad8(void)
     u64 seed64;
     int i;
 
+#if !defined(__MWERKS__)
+    /* The DS code mixes into whatever the registers held. */
+    seed32 = 0;
+    seed64 = 0;
+#endif
     OS_GetLowEntropyData_02004c24(entropy);
     for (i = 0; i < 8; i++) {
         seed32 ^= entropy[i];

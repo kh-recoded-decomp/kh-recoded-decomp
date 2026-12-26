@@ -22,7 +22,15 @@ void FillRandomEmptySlots_020b6188(Ov024Board *board, int count) {
             int slotIndex = (int)(DivModS32_02023dbc(start + offset, 6) >> 32);
             if (board->slotValues[slotIndex] < 0) {
                 board->slotValues[slotIndex] = PickRandomSetBit_020b6554(freeMask);
+#if defined(__MWERKS__)
                 freeMask ^= 1 << board->slotValues[slotIndex];
+#else
+                /* -1 when no piece is left: the ARM shift then gives 0,
+                   which C does not promise. */
+                if (board->slotValues[slotIndex] >= 0) {
+                    freeMask ^= 1 << board->slotValues[slotIndex];
+                }
+#endif
                 break;
             }
         }

@@ -424,6 +424,11 @@ void MoveActorAndSnapToGround_02037870(VecFx32 *pos, VecFx32 *vel, CollActor *ac
     query.unk_2C = 0x800;
     query.sweep = &sweep;
     query.unk_3D = 1;
+#if !defined(__MWERKS__)
+    /* The game never sets this byte before the first query and reads whatever the stack holds: whether a
+       moving target is swept along with the actor. Give it the default of CollisionQuery_Init. */
+    query.unk_3E = 1;
+#endif
     query.onContact = MakeCallback(func_02036d20, &state);
     query.filter = MakeCallback(func_02037528, &state);
     hitContext.actor = actor;

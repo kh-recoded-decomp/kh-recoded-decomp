@@ -53,8 +53,15 @@ extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *v, fx32 scale);
 extern void OnFieldUnitPushedUp_020a566c(void *self, u16 other, const VecFx32 *push, HitInfo *hit, int context, int arg1, int arg2, int arg3);
 
+#if defined(__MWERKS__)
 void OnMode7FieldObjectHit_020a4694(void *self, u16 other, const VecFx32 *push, HitInfo *hit, HitContext context)
 {
+#else
+/* The caller goes through a pointer and passes four words; not every ABI passes a structure that way. */
+void OnMode7FieldObjectHit_020a4694(void *self, u16 other, const VecFx32 *push, HitInfo *hit, int contextObj, int contextArg1, int contextArg2, int contextArg3)
+{
+    HitContext context = { contextObj, contextArg1, contextArg2, contextArg3 };
+#endif
     FieldObject *obj = (FieldObject *)context.obj;
     VecFx32 direction;
     VecFx32 velocity;

@@ -43,8 +43,15 @@ typedef struct {
 
 extern void func_ov016_020a566c(void *self, void *other, void *contact, HitInfo *hit, FieldObject *obj, int arg1, int arg2, int arg3);
 
+#if defined(__MWERKS__)
 void OnMode11FieldObjectHit_020a3b44(void *self, void *other, void *contact, HitInfo *hit, HitContext context)
 {
+#else
+/* The caller goes through a pointer and passes four words; not every ABI passes a structure that way. */
+void OnMode11FieldObjectHit_020a3b44(void *self, void *other, void *contact, HitInfo *hit, FieldObject *contextObj, int contextArg1, int contextArg2, int contextArg3)
+{
+    HitContext context = { contextObj, contextArg1, contextArg2, contextArg3 };
+#endif
     FieldObject *obj = context.obj;
     HitState *state;
 
