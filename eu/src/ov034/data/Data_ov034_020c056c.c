@@ -7,6 +7,16 @@ extern u8 data_ov015_02080606[];
 extern u8 sOv001_EnPaDDP2f_020a0404[];
 extern void ScriptCmd_CreateElevatorObject(void);
 
+#if !defined(__MWERKS__)
+/* These four bytes are small numbers of the table, not an address: they only
+   look like the address the symbol has on the DS, which it need not have
+   in another build. */
+#define ScriptCmd_CreateElevatorObject ((u8 *)0x020A0605)
+#define data_ov015_02080404 ((u8 *)0x02080404)
+#define data_ov015_02080606 ((u8 *)0x02080606)
+#define sOv001_EnPaDDP2f_020a0404 ((u8 *)0x020A0404)
+#endif
+
 typedef struct UnalignedPtr {
     void *ptr __attribute__((packed));
 } __attribute__((packed)) UnalignedPtr;

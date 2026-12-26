@@ -1,6 +1,13 @@
 #include "nitro/types.h"
 
+#if defined(__MWERKS__)
 extern u8 data_ov061_020d8569[];
+#else
+/* The function of overlay 66, which the entry loads: on the DS it shares its
+   address with this data of overlay 61, which other linkers keep apart. */
+extern void CreateOv066SceneObject(void);
+#define data_ov061_020d8569 CreateOv066SceneObject
+#endif
 extern void CreateAuraBattleObject(void);
 extern void CreateBossBattleObject(void);
 extern void CreateBurstBattleObject(void);

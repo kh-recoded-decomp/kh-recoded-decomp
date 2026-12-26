@@ -254,5 +254,12 @@ inline void LoadStageModels(u16 stageId, int variant, u16 parentId)
     }
 }
 void (*const sLoadStageModelsRef)(u16, int, u16) = LoadStageModels;
+#if !defined(__MWERKS__)
+/* The reference above is a C++ const, local to this unit and dropped
+   unused, and the definitions are inline: an external reference makes the
+   compiler emit them. */
+extern void (*const gLoadStageModelsRef)(u16, int, u16);
+void (*const gLoadStageModelsRef)(u16, int, u16) = LoadStageModels;
+#endif
 
 }

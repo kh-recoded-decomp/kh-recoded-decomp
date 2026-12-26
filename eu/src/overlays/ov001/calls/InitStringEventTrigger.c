@@ -1,3 +1,5 @@
+#define OpenNamedSessionArchive_02069dcc OpenNamedSessionArchive
+#define OpenDefaultSessionArchive_02069dbc OpenDefaultSessionArchive
 #define func_ov001_02069de0 InitStringEventTrigger
 #define func_02021e44 strlen
 #define func_01ff89a8 MI_CpuCopy8

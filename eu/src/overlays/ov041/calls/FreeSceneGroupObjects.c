@@ -4,6 +4,9 @@ extern int gMovieContextState;
 extern int NNSi_FndFreeFromDefaultHeap();
 extern int FreeBufferAndClearStatus();
 extern int RemoveTaggedListEntries();
+#if !defined(__MWERKS__)
+extern void UpdateStageMarkers(void);
+#endif
 
 void FreeSceneGroupObjects(void)
 {
@@ -13,7 +16,11 @@ void FreeSceneGroupObjects(void)
     int groupIndex;
 
     work = *(int *)(gMovieContextState + 0xb8);
+#if defined(__MWERKS__)
     RemoveTaggedListEntries(0x20bdb75);
+#else
+    RemoveTaggedListEntries(UpdateStageMarkers);
+#endif
     groupIndex = 0;
     do {
         index = 0;

@@ -5,7 +5,13 @@ extern unsigned int ActorRegistry_ForEachCallback(void *);
 extern unsigned int AdvanceLoopingAnimation(unsigned int);
 extern unsigned int StageManager_Update(unsigned int);
 extern unsigned int UpdatePrizeOrbs(void);
+#if defined(__MWERKS__)
 extern unsigned int func_020bd17c(unsigned int);
+#else
+/* The address is overlay 41's; only called while its phase flag is set. */
+extern void ReleaseFinishedStageItems(int frame);
+#define func_020bd17c ReleaseFinishedStageItems
+#endif
 extern unsigned int UpdateSceneAnimsAndCaption(unsigned int);
 extern unsigned int UpdatePartyEntries(unsigned int);
 extern unsigned int GetManagedActorCount(void);
